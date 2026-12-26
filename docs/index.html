@@ -312,7 +312,7 @@ const INITIAL_STATE = {
   "meta": {
     "team": "CLE",
     "teamName": "克里夫蘭守護者",
-    "version": "Meta_Brain v2.1",
+    "version": "Meta_Brain v2.2",
     "updatedAt": "2026-12-26",
     "sourceDoc": "https://docs.google.com/document/d/19TQpZkcSw72vdeVZx9Wb71S72lB4j7ozIkQ7htrxTqA/edit",
     "ovr": 160.5,
@@ -547,6 +547,36 @@ const INITIAL_STATE = {
         "category": "年份鎖定 680（建議改 2010s）",
         "scores": "12/26 實機抓蟲：原 2020s 僅覆蓋 3/26（Judge/Gaddis/Clase，因 Moment 無年份）；改選 2010s 覆蓋 6/26（含 Kluber/Miller/Allen 925.2 IP）"
       }
+    ],
+    "keyBranches": [
+      {
+        "node": "特別 680（所選年代全能力 +1）",
+        "current": "2020s（實機僅 3/26：Judge/Gaddis/Clase，382.2 IP）",
+        "recommended": "改選 2010s（實機 6/26：含 Kluber/Miller/Allen 共 925.2 IP）",
+        "status": "強烈建議切換",
+        "reason": "Moment 卡無年份標籤！改選 2010s 讓頭號二號先發 Kluber + 41 HLD Miller + Allen 吃滿全能力 +1，實戰局數覆蓋多出 2.4 倍。"
+      },
+      {
+        "node": "特別 440（OVR 80+ 打者 vs 投手）",
+        "current": "OVR 80+ 打者（僅 9 名先發打者上場）",
+        "recommended": "可切 OVR 80+ 投手（12/12 全投手球威+2 / 控球+1）",
+        "status": "ERA 止血優化",
+        "reason": "FMKorea 加權：12 上場投手 × 2.60 = 31.20，高於 9 上場打者（23.40–27.90），可直接幫 ERA 5.01 止血。"
+      },
+      {
+        "node": "特別 615 / 645（所選年代投手）",
+        "current": "2010s（3/12：Kluber / Miller / Allen）",
+        "recommended": "維持 2010s 鎖定",
+        "status": "已最優",
+        "reason": "實機確認 2010s（3/12）＞ 2020s（2/12：Gaddis / Clase），鎖定不動。"
+      },
+      {
+        "node": "球隊 480 / 490（牛棚 vs 先發）",
+        "current": "480 牛棚 + 490 牛棚（7 人）＋ 560 先發（5 人）",
+        "recommended": "維持現制（FMKorea 239.55 最優解）",
+        "status": "已最優",
+        "reason": "牛棚 7 人覆蓋高；待日後免費 Moment Holderman 接管 LR1 後效益更高。"
+      }
     ]
   },
   "season139Baseline": {
@@ -678,7 +708,26 @@ const INITIAL_STATE = {
       "hr": 54,
       "rbi": 153,
       "runs": 251,
-      "tag": "WBC外野/新手/一棒"
+      "tag": "WBC外野/新手/一棒",
+      "skills": [
+        {
+          "name": "WBC 外野手",
+          "grade": "S",
+          "tier": "blue"
+        },
+        {
+          "name": "WBC 新手",
+          "grade": "S",
+          "tier": "blue"
+        },
+        {
+          "name": "一棒打者",
+          "grade": "S",
+          "tier": "gold",
+          "lock": true
+        }
+      ],
+      "hiddenMetrics": "1 棒鎖定｜潛力關鍵 B (5/5) 卡死＋盜壘 S 浪費格數"
     },
     {
       "order": 2,
@@ -689,7 +738,25 @@ const INITIAL_STATE = {
       "hr": 201,
       "rbi": 392,
       "runs": 343,
-      "tag": "心理戰/聯盟霸主/勝負"
+      "tag": "心理戰/聯盟霸主/勝負",
+      "skills": [
+        {
+          "name": "心理戰",
+          "grade": "S",
+          "tier": "red"
+        },
+        {
+          "name": "聯盟霸主",
+          "grade": "S",
+          "tier": "red"
+        },
+        {
+          "name": "勝負精神",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 20°（黃金區間）｜熱區全紅 8-8-8 / 8-8-8 / 8-8-8"
     },
     {
       "order": 3,
@@ -700,7 +767,28 @@ const INITIAL_STATE = {
       "hr": 50,
       "rbi": 167,
       "runs": 184,
-      "tag": "CHIPPER/待清2鋼鐵"
+      "tag": "CHIPPER/待清2鋼鐵",
+      "skills": [
+        {
+          "name": "CHIPPER",
+          "grade": "S",
+          "tier": "red",
+          "lock": true
+        },
+        {
+          "name": "直球專家",
+          "grade": "S2",
+          "tier": "steel",
+          "flaw": true
+        },
+        {
+          "name": "變化球專家",
+          "grade": "S",
+          "tier": "steel",
+          "flaw": true
+        }
+      ],
+      "hiddenMetrics": "CHIPPER 3 棒鎖定｜T0 洗技 #2（鎖 CHIPPER 清 2 鋼鐵技）"
     },
     {
       "order": 4,
@@ -711,7 +799,25 @@ const INITIAL_STATE = {
       "hr": 99,
       "rbi": 283,
       "runs": 214,
-      "tag": "WAR/客場/五項"
+      "tag": "WAR/客場/五項",
+      "skills": [
+        {
+          "name": "WAR Leader",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "客場戰神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "五項全能球員",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 17°（黃金區間）｜熱區 8-8-7 / 7-8-8 / 7-7-8"
     },
     {
       "order": 5,
@@ -722,7 +828,25 @@ const INITIAL_STATE = {
       "hr": 59,
       "rbi": 183,
       "runs": 161,
-      "tag": "WAR/五項/挑戰者"
+      "tag": "WAR/五項/挑戰者",
+      "skills": [
+        {
+          "name": "WAR Leader",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "五項全能球員",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "挑戰者",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 15°｜熱區 8-4-8 / 5-8-6 / 5-7-5"
     },
     {
       "order": 6,
@@ -733,7 +857,26 @@ const INITIAL_STATE = {
       "hr": 43,
       "rbi": 118,
       "runs": 113,
-      "tag": "五項S1/打機/主場"
+      "tag": "五項S1/打機/主場",
+      "skills": [
+        {
+          "name": "五項全能球員",
+          "grade": "S1",
+          "tier": "gold"
+        },
+        {
+          "name": "打擊機器",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "主場優勢",
+          "grade": "S",
+          "tier": "gold",
+          "note": "純模擬僅吃 30% 主場"
+        }
+      ],
+      "hiddenMetrics": "核心潛力已滿（揮大棒 S+ / 關鍵 A+ 無灰星）"
     },
     {
       "order": 7,
@@ -744,7 +887,25 @@ const INITIAL_STATE = {
       "hr": 28,
       "rbi": 104,
       "runs": 110,
-      "tag": "全能/客場/主導權"
+      "tag": "全能/客場/主導權",
+      "skills": [
+        {
+          "name": "全能型球員",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "客場戰神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "掌握主導權",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 15°｜熱區 6-5-7 / 7-8-8 / 3-5-6"
     },
     {
       "order": 8,
@@ -755,7 +916,25 @@ const INITIAL_STATE = {
       "hr": 21,
       "rbi": 95,
       "runs": 119,
-      "tag": "指揮官/捕引/守專"
+      "tag": "指揮官/捕引/守專",
+      "skills": [
+        {
+          "name": "指揮官",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "捕手引導",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "守備專家",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "純防禦捕手工具人配置｜揮大棒 S1 / 關鍵 A+ 已滿"
     },
     {
       "order": 9,
@@ -766,7 +945,25 @@ const INITIAL_STATE = {
       "hr": 12,
       "rbi": 76,
       "runs": 115,
-      "tag": "過渡卡（傳奇/英雄/打機）"
+      "tag": "過渡卡（傳奇/英雄/打機）",
+      "skills": [
+        {
+          "name": "傳奇球員",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "英雄",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "打擊機器",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 15°｜熱區 4-7-6 / 7-6-5 / 5-5-7｜過渡卡禁投"
     }
   ],
   "pitchers": [
@@ -779,7 +976,25 @@ const INITIAL_STATE = {
       "svHld": "11 CG",
       "ip": 606.0,
       "whip": 0.79,
-      "baa": 0.14
+      "baa": 0.14,
+      "skills": [
+        {
+          "name": "大師",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "王牌雙投",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "挑戰者",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "4 球種全 S：4FB(S) · 2FB(S) · CRV(S) · CH(S)"
     },
     {
       "name": "C. Kluber '17",
@@ -790,7 +1005,30 @@ const INITIAL_STATE = {
       "svHld": "5 CG",
       "ip": 540.2,
       "whip": 1.06,
-      "baa": 0.206
+      "baa": 0.206,
+      "skills": [
+        {
+          "name": "刻苦訓練",
+          "grade": "S1",
+          "tier": "gold"
+        },
+        {
+          "name": "王牌雙投",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "氣勢",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "黃金精神",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "耀黑 4 技｜2010s 核心（615/645/680 三吃）"
     },
     {
       "name": "Robin Roberts",
@@ -801,7 +1039,28 @@ const INITIAL_STATE = {
       "svHld": "2 CG",
       "ip": 482.1,
       "whip": 1.46,
-      "baa": 0.275
+      "baa": 0.275,
+      "skills": [
+        {
+          "name": "右打專家",
+          "grade": "S1",
+          "tier": "silver",
+          "flaw": true
+        },
+        {
+          "name": "投手化學效應",
+          "grade": "S",
+          "tier": "red",
+          "aura": true,
+          "lock": true
+        },
+        {
+          "name": "排名競爭",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "3 球種：4FB(S) · SNK(A) · CRV(C)｜全隊唯一投手化學光環！"
     },
     {
       "name": "Jim Bunning",
@@ -812,7 +1071,26 @@ const INITIAL_STATE = {
       "svHld": "1 CG",
       "ip": 482.2,
       "whip": 1.44,
-      "baa": 0.261
+      "baa": 0.261,
+      "skills": [
+        {
+          "name": "解封潛能狩獵人",
+          "grade": "S",
+          "tier": "red"
+        },
+        {
+          "name": "平常心",
+          "grade": "S",
+          "tier": "bronze",
+          "flaw": true
+        },
+        {
+          "name": "決勝球",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "4 球種：4FB(S) · CRV(A) · CH(A) · SLD(A)"
     },
     {
       "name": "Babe Ruth",
@@ -823,7 +1101,26 @@ const INITIAL_STATE = {
       "svHld": "1 CG",
       "ip": 462.2,
       "whip": 1.44,
-      "baa": 0.262
+      "baa": 0.262,
+      "skills": [
+        {
+          "name": "火星塞",
+          "grade": "S",
+          "tier": "red"
+        },
+        {
+          "name": "蝴蝶球大師",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "起步優勢",
+          "grade": "S",
+          "tier": "bronze",
+          "flaw": true
+        }
+      ],
+      "pitchMix": "3 球種：4FB(S) · CRV(A) · KN(A)"
     },
     {
       "name": "E. Clase '24",
@@ -834,7 +1131,25 @@ const INITIAL_STATE = {
       "svHld": "76 SV",
       "ip": 90.2,
       "whip": 1.21,
-      "baa": 0.215
+      "baa": 0.215,
+      "skills": [
+        {
+          "name": "雙重終結者",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "守護神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "挑戰精神",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "重設已達標：快球 A (T1) · 變球 B+ (T1)｜長抑補 2 灰星上 S+"
     },
     {
       "name": "T. Stephan",
@@ -845,7 +1160,25 @@ const INITIAL_STATE = {
       "svHld": "7 HLD",
       "ip": 31.2,
       "whip": 0.76,
-      "baa": 0.162
+      "baa": 0.162,
+      "skills": [
+        {
+          "name": "首局強投",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "守護神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "凝聚力",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "3 球種：4FB(A) · SFF(A) · SLD(A)"
     },
     {
       "name": "C. Smith",
@@ -856,7 +1189,25 @@ const INITIAL_STATE = {
       "svHld": "24 HLD",
       "ip": 126.2,
       "whip": 0.99,
-      "baa": 0.192
+      "baa": 0.192,
+      "skills": [
+        {
+          "name": "旋風主角",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "客場戰神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "專精",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "3 球種：4FB(S) · SFF(A) · SWP(A)"
     },
     {
       "name": "A. Miller '16",
@@ -867,7 +1218,25 @@ const INITIAL_STATE = {
       "svHld": "2 SV / 41 HLD",
       "ip": 116.2,
       "whip": 1.19,
-      "baa": 0.233
+      "baa": 0.233,
+      "skills": [
+        {
+          "name": "刻苦訓練",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "守護神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "必勝組",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "SLD(S) 60.5% · 4FB(A) 34.8% · 2FB(C) 4.7%｜2010s 三吃"
     },
     {
       "name": "H. Gaddis '24",
@@ -878,7 +1247,26 @@ const INITIAL_STATE = {
       "svHld": "1 SV",
       "ip": 292.0,
       "whip": 1.61,
-      "baa": 0.292
+      "baa": 0.292,
+      "skills": [
+        {
+          "name": "專精",
+          "grade": "S1",
+          "tier": "gold"
+        },
+        {
+          "name": "客場戰神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "王牌",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "SLD 44.9% · 4FB 38.3% · CH 16.8%（變化球佔 61.7%！變球沒過 T1 極傷）",
+      "breakingSharePct": 61.7
     },
     {
       "name": "C. Allen '13",
@@ -889,7 +1277,25 @@ const INITIAL_STATE = {
       "svHld": "—",
       "ip": 268.2,
       "whip": 1.66,
-      "baa": 0.292
+      "baa": 0.292,
+      "skills": [
+        {
+          "name": "刻苦訓練",
+          "grade": "S1",
+          "tier": "gold"
+        },
+        {
+          "name": "勝利的搖籃",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "雙重終結者",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "2010s 核心牛棚（615/645/680 三吃）"
     },
     {
       "name": "C. Holderman",
@@ -900,7 +1306,27 @@ const INITIAL_STATE = {
       "svHld": "1 SV",
       "ip": 168.2,
       "whip": 1.71,
-      "baa": 0.292
+      "baa": 0.292,
+      "skills": [
+        {
+          "name": "FREE AGENT",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "守護神",
+          "grade": "S",
+          "tier": "gold",
+          "flaw": true,
+          "note": "敗戰組 8 局後才觸發 (35分)"
+        },
+        {
+          "name": "一人投手",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "5 球種：4FB(C) · CUT(C) · SNK(A) · CRV(A) · SWP(A)｜待換 Moment 版"
     }
   ],
   "potentials": {
@@ -913,7 +1339,10 @@ const INITIAL_STATE = {
         "actionType": "notes",
         "priority": "筆記補滿",
         "transitional": false,
-        "advice": "12/26 實機核對：揮大棒與關鍵皆 S+ 已滿，可用筆記補滿直球專家 2 顆灰星"
+        "advice": "12/26 實機核對：揮大棒與關鍵皆 S+ 已滿，可用筆記補滿直球專家 2 顆灰星",
+        "coreEmpty": 2,
+        "nonCoreEmpty": 3,
+        "coreNote": "直球專家 2 灰星（揮大棒/關鍵已滿）"
       },
       {
         "name": "S. Kwan",
@@ -923,7 +1352,10 @@ const INITIAL_STATE = {
         "actionType": "notes",
         "priority": "筆記補滿",
         "transitional": false,
-        "advice": "不動；關鍵還空 3 格，直接點滿上 S2+"
+        "advice": "不動；關鍵還空 3 格，直接點滿上 S2+",
+        "coreEmpty": 3,
+        "nonCoreEmpty": 12,
+        "coreNote": "關鍵 S 空 3 格（可上 S2+）"
       },
       {
         "name": "Jackie Robinson",
@@ -933,7 +1365,10 @@ const INITIAL_STATE = {
         "actionType": "notes",
         "priority": "筆記補滿",
         "transitional": false,
-        "advice": "先不動；揮大棒極高，補滿剩餘空格即可"
+        "advice": "先不動；揮大棒極高，補滿剩餘空格即可",
+        "coreEmpty": 2,
+        "nonCoreEmpty": 2,
+        "coreNote": "剩餘核心空格可補滿"
       },
       {
         "name": "Jim Rice",
@@ -943,7 +1378,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動（板凳＋神盤）"
+        "advice": "不動（板凳＋神盤）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "36/36 全滿"
       },
       {
         "name": "T. Harrah",
@@ -953,7 +1391,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動"
+        "advice": "不動",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "48/48 全滿"
       },
       {
         "name": "J. Thome '02",
@@ -963,7 +1404,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "核心已滿",
         "transitional": false,
-        "advice": "12/26 實機核對：揮大棒 S+ 與關鍵 A+ 皆無灰星已滿，不必浪費筆記點盜壘/傳球"
+        "advice": "12/26 實機核對：揮大棒 S+ 與關鍵 A+ 皆無灰星已滿，不必浪費筆記點盜壘/傳球",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 7,
+        "coreNote": "揮大棒 S+ / 關鍵 A+ 皆滿（僅盜壘/傳球空）"
       },
       {
         "name": "B. Rocchio",
@@ -973,7 +1417,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "先不動（揮大棒 S2 MAX 重設風險過高）"
+        "advice": "先不動（揮大棒 S2 MAX 重設風險過高）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 9,
+        "coreNote": "揮大棒 S2 MAX 不動"
       },
       {
         "name": "A. Judge '26",
@@ -981,10 +1428,13 @@ const INITIAL_STATE = {
         "max": 28,
         "grades": "揮大棒 S+ MAX、關鍵 B（上限 B+）、盜壘 S MAX、短打 D、傳球 B+",
         "actionType": "reset",
-        "resetRank": 3,
-        "priority": "T0 重設 #3",
+        "resetRank": 2,
+        "priority": "T0 重設 #2",
         "transitional": false,
-        "advice": "打者第 1 順位重設（一般券拚揮大棒 S/S+ ＋ 關鍵 A+/S）"
+        "advice": "打者第 1 順位重設（一般券拚揮大棒 S/S+ ＋ 關鍵 A+/S）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 1,
+        "coreNote": "關鍵 B 5/5 卡死 → T0 重設 #2"
       },
       {
         "name": "G. Sizemore",
@@ -994,7 +1444,10 @@ const INITIAL_STATE = {
         "actionType": "transitional",
         "priority": "過渡卡禁投",
         "transitional": true,
-        "advice": "不動（過渡卡，嚴禁投入高級券／技改券／界突卡）"
+        "advice": "不動（過渡卡，嚴禁投入高級券／技改券／界突卡）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 8,
+        "coreNote": "過渡卡不動"
       },
       {
         "name": "B. Naylor",
@@ -1004,7 +1457,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "核心已滿",
         "transitional": false,
-        "advice": "12/26 實機核對：揮大棒 S1 與關鍵 A+ 皆已滿（無灰星），僅盜壘/短打空，不動"
+        "advice": "12/26 實機核對：揮大棒 S1 與關鍵 A+ 皆已滿（無灰星），僅盜壘/短打空，不動",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 10,
+        "coreNote": "揮大棒 S1 / 關鍵 A+ 皆滿（僅盜壘/短打空）"
       }
     ],
     "pitchers": [
@@ -1021,7 +1477,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "全滿神盤",
         "transitional": false,
-        "advice": "12/26 實機核對：47/47 已全滿無灰星（快球上限 9 格 S），不動"
+        "advice": "12/26 實機核對：47/47 已全滿無灰星（快球上限 9 格 S），不動",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "47/47 全滿無灰星"
       },
       {
         "name": "Robin Roberts",
@@ -1035,7 +1494,10 @@ const INITIAL_STATE = {
         "actionType": "transitional",
         "priority": "待洗技/轉移",
         "transitional": true,
-        "advice": "不動（身上背負全隊唯一『投手化學效應』HOF 光環！洗除白銀右打專家時務必鎖定化學效應，切勿整組洗掉或貿然移出）"
+        "advice": "不動（身上背負全隊唯一『投手化學效應』HOF 光環！洗除白銀右打專家時務必鎖定化學效應，切勿整組洗掉或貿然移出）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 3,
+        "coreNote": "核心滿；唯一投手化學光環鎖定"
       },
       {
         "name": "Jim Bunning",
@@ -1049,7 +1511,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動（長抑 S2＋雙球種過 B）"
+        "advice": "不動（長抑 S2＋雙球種過 B）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "40/40 全滿"
       },
       {
         "name": "Babe Ruth SP",
@@ -1063,7 +1528,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動（均衡達標）"
+        "advice": "不動（均衡達標）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "36/36 全滿"
       },
       {
         "name": "E. Clase '24",
@@ -1079,7 +1547,10 @@ const INITIAL_STATE = {
         "priority": "重設達標→補筆記",
         "transitional": false,
         "advice": "立刻鎖盤停洗！用筆記補滿長抑最後 2 顆灰星（A+ → S+）並可補沉穩灰星",
-        "t2Alert": "重設大成功！長抑補 2 格筆記即上 S+"
+        "t2Alert": "重設大成功！長抑補 2 格筆記即上 S+",
+        "coreEmpty": 2,
+        "nonCoreEmpty": 6,
+        "coreNote": "長抑 A+ 餘 2 灰星（補滿上 S+！另有沉穩 4 灰星）"
       },
       {
         "name": "C. Smith",
@@ -1094,7 +1565,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "極品不動",
         "transitional": false,
-        "advice": "12/26 實機核對：快球 9/9 MAX 無灰星，僅牽制餘 3 格非關鍵，不動"
+        "advice": "12/26 實機核對：快球 9/9 MAX 無灰星，僅牽制餘 3 格非關鍵，不動",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 3,
+        "coreNote": "快球 9/9 MAX 已滿（僅牽制 3 空星）"
       },
       {
         "name": "C. Kluber '17",
@@ -1108,7 +1582,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "極品不動",
         "transitional": false,
-        "advice": "不動（極品盤面）"
+        "advice": "不動（極品盤面）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "34/34 全滿"
       },
       {
         "name": "A. Miller '16",
@@ -1122,7 +1599,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "極品不動",
         "transitional": false,
-        "advice": "不動（極品盤面）"
+        "advice": "不動（極品盤面）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 1,
+        "coreNote": "核心已滿極品"
       },
       {
         "name": "C. Holderman",
@@ -1136,7 +1616,10 @@ const INITIAL_STATE = {
         "actionType": "transitional",
         "priority": "過渡卡禁投",
         "transitional": true,
-        "advice": "不動（待換免費長中繼 Moment 版，嚴禁投入高級資源）"
+        "advice": "不動（待換免費長中繼 Moment 版，嚴禁投入高級資源）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 6,
+        "coreNote": "過渡卡不動"
       },
       {
         "name": "H. Gaddis '24",
@@ -1151,7 +1634,10 @@ const INITIAL_STATE = {
         "resetRank": 1,
         "priority": "T0 重設 #1",
         "transitional": false,
-        "advice": "實機核對：變球卡死 4 格 C+（差 1 格過 T1 B），但 Gaddis 變化球佔比 61.7%（SLD 44.9%+CH 16.8%），續用一般券洗長抑 S/S+ ＋ 雙球種過 B"
+        "advice": "實機核對：變球卡死 4 格 C+（差 1 格過 T1 B），但 Gaddis 變化球佔比 61.7%（SLD 44.9%+CH 16.8%），續用一般券洗長抑 S/S+ ＋ 雙球種過 B",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 2,
+        "coreNote": "變球 C+ 4/4 卡死（變化球佔比 61.7%！）→ T0 重設 #1"
       },
       {
         "name": "C. Allen '13",
@@ -1165,7 +1651,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動（長抑 S+＋雙球種過 B）"
+        "advice": "不動（長抑 S+＋雙球種過 B）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "27/27 全滿"
       },
       {
         "name": "T. Stephan",
@@ -1179,7 +1668,10 @@ const INITIAL_STATE = {
         "actionType": "hold",
         "priority": "極品不動",
         "transitional": false,
-        "advice": "不動（極品盤面）"
+        "advice": "不動（極品盤面）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 3,
+        "coreNote": "核心已滿極品"
       }
     ]
   },
@@ -1215,22 +1707,22 @@ const INITIAL_STATE = {
         "rank": 1,
         "player": "H. Gaddis '24",
         "ticket": "一般券",
-        "goal": "變球卡 C+ 4/4（佔投球 61.7%），續洗長抑 S/S+ ＋ 快/變雙過 B",
+        "goal": "變化球佔比 61.7% 但變球卡 C+ (4/4)，續洗長抑 S/S+ ＋ 雙球種過 B",
         "done": false
       },
       {
         "rank": 2,
-        "player": "E. Clase '24",
-        "ticket": "已完成重設！",
-        "goal": "已洗出長抑 S+ 上限＋快球 A＋變球 B+（補 2 格長抑筆記即畢業）",
-        "done": true
-      },
-      {
-        "rank": 3,
         "player": "A. Judge '26",
         "ticket": "一般券",
         "goal": "關鍵 B (5/5) 卡死＋盜壘 S 浪費格數；拚揮大棒 S/S+ ＋ 關鍵 A+/S",
         "done": false
+      },
+      {
+        "rank": 3,
+        "player": "E. Clase '24",
+        "ticket": "已達標畢業",
+        "goal": "已洗出長抑 S+ 上限＋快球 A＋變球 B+，補 2 格長抑筆記即畢業",
+        "done": true
       }
     ],
     "harvestTrackers": [
@@ -1304,6 +1796,14 @@ const INITIAL_STATE = {
       "id": "redist_ticket_reserve",
       "title": "訓練重新分配券留存紅線",
       "rule": "12/24 全隊 21 人稽核完畢皆已近/高於單券期望值，現存 1 張留存不花（留給 Fingers / Moment Holderman 或湊 2 張給耀黑卡）。"
+    },
+    {
+      "id": "unique_aura_lock",
+      "title": "全隊唯一 HOF 化學光環保護紅線",
+      "rule": "Robin Roberts 持有全隊唯一『投手化學效應 (HOF)』光環！洗除白銀右打專家時必須鎖定化學效應，嚴禁整組覆蓋或在其他牛棚 HOF 接班光環前將其移出輪值。",
+      "protectedAuraPlayers": [
+        "Robin Roberts"
+      ]
     }
   ],
   "metaRules": {
@@ -2054,7 +2554,7 @@ const INITIAL_STATE = {
 };
 /*__CLE_STATE_END__*/
 
-const STORAGE_KEY = "cle_war_room_state_v2_1";
+const STORAGE_KEY = "cle_war_room_state_v2_2";
 const GRADE_ORDER = ["D", "D+", "C", "C+", "B", "B+", "A", "A+", "S", "S+", "S1", "S2", "S3"];
 
 let state = loadState();
@@ -2190,6 +2690,20 @@ function renderHeader() {
   document.getElementById("hdr-fm").textContent = state.meta.fmkoreaWeightedScore;
 }
 
+function renderSkillChips(skills) {
+  if (!Array.isArray(skills) || !skills.length) return "";
+  return `<div class="flex flex-wrap gap-1 mt-1">${skills.map((sk) => {
+    let cls = "chip-neutral";
+    let prefix = "";
+    if (sk.flaw) { cls = "chip-error"; prefix = "⚠ "; }
+    else if (sk.aura) { cls = "chip-warning"; prefix = "🔒 "; }
+    else if (sk.tier === "red") { cls = "chip-warning"; prefix = "HOF "; }
+    else if (sk.tier === "green") { cls = "chip-success"; }
+    else if (sk.tier === "blue") { cls = "chip-primary"; }
+    return `<span class="chip ${cls}" title="${esc(sk.note || "")}">${prefix}${esc(sk.name)} ${esc(sk.grade)}</span>`;
+  }).join("")}</div>`;
+}
+
 /* ==================== TAB 1: OVERVIEW ==================== */
 function renderOverview() {
   const deltas = computeDeltas(state.season140History);
@@ -2201,20 +2715,29 @@ function renderOverview() {
   const estRemGames = Math.max(0, state.meta.targets.seasonGamesEstimate - latest.games);
   const premLeft = state.resources.premiumPotentialReset.value;
 
-  // Dynamic top actions
-  const urgentNotes = state.potentials.pitchers.filter((p) => p.actionType === "urgent_notes" && !p.completed);
-  const hitterNotes = state.potentials.hitters.filter((h) => h.actionType === "notes" && !h.completed);
+  // Dynamic top actions (v2.2: strict coreEmpty filtering + 690P branch alerts)
+  const coreNotePitchers = state.potentials.pitchers.filter((p) => (p.coreEmpty || 0) > 0 && !p.completed);
+  const coreNoteHitters = state.potentials.hitters.filter((h) => (h.coreEmpty || 0) > 0 && !h.completed);
   const nextReset = state.queues.potentialResetT0.find((q) => !q.done);
   const nextSkill = state.queues.skillChangeT0.find((q) => !q.done);
+  const deckBranches = (state.deckScore690?.keyBranches || []).filter((b) => b.status !== "已最優");
   const worstPitchers = [...state.pitchers].sort((a, b) => b.era - a.era).slice(0, 3);
 
   const actions = [];
-  if (urgentNotes.length) {
+  if (coreNotePitchers.length) {
     actions.push({
       level: "success",
-      badge: "零風險即時強化",
-      title: `立刻用筆記點滿 ${urgentNotes.map((p) => p.name).join("、")} 快球空格`,
-      detail: `皆只差 1 格即跨過 Tier 2（S+）觸發「球種階級 +1」。目前庫存初階 ${fmtNum(state.resources.lowPotentialNoteA.value)}／中階 ${fmtNum(state.resources.midPotentialNoteA.value)} 充裕。`
+      badge: "零風險即時強化（核心灰星）",
+      title: `立刻用筆記點滿 ${coreNotePitchers.map((p) => `${p.name}（核心空 ${p.coreEmpty} 格）`).join("、")}`,
+      detail: `${coreNotePitchers.map((p) => p.coreNote || p.advice).join("；")} 目前筆記庫存初階 ${fmtNum(state.resources.lowPotentialNoteA.value)}／中階 ${fmtNum(state.resources.midPotentialNoteA.value)} 充裕。`
+    });
+  }
+  if (deckBranches.length) {
+    actions.push({
+      level: "warning",
+      badge: "690P 實機抓蟲優化",
+      title: deckBranches[0].node + " → " + deckBranches[0].recommended,
+      detail: deckBranches[0].reason
     });
   }
   if (latest.dRating !== null && (latest.dayEra >= 5.5 || latest.dWinPct < 35)) {
@@ -2222,7 +2745,7 @@ function renderOverview() {
       level: "error",
       badge: `${latest.label} 異常警報`,
       title: `單日 Δ（${latest.dGames}G）勝率跌至 ${fmtPct(latest.dWinPct)}，推算單日 ERA ${latest.dayEra.toFixed(2)} / OPS ${latest.dayOps.toFixed(3)}`,
-      detail: `主要失血點：${worstPitchers.map((p) => `${p.name} (${p.role} ${p.era.toFixed(2)})`).join("、")}。切勿將一般版 Holderman 調回 LR1（S140 已實測駁回）。`
+      detail: `主要失血點：${worstPitchers.map((p) => `${p.name} (${p.role} ${p.era.toFixed(2)})`).join("、")}。切勿將一般版 Holderman 調回 LR1。`
     });
   }
   if (nextReset) {
@@ -2233,20 +2756,20 @@ function renderOverview() {
       detail: nextReset.goal
     });
   }
-  if (hitterNotes.length) {
+  if (coreNoteHitters.length) {
     actions.push({
       level: "primary",
-      badge: "打線筆記補點",
-      title: `尚有 ${hitterNotes.length} 名主力打者有未點滿空格`,
-      detail: hitterNotes.map((h) => `${h.name} (${h.used}/${h.max})`).join(" · ")
+      badge: "打線核心灰星補點",
+      title: `僅剩 ${coreNoteHitters.length} 名打者核心格有灰星（其餘皆核心已滿）`,
+      detail: coreNoteHitters.map((h) => `${h.name}（${h.coreNote || `空 ${h.coreEmpty} 格`}）`).join(" · ")
     });
   }
   if (nextSkill) {
     actions.push({
       level: "warning",
-      badge: `T0 洗技 #${nextSkill.rank}`,
+      badge: `T0 洗技 #${nextSkill.rank}（含光環保護）`,
       title: `${nextSkill.player}：${nextSkill.goal}`,
-      detail: `保留高級潛力重設券（現 ${premLeft} 張，至少留 1 張）與重新分配訓練券（現 ${state.resources.trainingRedistTicket.value} 張，鎖定不花）。`
+      detail: `高級券（現 ${premLeft} 張，至少留 1 張）與訓練重分配券（現 ${state.resources.trainingRedistTicket.value} 張）維持鎖定。`
     });
   }
 
@@ -2652,8 +3175,8 @@ function renderStats() {
     <section class="panel p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-bold">固定 1–9 打序數據剖析（點擊欄位可排序）</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">前段核心（Ruth 1.045 / Kwan .848）貢獻全隊 52% 全壘打；6–9 棒 OPS 全數低於 .520</p>
+          <h2 class="text-sm font-bold">固定 1–9 打序數據、實機三技＆隱藏指標剖析（點擊欄位可排序）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">標示 ⚠ 為待洗劣技、🔒 為鎖定技能；下方同步呈現實機仰角與九宮格熱區</p>
         </div>
         <span class="chip chip-neutral">板凳 HOF：${esc(state.bench[0].name)}</span>
       </div>
@@ -2662,15 +3185,14 @@ function renderStats() {
           <thead>
             <tr>
               <th class="sortable" onclick="sortHitters('order')">棒次 ↕</th>
-              <th>球員</th>
+              <th style="min-width:190px;">球員＆實機技能 / 隱藏指標</th>
               <th class="sortable" onclick="sortHitters('ops')">OPS ↕</th>
-              <th style="min-width:130px;">火力條（對照團隊 .655）</th>
+              <th style="min-width:100px;">火力條（對照 ${teamH.ops.toFixed(3)}）</th>
               <th class="sortable" onclick="sortHitters('avg')">AVG ↕</th>
               <th class="sortable" onclick="sortHitters('hits')">安打 ↕</th>
               <th class="sortable" onclick="sortHitters('hr')">HR ↕</th>
               <th class="sortable" onclick="sortHitters('rbi')">RBI ↕</th>
               <th class="sortable" onclick="sortHitters('runs')">得分 ↕</th>
-              <th>定位標記</th>
             </tr>
           </thead>
           <tbody>
@@ -2680,7 +3202,11 @@ function renderStats() {
               return `
                 <tr>
                   <td class="font-bold">#${h.order}</td>
-                  <td class="font-semibold">${esc(h.name)}</td>
+                  <td>
+                    <div class="font-semibold">${esc(h.name)}</div>
+                    ${renderSkillChips(h.skills)}
+                    ${h.hiddenMetrics ? `<div class="text-xs text-[var(--muted-foreground)] mt-1">${esc(h.hiddenMetrics)}</div>` : ""}
+                  </td>
                   <td class="font-bold" style="color:${opsColor}">${h.ops.toFixed(3)}</td>
                   <td>
                     <div class="progress-track">
@@ -2692,7 +3218,6 @@ function renderStats() {
                   <td class="font-semibold">${h.hr}</td>
                   <td>${h.rbi}</td>
                   <td>${h.runs}</td>
-                  <td><span class="chip ${h.tag.includes("過渡") ? "chip-error" : h.tag.includes("待補") ? "chip-warning" : "chip-neutral"}">${esc(h.tag)}</span></td>
                 </tr>
               `;
             }).join("")}
@@ -2705,8 +3230,8 @@ function renderStats() {
     <section class="panel p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-bold">先發＆牛棚 12 人投球剖析</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">SP1–2（Lee 1.54 / Kluber 3.78）與勝利組穩健；失血集中在 SP3–5（5.87–6.74）與長中繼/敗戰組（7.17–8.06）</p>
+          <h2 class="text-sm font-bold">先發＆牛棚 12 人投球、實機技能＆球種配比剖析</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">標示 🔒 為全隊唯一 HOF 化學光環（不可誤洗）、⚠ 為白銀／青銅劣技，並附上實機球種等級與配球比例</p>
         </div>
         <div class="flex flex-wrap gap-1.5">
           ${[
@@ -2723,10 +3248,10 @@ function renderStats() {
         <table class="data-table tabular-nums">
           <thead>
             <tr>
-              <th>球員</th>
+              <th style="min-width:210px;">球員＆實機技能 / 球種配比</th>
               <th>定位</th>
               <th class="sortable" onclick="sortPitchers('era')">ERA ↕</th>
-              <th style="min-width:120px;">壓制力條</th>
+              <th style="min-width:95px;">壓制力條</th>
               <th>勝-敗</th>
               <th>救援 / 中繼 / CG</th>
               <th class="sortable" onclick="sortPitchers('ip')">局數 ↕</th>
@@ -2740,7 +3265,11 @@ function renderStats() {
               const widthPct = Math.min(100, (p.era / 8.5) * 100);
               return `
                 <tr>
-                  <td class="font-semibold">${esc(p.name)}</td>
+                  <td>
+                    <div class="font-semibold">${esc(p.name)}</div>
+                    ${renderSkillChips(p.skills)}
+                    ${p.pitchMix ? `<div class="text-xs ${p.breakingSharePct >= 55 ? "text-[var(--error)] font-medium" : "text-[var(--muted-foreground)]"} mt-1">${esc(p.pitchMix)}</div>` : ""}
+                  </td>
                   <td><span class="chip chip-neutral">${esc(p.role)}</span></td>
                   <td class="font-bold" style="color:${eraColor}">${p.era.toFixed(2)}</td>
                   <td>
@@ -2850,11 +3379,15 @@ function runGuardrailCheck() {
   const player = document.getElementById("gr-player").value;
   const resType = document.getElementById("gr-resource").value;
   const blocked = ["G. Sizemore", "C. Holderman", "Robin Roberts"];
+  const protectedAura = ["Robin Roberts"];
   const highTier = ["高級潛力重設券", "技改券", "界突卡", "重新分配訓練券"];
   const alerts = [];
 
   if (blocked.includes(player) && highTier.includes(resType)) {
     alerts.push(`嚴禁對過渡／待轉移卡「${player}」投入「${resType}」！`);
+  }
+  if (protectedAura.includes(player) && ["整組洗技", "移出輪值", "移入長期保管", "技改券"].includes(resType)) {
+    alerts.push(`唯一光環紅線攔截：「${player}」持有全隊唯一『投手化學效應 (HOF)』光環！洗除白銀右打專家時必須鎖定化學效應，且不可在牛棚 HOF 接班光環前移出輪值！`);
   }
   if (resType === "高級潛力重設券") {
     const after = state.resources.premiumPotentialReset.value - 1;
@@ -2886,15 +3419,20 @@ function renderPotentials() {
     ...state.potentials.hitters.map((h) => ({ ...h, group: "hitters", groupLabel: "打者" }))
   ];
 
+  const coreEmptyCount = allRows.filter((r) => (r.coreEmpty || 0) > 0 && !r.completed).length;
+  const resetCount = allRows.filter((r) => r.actionType === "reset").length;
+  const transCount = allRows.filter((r) => r.transitional).length;
+
   const filtered = allRows.filter((r) => {
-    if (ui.potentialFilter === "NOTES" && r.actionType !== "urgent_notes" && r.actionType !== "notes") return false;
+    if (ui.potentialFilter === "NOTES" && !((r.coreEmpty || 0) > 0 && !r.completed)) return false;
     if (ui.potentialFilter === "RESET" && r.actionType !== "reset") return false;
     if (ui.potentialFilter === "TRANS" && !r.transitional) return false;
     if (ui.potentialFilter === "HITTERS" && r.group !== "hitters") return false;
     if (ui.potentialFilter === "PITCHERS" && r.group !== "pitchers") return false;
     if (ui.potentialSearch.trim()) {
       const q = ui.potentialSearch.trim().toLowerCase();
-      if (!r.name.toLowerCase().includes(q) && !r.grades.toLowerCase().includes(q) && !r.advice.toLowerCase().includes(q)) return false;
+      const blob = `${r.name} ${r.grades} ${r.advice} ${r.coreNote || ""}`.toLowerCase();
+      if (!blob.includes(q)) return false;
     }
     return true;
   });
@@ -2911,7 +3449,7 @@ function renderPotentials() {
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-bold">潛力重設「留／洗」即時判定器</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">洗出新盤面後填入各格等級，依 Meta_Brain v2.1 規則秒判</p>
+            <p class="text-xs text-[var(--muted-foreground)]">洗出新盤面後填入各格等級，依 Meta_Brain v2.2 規則秒判</p>
           </div>
           <span class="chip chip-primary">T1=B / T2=S+</span>
         </div>
@@ -2920,9 +3458,9 @@ function renderPotentials() {
           <div class="col-span-2 sm:col-span-3">
             <label class="block text-[var(--muted-foreground)] mb-1">目標球員</label>
             <select id="rj-target" class="input-field" onchange="ui.rerollTarget=this.value; ui.rerollResult=null; render();">
-              <option value="H. Gaddis '24" ${ui.rerollTarget === "H. Gaddis '24" ? "selected" : ""}>#1 H. Gaddis '24（投手 MR）</option>
-              <option value="E. Clase '24" ${ui.rerollTarget === "E. Clase '24" ? "selected" : ""}>#2 E. Clase '24（投手 CP）</option>
-              <option value="A. Judge '26" ${ui.rerollTarget === "A. Judge '26" ? "selected" : ""}>#3 A. Judge '26（打者 1 棒）</option>
+              <option value="H. Gaddis '24" ${ui.rerollTarget === "H. Gaddis '24" ? "selected" : ""}>#1 H. Gaddis '24（MR · 變化球佔比 61.7%）</option>
+              <option value="A. Judge '26" ${ui.rerollTarget === "A. Judge '26" ? "selected" : ""}>#2 A. Judge '26（1 棒 · 關鍵 B 卡死）</option>
+              <option value="E. Clase '24" ${ui.rerollTarget === "E. Clase '24" ? "selected" : ""}>E. Clase '24（CP · 已達標畢業）</option>
               <option value="custom_pitcher" ${ui.rerollTarget === "custom_pitcher" ? "selected" : ""}>其他投手</option>
               <option value="custom_hitter" ${ui.rerollTarget === "custom_hitter" ? "selected" : ""}>其他打者</option>
             </select>
@@ -2967,10 +3505,10 @@ function renderPotentials() {
       <div class="panel p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">防呆紅線檢查器（出手前先測）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">自動攔截過渡卡誤投、高級券破底線、訓練券與長期保管陷阱</p>
+            <h2 class="text-sm font-bold">防呆紅線檢查器（含第 6 條唯一光環鎖）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">自動攔截過渡卡誤投、唯一 HOF 光環誤洗、高級券破底線與長期保管陷阱</p>
           </div>
-          <span class="chip chip-error">防呆紅線</span>
+          <span class="chip chip-error">6 條紅線</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
@@ -2986,6 +3524,8 @@ function renderPotentials() {
               <option value="一般潛力重設券">一般潛力重設券</option>
               <option value="高級潛力重設券">高級潛力重設券</option>
               <option value="潛力筆記">初／中階潛力筆記</option>
+              <option value="整組洗技">整組洗技（不鎖技）</option>
+              <option value="移出輪值">移出輪值／轉移卡片</option>
               <option value="技改券">技改券</option>
               <option value="界突卡">界突卡</option>
               <option value="重新分配訓練券">重新分配訓練券</option>
@@ -3006,13 +3546,14 @@ function renderPotentials() {
               <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-0.5">
                 ${ui.guardResult.alerts.map((a) => `<li>${esc(a)}</li>`).join("")}
               </ul>
-            ` : `<p class="text-xs text-[var(--muted-foreground)]">未觸犯任何 Meta_Brain v2.1 紅線規則。</p>`}
+            ` : `<p class="text-xs text-[var(--muted-foreground)]">未觸犯任何 Meta_Brain v2.2 紅線規則。</p>`}
           </div>
         ` : `
           <div class="subpanel p-3 text-xs text-[var(--muted-foreground)] space-y-1">
-            <div class="font-semibold text-[var(--foreground)]">目前受保護紅線名單</div>
+            <div class="font-semibold text-[var(--foreground)]">目前受保護紅線名單（v2.2）</div>
+            <div>· 🔒 唯一光環保護：<strong>Robin Roberts（投手化學效應 HOF）</strong>嚴禁整組洗技或無接班移出</div>
             <div>· 過渡卡禁投高級資源：<strong>G. Sizemore、一般版 C. Holderman、待轉移 Robin Roberts</strong></div>
-            <div>· 高級潛力重設券（×${state.resources.premiumPotentialReset.value}）至少留 1 張 · 訓練重分配券（×${state.resources.trainingRedistTicket.value}）鎖定不花</div>
+            <div>· 高級券（×${state.resources.premiumPotentialReset.value}）至少留 1 張 · 訓練重分配券（×${state.resources.trainingRedistTicket.value}）鎖定不花</div>
           </div>
         `}
       </div>
@@ -3022,8 +3563,8 @@ function renderPotentials() {
     <section class="panel p-4 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
-          <h2 class="text-sm font-bold">全隊 22 人潛力面板健檢雷達</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">標示空格進度、T1/T2 球種門檻狀態與即時建議（補滿後可點擊按鈕標記完成）</p>
+          <h2 class="text-sm font-bold">全隊 22 人潛力面板健檢雷達（核心灰星精準分離）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">只對「核心格有空灰星」跳出補點提示，徹底排除盜壘／短打／牽制等非核心空格誤報</p>
         </div>
         <input type="search" value="${esc(ui.potentialSearch)}" oninput="setPotSearch(this.value)" placeholder="搜尋球員、潛力或建議..." class="input-field sm:w-56" />
       </div>
@@ -3031,9 +3572,9 @@ function renderPotentials() {
       <div class="flex flex-wrap gap-1.5">
         ${[
           ["ALL", `全部 (${allRows.length})`],
-          ["NOTES", "筆記補滿 (7)"],
-          ["RESET", "T0 重設目標 (3)"],
-          ["TRANS", "過渡卡禁投 (3)"],
+          ["NOTES", `核心灰星可補 (${coreEmptyCount})`],
+          ["RESET", `T0 重設目標 (${resetCount})`],
+          ["TRANS", `過渡卡禁投 (${transCount})`],
           ["PITCHERS", "投手 (12)"],
           ["HITTERS", "打者 (10)"]
         ].map(([k, lbl]) => `
@@ -3044,10 +3585,11 @@ function renderPotentials() {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         ${filtered.map((r) => {
           const pct = Math.round((r.used / r.max) * 100);
+          const hasCoreEmpty = (r.coreEmpty || 0) > 0 && !r.completed;
           let chipCls = "chip-neutral";
           if (r.completed) chipCls = "chip-success";
           else if (r.actionType === "urgent_notes") chipCls = "chip-success";
-          else if (r.actionType === "notes") chipCls = "chip-primary";
+          else if (hasCoreEmpty) chipCls = "chip-primary";
           else if (r.actionType === "reset") chipCls = "chip-warning";
           else if (r.actionType === "transitional") chipCls = "chip-error";
 
@@ -3058,8 +3600,10 @@ function renderPotentials() {
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="font-bold text-sm">${esc(r.name)}</span>
                     <span class="text-xs text-[var(--muted-foreground)]">${esc(r.groupLabel)}</span>
-                    ${r.t2Alert && !r.completed ? `<span class="chip chip-success">T2 差 1 格</span>` : ""}
+                    ${hasCoreEmpty ? `<span class="chip chip-success">核心空 ${r.coreEmpty} 格</span>` : `<span class="chip chip-neutral">核心已滿</span>`}
                     ${r.group === "pitchers" && r.t1Pass === false ? `<span class="chip chip-error">未過雙 T1</span>` : ""}
+                    ${r.name === "H. Gaddis '24" ? `<span class="chip chip-error">變化球佔 61.7%</span>` : ""}
+                    ${r.name === "Robin Roberts" ? `<span class="chip chip-warning">🔒 唯一化學光環</span>` : ""}
                   </div>
                 </div>
                 <span class="chip ${chipCls}">${r.completed ? "已完成補滿" : esc(r.priority)}</span>
@@ -3067,20 +3611,20 @@ function renderPotentials() {
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between text-xs tabular-nums">
-                  <span class="text-[var(--muted-foreground)]">潛力進度</span>
-                  <span class="font-semibold">${r.used} / ${r.max}（空 ${Math.max(0, r.max - r.used)} 格 · ${pct}%）</span>
+                  <span class="text-[var(--muted-foreground)]">${esc(r.coreNote || "潛力進度")}</span>
+                  <span class="font-semibold">${r.used} / ${r.max}（${pct}%）</span>
                 </div>
                 <div class="progress-track">
-                  <div class="progress-fill" style="width:${pct}%; background:${r.completed || pct === 100 ? "var(--success)" : r.actionType === "reset" ? "var(--warning)" : "var(--primary)"};"></div>
+                  <div class="progress-fill" style="width:${pct}%; background:${r.completed || !hasCoreEmpty && r.actionType !== "reset" ? "var(--success)" : r.actionType === "reset" ? "var(--warning)" : "var(--primary)"};"></div>
                 </div>
               </div>
 
               <div class="text-xs text-[var(--foreground)] leading-relaxed">${esc(r.grades)}</div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]">
                 <span class="text-xs text-[var(--muted-foreground)]">${esc(r.advice)}</span>
-                ${(r.actionType === "urgent_notes" || r.actionType === "notes") ? `
+                ${(r.coreEmpty || 0) > 0 ? `
                   <button type="button" class="btn-secondary text-xs py-1 px-2.5 shrink-0" onclick="togglePotCompleted('${r.group}', '${esc(r.name)}')">
-                    ${r.completed ? "取消標記" : "標記已補滿"}
+                    ${r.completed ? "取消標記" : "標記核心已補滿"}
                   </button>
                 ` : ""}
               </div>
@@ -3219,9 +3763,30 @@ function renderQueues() {
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="panel p-4 lg:col-span-8 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold">690P 終極最優組合分數配置</h2>
+          <h2 class="text-sm font-bold">690P 終極最優組合分數配置（v2.2 實機覆蓋稽核）</h2>
           <span class="chip chip-success">FMKorea 加權總分 ${state.meta.fmkoreaWeightedScore}</span>
         </div>
+        ${(state.deckScore690.keyBranches || []).length ? `
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[var(--foreground)]">關鍵二選一節點實機加權試算（Moment 卡無年份標籤）</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+              ${state.deckScore690.keyBranches.map((b) => {
+                const isAction = b.status !== "已最優";
+                return `
+                  <div class="${b.status === "強烈建議切換" ? "callout-error" : isAction ? "callout-warning" : "subpanel"} p-3 space-y-1">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <strong class="text-[var(--foreground)]">${esc(b.node)}</strong>
+                      <span class="chip ${b.status === "強烈建議切換" ? "chip-error" : isAction ? "chip-warning" : "chip-success"}">${esc(b.status)}</span>
+                    </div>
+                    <div class="text-[var(--muted-foreground)]">目前：${esc(b.current)}</div>
+                    <div class="font-semibold text-[var(--foreground)]">建議：${esc(b.recommended)}</div>
+                    <div class="text-[var(--muted-foreground)]">${esc(b.reason)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        ` : ""}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <div class="subpanel p-3 space-y-1.5">
             <div class="font-bold text-[var(--primary)]">球隊組合（Team Deck）</div>

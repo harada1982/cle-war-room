@@ -2,7 +2,7 @@
   "meta": {
     "team": "CLE",
     "teamName": "克里夫蘭守護者",
-    "version": "Meta_Brain v2.1",
+    "version": "Meta_Brain v2.2",
     "updatedAt": "2026-12-26",
     "sourceDoc": "https://docs.google.com/document/d/19TQpZkcSw72vdeVZx9Wb71S72lB4j7ozIkQ7htrxTqA/edit",
     "ovr": 160.5,
@@ -237,6 +237,36 @@
         "category": "年份鎖定 680（建議改 2010s）",
         "scores": "12/26 實機抓蟲：原 2020s 僅覆蓋 3/26（Judge/Gaddis/Clase，因 Moment 無年份）；改選 2010s 覆蓋 6/26（含 Kluber/Miller/Allen 925.2 IP）"
       }
+    ],
+    "keyBranches": [
+      {
+        "node": "特別 680（所選年代全能力 +1）",
+        "current": "2020s（實機僅 3/26：Judge/Gaddis/Clase，382.2 IP）",
+        "recommended": "改選 2010s（實機 6/26：含 Kluber/Miller/Allen 共 925.2 IP）",
+        "status": "強烈建議切換",
+        "reason": "Moment 卡無年份標籤！改選 2010s 讓頭號二號先發 Kluber + 41 HLD Miller + Allen 吃滿全能力 +1，實戰局數覆蓋多出 2.4 倍。"
+      },
+      {
+        "node": "特別 440（OVR 80+ 打者 vs 投手）",
+        "current": "OVR 80+ 打者（僅 9 名先發打者上場）",
+        "recommended": "可切 OVR 80+ 投手（12/12 全投手球威+2 / 控球+1）",
+        "status": "ERA 止血優化",
+        "reason": "FMKorea 加權：12 上場投手 × 2.60 = 31.20，高於 9 上場打者（23.40–27.90），可直接幫 ERA 5.01 止血。"
+      },
+      {
+        "node": "特別 615 / 645（所選年代投手）",
+        "current": "2010s（3/12：Kluber / Miller / Allen）",
+        "recommended": "維持 2010s 鎖定",
+        "status": "已最優",
+        "reason": "實機確認 2010s（3/12）＞ 2020s（2/12：Gaddis / Clase），鎖定不動。"
+      },
+      {
+        "node": "球隊 480 / 490（牛棚 vs 先發）",
+        "current": "480 牛棚 + 490 牛棚（7 人）＋ 560 先發（5 人）",
+        "recommended": "維持現制（FMKorea 239.55 最優解）",
+        "status": "已最優",
+        "reason": "牛棚 7 人覆蓋高；待日後免費 Moment Holderman 接管 LR1 後效益更高。"
+      }
     ]
   },
   "season139Baseline": {
@@ -368,7 +398,26 @@
       "hr": 54,
       "rbi": 153,
       "runs": 251,
-      "tag": "WBC外野/新手/一棒"
+      "tag": "WBC外野/新手/一棒",
+      "skills": [
+        {
+          "name": "WBC 外野手",
+          "grade": "S",
+          "tier": "blue"
+        },
+        {
+          "name": "WBC 新手",
+          "grade": "S",
+          "tier": "blue"
+        },
+        {
+          "name": "一棒打者",
+          "grade": "S",
+          "tier": "gold",
+          "lock": true
+        }
+      ],
+      "hiddenMetrics": "1 棒鎖定｜潛力關鍵 B (5/5) 卡死＋盜壘 S 浪費格數"
     },
     {
       "order": 2,
@@ -379,7 +428,25 @@
       "hr": 201,
       "rbi": 392,
       "runs": 343,
-      "tag": "心理戰/聯盟霸主/勝負"
+      "tag": "心理戰/聯盟霸主/勝負",
+      "skills": [
+        {
+          "name": "心理戰",
+          "grade": "S",
+          "tier": "red"
+        },
+        {
+          "name": "聯盟霸主",
+          "grade": "S",
+          "tier": "red"
+        },
+        {
+          "name": "勝負精神",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 20°（黃金區間）｜熱區全紅 8-8-8 / 8-8-8 / 8-8-8"
     },
     {
       "order": 3,
@@ -390,7 +457,28 @@
       "hr": 50,
       "rbi": 167,
       "runs": 184,
-      "tag": "CHIPPER/待清2鋼鐵"
+      "tag": "CHIPPER/待清2鋼鐵",
+      "skills": [
+        {
+          "name": "CHIPPER",
+          "grade": "S",
+          "tier": "red",
+          "lock": true
+        },
+        {
+          "name": "直球專家",
+          "grade": "S2",
+          "tier": "steel",
+          "flaw": true
+        },
+        {
+          "name": "變化球專家",
+          "grade": "S",
+          "tier": "steel",
+          "flaw": true
+        }
+      ],
+      "hiddenMetrics": "CHIPPER 3 棒鎖定｜T0 洗技 #2（鎖 CHIPPER 清 2 鋼鐵技）"
     },
     {
       "order": 4,
@@ -401,7 +489,25 @@
       "hr": 99,
       "rbi": 283,
       "runs": 214,
-      "tag": "WAR/客場/五項"
+      "tag": "WAR/客場/五項",
+      "skills": [
+        {
+          "name": "WAR Leader",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "客場戰神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "五項全能球員",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 17°（黃金區間）｜熱區 8-8-7 / 7-8-8 / 7-7-8"
     },
     {
       "order": 5,
@@ -412,7 +518,25 @@
       "hr": 59,
       "rbi": 183,
       "runs": 161,
-      "tag": "WAR/五項/挑戰者"
+      "tag": "WAR/五項/挑戰者",
+      "skills": [
+        {
+          "name": "WAR Leader",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "五項全能球員",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "挑戰者",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 15°｜熱區 8-4-8 / 5-8-6 / 5-7-5"
     },
     {
       "order": 6,
@@ -423,7 +547,26 @@
       "hr": 43,
       "rbi": 118,
       "runs": 113,
-      "tag": "五項S1/打機/主場"
+      "tag": "五項S1/打機/主場",
+      "skills": [
+        {
+          "name": "五項全能球員",
+          "grade": "S1",
+          "tier": "gold"
+        },
+        {
+          "name": "打擊機器",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "主場優勢",
+          "grade": "S",
+          "tier": "gold",
+          "note": "純模擬僅吃 30% 主場"
+        }
+      ],
+      "hiddenMetrics": "核心潛力已滿（揮大棒 S+ / 關鍵 A+ 無灰星）"
     },
     {
       "order": 7,
@@ -434,7 +577,25 @@
       "hr": 28,
       "rbi": 104,
       "runs": 110,
-      "tag": "全能/客場/主導權"
+      "tag": "全能/客場/主導權",
+      "skills": [
+        {
+          "name": "全能型球員",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "客場戰神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "掌握主導權",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 15°｜熱區 6-5-7 / 7-8-8 / 3-5-6"
     },
     {
       "order": 8,
@@ -445,7 +606,25 @@
       "hr": 21,
       "rbi": 95,
       "runs": 119,
-      "tag": "指揮官/捕引/守專"
+      "tag": "指揮官/捕引/守專",
+      "skills": [
+        {
+          "name": "指揮官",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "捕手引導",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "守備專家",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "純防禦捕手工具人配置｜揮大棒 S1 / 關鍵 A+ 已滿"
     },
     {
       "order": 9,
@@ -456,7 +635,25 @@
       "hr": 12,
       "rbi": 76,
       "runs": 115,
-      "tag": "過渡卡（傳奇/英雄/打機）"
+      "tag": "過渡卡（傳奇/英雄/打機）",
+      "skills": [
+        {
+          "name": "傳奇球員",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "英雄",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "打擊機器",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "hiddenMetrics": "仰角 15°｜熱區 4-7-6 / 7-6-5 / 5-5-7｜過渡卡禁投"
     }
   ],
   "pitchers": [
@@ -469,7 +666,25 @@
       "svHld": "11 CG",
       "ip": 606.0,
       "whip": 0.79,
-      "baa": 0.14
+      "baa": 0.14,
+      "skills": [
+        {
+          "name": "大師",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "王牌雙投",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "挑戰者",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "4 球種全 S：4FB(S) · 2FB(S) · CRV(S) · CH(S)"
     },
     {
       "name": "C. Kluber '17",
@@ -480,7 +695,30 @@
       "svHld": "5 CG",
       "ip": 540.2,
       "whip": 1.06,
-      "baa": 0.206
+      "baa": 0.206,
+      "skills": [
+        {
+          "name": "刻苦訓練",
+          "grade": "S1",
+          "tier": "gold"
+        },
+        {
+          "name": "王牌雙投",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "氣勢",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "黃金精神",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "耀黑 4 技｜2010s 核心（615/645/680 三吃）"
     },
     {
       "name": "Robin Roberts",
@@ -491,7 +729,28 @@
       "svHld": "2 CG",
       "ip": 482.1,
       "whip": 1.46,
-      "baa": 0.275
+      "baa": 0.275,
+      "skills": [
+        {
+          "name": "右打專家",
+          "grade": "S1",
+          "tier": "silver",
+          "flaw": true
+        },
+        {
+          "name": "投手化學效應",
+          "grade": "S",
+          "tier": "red",
+          "aura": true,
+          "lock": true
+        },
+        {
+          "name": "排名競爭",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "3 球種：4FB(S) · SNK(A) · CRV(C)｜全隊唯一投手化學光環！"
     },
     {
       "name": "Jim Bunning",
@@ -502,7 +761,26 @@
       "svHld": "1 CG",
       "ip": 482.2,
       "whip": 1.44,
-      "baa": 0.261
+      "baa": 0.261,
+      "skills": [
+        {
+          "name": "解封潛能狩獵人",
+          "grade": "S",
+          "tier": "red"
+        },
+        {
+          "name": "平常心",
+          "grade": "S",
+          "tier": "bronze",
+          "flaw": true
+        },
+        {
+          "name": "決勝球",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "4 球種：4FB(S) · CRV(A) · CH(A) · SLD(A)"
     },
     {
       "name": "Babe Ruth",
@@ -513,7 +791,26 @@
       "svHld": "1 CG",
       "ip": 462.2,
       "whip": 1.44,
-      "baa": 0.262
+      "baa": 0.262,
+      "skills": [
+        {
+          "name": "火星塞",
+          "grade": "S",
+          "tier": "red"
+        },
+        {
+          "name": "蝴蝶球大師",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "起步優勢",
+          "grade": "S",
+          "tier": "bronze",
+          "flaw": true
+        }
+      ],
+      "pitchMix": "3 球種：4FB(S) · CRV(A) · KN(A)"
     },
     {
       "name": "E. Clase '24",
@@ -524,7 +821,25 @@
       "svHld": "76 SV",
       "ip": 90.2,
       "whip": 1.21,
-      "baa": 0.215
+      "baa": 0.215,
+      "skills": [
+        {
+          "name": "雙重終結者",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "守護神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "挑戰精神",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "重設已達標：快球 A (T1) · 變球 B+ (T1)｜長抑補 2 灰星上 S+"
     },
     {
       "name": "T. Stephan",
@@ -535,7 +850,25 @@
       "svHld": "7 HLD",
       "ip": 31.2,
       "whip": 0.76,
-      "baa": 0.162
+      "baa": 0.162,
+      "skills": [
+        {
+          "name": "首局強投",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "守護神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "凝聚力",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "3 球種：4FB(A) · SFF(A) · SLD(A)"
     },
     {
       "name": "C. Smith",
@@ -546,7 +879,25 @@
       "svHld": "24 HLD",
       "ip": 126.2,
       "whip": 0.99,
-      "baa": 0.192
+      "baa": 0.192,
+      "skills": [
+        {
+          "name": "旋風主角",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "客場戰神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "專精",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "3 球種：4FB(S) · SFF(A) · SWP(A)"
     },
     {
       "name": "A. Miller '16",
@@ -557,7 +908,25 @@
       "svHld": "2 SV / 41 HLD",
       "ip": 116.2,
       "whip": 1.19,
-      "baa": 0.233
+      "baa": 0.233,
+      "skills": [
+        {
+          "name": "刻苦訓練",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "守護神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "必勝組",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "SLD(S) 60.5% · 4FB(A) 34.8% · 2FB(C) 4.7%｜2010s 三吃"
     },
     {
       "name": "H. Gaddis '24",
@@ -568,7 +937,26 @@
       "svHld": "1 SV",
       "ip": 292.0,
       "whip": 1.61,
-      "baa": 0.292
+      "baa": 0.292,
+      "skills": [
+        {
+          "name": "專精",
+          "grade": "S1",
+          "tier": "gold"
+        },
+        {
+          "name": "客場戰神",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "王牌",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "SLD 44.9% · 4FB 38.3% · CH 16.8%（變化球佔 61.7%！變球沒過 T1 極傷）",
+      "breakingSharePct": 61.7
     },
     {
       "name": "C. Allen '13",
@@ -579,7 +967,25 @@
       "svHld": "—",
       "ip": 268.2,
       "whip": 1.66,
-      "baa": 0.292
+      "baa": 0.292,
+      "skills": [
+        {
+          "name": "刻苦訓練",
+          "grade": "S1",
+          "tier": "gold"
+        },
+        {
+          "name": "勝利的搖籃",
+          "grade": "S",
+          "tier": "gold"
+        },
+        {
+          "name": "雙重終結者",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "2010s 核心牛棚（615/645/680 三吃）"
     },
     {
       "name": "C. Holderman",
@@ -590,7 +996,27 @@
       "svHld": "1 SV",
       "ip": 168.2,
       "whip": 1.71,
-      "baa": 0.292
+      "baa": 0.292,
+      "skills": [
+        {
+          "name": "FREE AGENT",
+          "grade": "S",
+          "tier": "green"
+        },
+        {
+          "name": "守護神",
+          "grade": "S",
+          "tier": "gold",
+          "flaw": true,
+          "note": "敗戰組 8 局後才觸發 (35分)"
+        },
+        {
+          "name": "一人投手",
+          "grade": "S",
+          "tier": "gold"
+        }
+      ],
+      "pitchMix": "5 球種：4FB(C) · CUT(C) · SNK(A) · CRV(A) · SWP(A)｜待換 Moment 版"
     }
   ],
   "potentials": {
@@ -603,7 +1029,10 @@
         "actionType": "notes",
         "priority": "筆記補滿",
         "transitional": false,
-        "advice": "12/26 實機核對：揮大棒與關鍵皆 S+ 已滿，可用筆記補滿直球專家 2 顆灰星"
+        "advice": "12/26 實機核對：揮大棒與關鍵皆 S+ 已滿，可用筆記補滿直球專家 2 顆灰星",
+        "coreEmpty": 2,
+        "nonCoreEmpty": 3,
+        "coreNote": "直球專家 2 灰星（揮大棒/關鍵已滿）"
       },
       {
         "name": "S. Kwan",
@@ -613,7 +1042,10 @@
         "actionType": "notes",
         "priority": "筆記補滿",
         "transitional": false,
-        "advice": "不動；關鍵還空 3 格，直接點滿上 S2+"
+        "advice": "不動；關鍵還空 3 格，直接點滿上 S2+",
+        "coreEmpty": 3,
+        "nonCoreEmpty": 12,
+        "coreNote": "關鍵 S 空 3 格（可上 S2+）"
       },
       {
         "name": "Jackie Robinson",
@@ -623,7 +1055,10 @@
         "actionType": "notes",
         "priority": "筆記補滿",
         "transitional": false,
-        "advice": "先不動；揮大棒極高，補滿剩餘空格即可"
+        "advice": "先不動；揮大棒極高，補滿剩餘空格即可",
+        "coreEmpty": 2,
+        "nonCoreEmpty": 2,
+        "coreNote": "剩餘核心空格可補滿"
       },
       {
         "name": "Jim Rice",
@@ -633,7 +1068,10 @@
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動（板凳＋神盤）"
+        "advice": "不動（板凳＋神盤）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "36/36 全滿"
       },
       {
         "name": "T. Harrah",
@@ -643,7 +1081,10 @@
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動"
+        "advice": "不動",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "48/48 全滿"
       },
       {
         "name": "J. Thome '02",
@@ -653,7 +1094,10 @@
         "actionType": "hold",
         "priority": "核心已滿",
         "transitional": false,
-        "advice": "12/26 實機核對：揮大棒 S+ 與關鍵 A+ 皆無灰星已滿，不必浪費筆記點盜壘/傳球"
+        "advice": "12/26 實機核對：揮大棒 S+ 與關鍵 A+ 皆無灰星已滿，不必浪費筆記點盜壘/傳球",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 7,
+        "coreNote": "揮大棒 S+ / 關鍵 A+ 皆滿（僅盜壘/傳球空）"
       },
       {
         "name": "B. Rocchio",
@@ -663,7 +1107,10 @@
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "先不動（揮大棒 S2 MAX 重設風險過高）"
+        "advice": "先不動（揮大棒 S2 MAX 重設風險過高）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 9,
+        "coreNote": "揮大棒 S2 MAX 不動"
       },
       {
         "name": "A. Judge '26",
@@ -671,10 +1118,13 @@
         "max": 28,
         "grades": "揮大棒 S+ MAX、關鍵 B（上限 B+）、盜壘 S MAX、短打 D、傳球 B+",
         "actionType": "reset",
-        "resetRank": 3,
-        "priority": "T0 重設 #3",
+        "resetRank": 2,
+        "priority": "T0 重設 #2",
         "transitional": false,
-        "advice": "打者第 1 順位重設（一般券拚揮大棒 S/S+ ＋ 關鍵 A+/S）"
+        "advice": "打者第 1 順位重設（一般券拚揮大棒 S/S+ ＋ 關鍵 A+/S）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 1,
+        "coreNote": "關鍵 B 5/5 卡死 → T0 重設 #2"
       },
       {
         "name": "G. Sizemore",
@@ -684,7 +1134,10 @@
         "actionType": "transitional",
         "priority": "過渡卡禁投",
         "transitional": true,
-        "advice": "不動（過渡卡，嚴禁投入高級券／技改券／界突卡）"
+        "advice": "不動（過渡卡，嚴禁投入高級券／技改券／界突卡）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 8,
+        "coreNote": "過渡卡不動"
       },
       {
         "name": "B. Naylor",
@@ -694,7 +1147,10 @@
         "actionType": "hold",
         "priority": "核心已滿",
         "transitional": false,
-        "advice": "12/26 實機核對：揮大棒 S1 與關鍵 A+ 皆已滿（無灰星），僅盜壘/短打空，不動"
+        "advice": "12/26 實機核對：揮大棒 S1 與關鍵 A+ 皆已滿（無灰星），僅盜壘/短打空，不動",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 10,
+        "coreNote": "揮大棒 S1 / 關鍵 A+ 皆滿（僅盜壘/短打空）"
       }
     ],
     "pitchers": [
@@ -711,7 +1167,10 @@
         "actionType": "hold",
         "priority": "全滿神盤",
         "transitional": false,
-        "advice": "12/26 實機核對：47/47 已全滿無灰星（快球上限 9 格 S），不動"
+        "advice": "12/26 實機核對：47/47 已全滿無灰星（快球上限 9 格 S），不動",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "47/47 全滿無灰星"
       },
       {
         "name": "Robin Roberts",
@@ -725,7 +1184,10 @@
         "actionType": "transitional",
         "priority": "待洗技/轉移",
         "transitional": true,
-        "advice": "不動（身上背負全隊唯一『投手化學效應』HOF 光環！洗除白銀右打專家時務必鎖定化學效應，切勿整組洗掉或貿然移出）"
+        "advice": "不動（身上背負全隊唯一『投手化學效應』HOF 光環！洗除白銀右打專家時務必鎖定化學效應，切勿整組洗掉或貿然移出）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 3,
+        "coreNote": "核心滿；唯一投手化學光環鎖定"
       },
       {
         "name": "Jim Bunning",
@@ -739,7 +1201,10 @@
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動（長抑 S2＋雙球種過 B）"
+        "advice": "不動（長抑 S2＋雙球種過 B）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "40/40 全滿"
       },
       {
         "name": "Babe Ruth SP",
@@ -753,7 +1218,10 @@
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動（均衡達標）"
+        "advice": "不動（均衡達標）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "36/36 全滿"
       },
       {
         "name": "E. Clase '24",
@@ -769,7 +1237,10 @@
         "priority": "重設達標→補筆記",
         "transitional": false,
         "advice": "立刻鎖盤停洗！用筆記補滿長抑最後 2 顆灰星（A+ → S+）並可補沉穩灰星",
-        "t2Alert": "重設大成功！長抑補 2 格筆記即上 S+"
+        "t2Alert": "重設大成功！長抑補 2 格筆記即上 S+",
+        "coreEmpty": 2,
+        "nonCoreEmpty": 6,
+        "coreNote": "長抑 A+ 餘 2 灰星（補滿上 S+！另有沉穩 4 灰星）"
       },
       {
         "name": "C. Smith",
@@ -784,7 +1255,10 @@
         "actionType": "hold",
         "priority": "極品不動",
         "transitional": false,
-        "advice": "12/26 實機核對：快球 9/9 MAX 無灰星，僅牽制餘 3 格非關鍵，不動"
+        "advice": "12/26 實機核對：快球 9/9 MAX 無灰星，僅牽制餘 3 格非關鍵，不動",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 3,
+        "coreNote": "快球 9/9 MAX 已滿（僅牽制 3 空星）"
       },
       {
         "name": "C. Kluber '17",
@@ -798,7 +1272,10 @@
         "actionType": "hold",
         "priority": "極品不動",
         "transitional": false,
-        "advice": "不動（極品盤面）"
+        "advice": "不動（極品盤面）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "34/34 全滿"
       },
       {
         "name": "A. Miller '16",
@@ -812,7 +1289,10 @@
         "actionType": "hold",
         "priority": "極品不動",
         "transitional": false,
-        "advice": "不動（極品盤面）"
+        "advice": "不動（極品盤面）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 1,
+        "coreNote": "核心已滿極品"
       },
       {
         "name": "C. Holderman",
@@ -826,7 +1306,10 @@
         "actionType": "transitional",
         "priority": "過渡卡禁投",
         "transitional": true,
-        "advice": "不動（待換免費長中繼 Moment 版，嚴禁投入高級資源）"
+        "advice": "不動（待換免費長中繼 Moment 版，嚴禁投入高級資源）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 6,
+        "coreNote": "過渡卡不動"
       },
       {
         "name": "H. Gaddis '24",
@@ -841,7 +1324,10 @@
         "resetRank": 1,
         "priority": "T0 重設 #1",
         "transitional": false,
-        "advice": "實機核對：變球卡死 4 格 C+（差 1 格過 T1 B），但 Gaddis 變化球佔比 61.7%（SLD 44.9%+CH 16.8%），續用一般券洗長抑 S/S+ ＋ 雙球種過 B"
+        "advice": "實機核對：變球卡死 4 格 C+（差 1 格過 T1 B），但 Gaddis 變化球佔比 61.7%（SLD 44.9%+CH 16.8%），續用一般券洗長抑 S/S+ ＋ 雙球種過 B",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 2,
+        "coreNote": "變球 C+ 4/4 卡死（變化球佔比 61.7%！）→ T0 重設 #1"
       },
       {
         "name": "C. Allen '13",
@@ -855,7 +1341,10 @@
         "actionType": "hold",
         "priority": "不動",
         "transitional": false,
-        "advice": "不動（長抑 S+＋雙球種過 B）"
+        "advice": "不動（長抑 S+＋雙球種過 B）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 0,
+        "coreNote": "27/27 全滿"
       },
       {
         "name": "T. Stephan",
@@ -869,7 +1358,10 @@
         "actionType": "hold",
         "priority": "極品不動",
         "transitional": false,
-        "advice": "不動（極品盤面）"
+        "advice": "不動（極品盤面）",
+        "coreEmpty": 0,
+        "nonCoreEmpty": 3,
+        "coreNote": "核心已滿極品"
       }
     ]
   },
@@ -905,22 +1397,22 @@
         "rank": 1,
         "player": "H. Gaddis '24",
         "ticket": "一般券",
-        "goal": "變球卡 C+ 4/4（佔投球 61.7%），續洗長抑 S/S+ ＋ 快/變雙過 B",
+        "goal": "變化球佔比 61.7% 但變球卡 C+ (4/4)，續洗長抑 S/S+ ＋ 雙球種過 B",
         "done": false
       },
       {
         "rank": 2,
-        "player": "E. Clase '24",
-        "ticket": "已完成重設！",
-        "goal": "已洗出長抑 S+ 上限＋快球 A＋變球 B+（補 2 格長抑筆記即畢業）",
-        "done": true
-      },
-      {
-        "rank": 3,
         "player": "A. Judge '26",
         "ticket": "一般券",
         "goal": "關鍵 B (5/5) 卡死＋盜壘 S 浪費格數；拚揮大棒 S/S+ ＋ 關鍵 A+/S",
         "done": false
+      },
+      {
+        "rank": 3,
+        "player": "E. Clase '24",
+        "ticket": "已達標畢業",
+        "goal": "已洗出長抑 S+ 上限＋快球 A＋變球 B+，補 2 格長抑筆記即畢業",
+        "done": true
       }
     ],
     "harvestTrackers": [
@@ -994,6 +1486,14 @@
       "id": "redist_ticket_reserve",
       "title": "訓練重新分配券留存紅線",
       "rule": "12/24 全隊 21 人稽核完畢皆已近/高於單券期望值，現存 1 張留存不花（留給 Fingers / Moment Holderman 或湊 2 張給耀黑卡）。"
+    },
+    {
+      "id": "unique_aura_lock",
+      "title": "全隊唯一 HOF 化學光環保護紅線",
+      "rule": "Robin Roberts 持有全隊唯一『投手化學效應 (HOF)』光環！洗除白銀右打專家時必須鎖定化學效應，嚴禁整組覆蓋或在其他牛棚 HOF 接班光環前將其移出輪值。",
+      "protectedAuraPlayers": [
+        "Robin Roberts"
+      ]
     }
   ],
   "metaRules": {

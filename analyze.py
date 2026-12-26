@@ -151,16 +151,24 @@ def score_skill_effect(
 
 
 def check_red_lines(state: dict[str, Any], player: str, resource_type: str) -> list[str]:
-    """Return any violated Meta_Brain v2.1 guardrails."""
+    """Return any violated Meta_Brain v2.2 guardrails."""
     alerts: list[str] = []
     blocked = set()
+    protected_aura = set()
     for rule in state["redLines"]:
         for p in rule.get("blockedPlayers", []):
             blocked.add(p)
+        for p in rule.get("protectedAuraPlayers", []):
+            protected_aura.add(p)
 
     high_tier_res = {"高級潛力重設券", "技改券", "界突卡", "重新分配訓練券"}
     if player in blocked and resource_type in high_tier_res:
         alerts.append(f"紅線攔截：{player} 屬於過渡／待轉移卡，嚴禁投入 {resource_type}！")
+
+    if player in protected_aura and resource_type in {"整組洗技", "移出輪值", "移入長期保管", "技改券"}:
+        alerts.append(
+            f"唯一光環紅線攔截：{player} 持有全隊唯一『投手化學效應 (HOF)』光環！洗技必須鎖定化學效應，且不可無接班就移出輪值！"
+        )
 
     if resource_type == "高級潛力重設券":
         rem = state["resources"]["premiumPotentialReset"]["value"] - 1
@@ -190,19 +198,27 @@ def generate_summary(state: dict[str, Any]) -> str:
         f"推算單日投打：單日 OPS {latest['impliedDayOps']:.3f} / 單日 ERA {latest['impliedDayEra']:.2f}",
         f"距離目標：世界級 I ({target_rating}+) 尚差 {max(0, rating_gap)} 分｜估計剩餘 ~{est_rem_games} 場",
         "",
-        "【立即零風險提升（筆記補滿）】",
+        "【核心格有空星（零風險筆記補滿）】",
     ]
     for p in state["potentials"]["pitchers"]:
-        if p["actionType"] == "urgent_notes":
-            lines.append(f"  * [投手 T2 門檻] {p['name']} ({p['used']}/{p['max']}): {p['advice']}")
+        if p.get("coreEmpty", 0) > 0:
+            lines.append(f"  * [投手核心空 {p['coreEmpty']} 格] {p['name']}: {p.get('coreNote') or p['advice']}")
     for h in state["potentials"]["hitters"]:
-        if h["actionType"] == "notes":
-            lines.append(f"  * [打者補空格] {h['name']} ({h['used']}/{h['max']}): {h['advice']}")
+        if h.get("coreEmpty", 0) > 0:
+            lines.append(f"  * [打者核心空 {h['coreEmpty']} 格] {h['name']}: {h.get('coreNote') or h['advice']}")
 
     lines.append("")
-    lines.append("【T0 重設順位（一般券 39 張）】")
+    lines.append("【T0 重設順位（一般券）】")
     for q in state["queues"]["potentialResetT0"]:
-        lines.append(f"  {q['rank']}. {q['player']} ({q['ticket']}): {q['goal']}")
+        mark = "[完成]" if q.get("done") else f"#{q['rank']}"
+        lines.append(f"  {mark} {q['player']} ({q['ticket']}): {q['goal']}")
+
+    branches = [b for b in state.get("deckScore690", {}).get("keyBranches", []) if b.get("status") != "已最優"]
+    if branches:
+        lines.append("")
+        lines.append("【690P 組合分數實機優化建議】")
+        for b in branches:
+            lines.append(f"  * [{b['status']}] {b['node']}：{b['recommended']}")
 
     return "\n".join(lines)
 

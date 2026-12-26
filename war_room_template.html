@@ -464,7 +464,7 @@ const INITIAL_STATE = {
 };
 /*__CLE_STATE_END__*/
 
-const STORAGE_KEY = "cle_war_room_state_v2_1";
+const STORAGE_KEY = "cle_war_room_state_v2_2";
 const GRADE_ORDER = ["D", "D+", "C", "C+", "B", "B+", "A", "A+", "S", "S+", "S1", "S2", "S3"];
 
 let state = loadState();
@@ -600,6 +600,20 @@ function renderHeader() {
   document.getElementById("hdr-fm").textContent = state.meta.fmkoreaWeightedScore;
 }
 
+function renderSkillChips(skills) {
+  if (!Array.isArray(skills) || !skills.length) return "";
+  return `<div class="flex flex-wrap gap-1 mt-1">${skills.map((sk) => {
+    let cls = "chip-neutral";
+    let prefix = "";
+    if (sk.flaw) { cls = "chip-error"; prefix = "⚠ "; }
+    else if (sk.aura) { cls = "chip-warning"; prefix = "🔒 "; }
+    else if (sk.tier === "red") { cls = "chip-warning"; prefix = "HOF "; }
+    else if (sk.tier === "green") { cls = "chip-success"; }
+    else if (sk.tier === "blue") { cls = "chip-primary"; }
+    return `<span class="chip ${cls}" title="${esc(sk.note || "")}">${prefix}${esc(sk.name)} ${esc(sk.grade)}</span>`;
+  }).join("")}</div>`;
+}
+
 /* ==================== TAB 1: OVERVIEW ==================== */
 function renderOverview() {
   const deltas = computeDeltas(state.season140History);
@@ -611,20 +625,29 @@ function renderOverview() {
   const estRemGames = Math.max(0, state.meta.targets.seasonGamesEstimate - latest.games);
   const premLeft = state.resources.premiumPotentialReset.value;
 
-  // Dynamic top actions
-  const urgentNotes = state.potentials.pitchers.filter((p) => p.actionType === "urgent_notes" && !p.completed);
-  const hitterNotes = state.potentials.hitters.filter((h) => h.actionType === "notes" && !h.completed);
+  // Dynamic top actions (v2.2: strict coreEmpty filtering + 690P branch alerts)
+  const coreNotePitchers = state.potentials.pitchers.filter((p) => (p.coreEmpty || 0) > 0 && !p.completed);
+  const coreNoteHitters = state.potentials.hitters.filter((h) => (h.coreEmpty || 0) > 0 && !h.completed);
   const nextReset = state.queues.potentialResetT0.find((q) => !q.done);
   const nextSkill = state.queues.skillChangeT0.find((q) => !q.done);
+  const deckBranches = (state.deckScore690?.keyBranches || []).filter((b) => b.status !== "已最優");
   const worstPitchers = [...state.pitchers].sort((a, b) => b.era - a.era).slice(0, 3);
 
   const actions = [];
-  if (urgentNotes.length) {
+  if (coreNotePitchers.length) {
     actions.push({
       level: "success",
-      badge: "零風險即時強化",
-      title: `立刻用筆記點滿 ${urgentNotes.map((p) => p.name).join("、")} 快球空格`,
-      detail: `皆只差 1 格即跨過 Tier 2（S+）觸發「球種階級 +1」。目前庫存初階 ${fmtNum(state.resources.lowPotentialNoteA.value)}／中階 ${fmtNum(state.resources.midPotentialNoteA.value)} 充裕。`
+      badge: "零風險即時強化（核心灰星）",
+      title: `立刻用筆記點滿 ${coreNotePitchers.map((p) => `${p.name}（核心空 ${p.coreEmpty} 格）`).join("、")}`,
+      detail: `${coreNotePitchers.map((p) => p.coreNote || p.advice).join("；")} 目前筆記庫存初階 ${fmtNum(state.resources.lowPotentialNoteA.value)}／中階 ${fmtNum(state.resources.midPotentialNoteA.value)} 充裕。`
+    });
+  }
+  if (deckBranches.length) {
+    actions.push({
+      level: "warning",
+      badge: "690P 實機抓蟲優化",
+      title: deckBranches[0].node + " → " + deckBranches[0].recommended,
+      detail: deckBranches[0].reason
     });
   }
   if (latest.dRating !== null && (latest.dayEra >= 5.5 || latest.dWinPct < 35)) {
@@ -632,7 +655,7 @@ function renderOverview() {
       level: "error",
       badge: `${latest.label} 異常警報`,
       title: `單日 Δ（${latest.dGames}G）勝率跌至 ${fmtPct(latest.dWinPct)}，推算單日 ERA ${latest.dayEra.toFixed(2)} / OPS ${latest.dayOps.toFixed(3)}`,
-      detail: `主要失血點：${worstPitchers.map((p) => `${p.name} (${p.role} ${p.era.toFixed(2)})`).join("、")}。切勿將一般版 Holderman 調回 LR1（S140 已實測駁回）。`
+      detail: `主要失血點：${worstPitchers.map((p) => `${p.name} (${p.role} ${p.era.toFixed(2)})`).join("、")}。切勿將一般版 Holderman 調回 LR1。`
     });
   }
   if (nextReset) {
@@ -643,20 +666,20 @@ function renderOverview() {
       detail: nextReset.goal
     });
   }
-  if (hitterNotes.length) {
+  if (coreNoteHitters.length) {
     actions.push({
       level: "primary",
-      badge: "打線筆記補點",
-      title: `尚有 ${hitterNotes.length} 名主力打者有未點滿空格`,
-      detail: hitterNotes.map((h) => `${h.name} (${h.used}/${h.max})`).join(" · ")
+      badge: "打線核心灰星補點",
+      title: `僅剩 ${coreNoteHitters.length} 名打者核心格有灰星（其餘皆核心已滿）`,
+      detail: coreNoteHitters.map((h) => `${h.name}（${h.coreNote || `空 ${h.coreEmpty} 格`}）`).join(" · ")
     });
   }
   if (nextSkill) {
     actions.push({
       level: "warning",
-      badge: `T0 洗技 #${nextSkill.rank}`,
+      badge: `T0 洗技 #${nextSkill.rank}（含光環保護）`,
       title: `${nextSkill.player}：${nextSkill.goal}`,
-      detail: `保留高級潛力重設券（現 ${premLeft} 張，至少留 1 張）與重新分配訓練券（現 ${state.resources.trainingRedistTicket.value} 張，鎖定不花）。`
+      detail: `高級券（現 ${premLeft} 張，至少留 1 張）與訓練重分配券（現 ${state.resources.trainingRedistTicket.value} 張）維持鎖定。`
     });
   }
 
@@ -1062,8 +1085,8 @@ function renderStats() {
     <section class="panel p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-bold">固定 1–9 打序數據剖析（點擊欄位可排序）</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">前段核心（Ruth 1.045 / Kwan .848）貢獻全隊 52% 全壘打；6–9 棒 OPS 全數低於 .520</p>
+          <h2 class="text-sm font-bold">固定 1–9 打序數據、實機三技＆隱藏指標剖析（點擊欄位可排序）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">標示 ⚠ 為待洗劣技、🔒 為鎖定技能；下方同步呈現實機仰角與九宮格熱區</p>
         </div>
         <span class="chip chip-neutral">板凳 HOF：${esc(state.bench[0].name)}</span>
       </div>
@@ -1072,15 +1095,14 @@ function renderStats() {
           <thead>
             <tr>
               <th class="sortable" onclick="sortHitters('order')">棒次 ↕</th>
-              <th>球員</th>
+              <th style="min-width:190px;">球員＆實機技能 / 隱藏指標</th>
               <th class="sortable" onclick="sortHitters('ops')">OPS ↕</th>
-              <th style="min-width:130px;">火力條（對照團隊 .655）</th>
+              <th style="min-width:100px;">火力條（對照 ${teamH.ops.toFixed(3)}）</th>
               <th class="sortable" onclick="sortHitters('avg')">AVG ↕</th>
               <th class="sortable" onclick="sortHitters('hits')">安打 ↕</th>
               <th class="sortable" onclick="sortHitters('hr')">HR ↕</th>
               <th class="sortable" onclick="sortHitters('rbi')">RBI ↕</th>
               <th class="sortable" onclick="sortHitters('runs')">得分 ↕</th>
-              <th>定位標記</th>
             </tr>
           </thead>
           <tbody>
@@ -1090,7 +1112,11 @@ function renderStats() {
               return `
                 <tr>
                   <td class="font-bold">#${h.order}</td>
-                  <td class="font-semibold">${esc(h.name)}</td>
+                  <td>
+                    <div class="font-semibold">${esc(h.name)}</div>
+                    ${renderSkillChips(h.skills)}
+                    ${h.hiddenMetrics ? `<div class="text-xs text-[var(--muted-foreground)] mt-1">${esc(h.hiddenMetrics)}</div>` : ""}
+                  </td>
                   <td class="font-bold" style="color:${opsColor}">${h.ops.toFixed(3)}</td>
                   <td>
                     <div class="progress-track">
@@ -1102,7 +1128,6 @@ function renderStats() {
                   <td class="font-semibold">${h.hr}</td>
                   <td>${h.rbi}</td>
                   <td>${h.runs}</td>
-                  <td><span class="chip ${h.tag.includes("過渡") ? "chip-error" : h.tag.includes("待補") ? "chip-warning" : "chip-neutral"}">${esc(h.tag)}</span></td>
                 </tr>
               `;
             }).join("")}
@@ -1115,8 +1140,8 @@ function renderStats() {
     <section class="panel p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-bold">先發＆牛棚 12 人投球剖析</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">SP1–2（Lee 1.54 / Kluber 3.78）與勝利組穩健；失血集中在 SP3–5（5.87–6.74）與長中繼/敗戰組（7.17–8.06）</p>
+          <h2 class="text-sm font-bold">先發＆牛棚 12 人投球、實機技能＆球種配比剖析</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">標示 🔒 為全隊唯一 HOF 化學光環（不可誤洗）、⚠ 為白銀／青銅劣技，並附上實機球種等級與配球比例</p>
         </div>
         <div class="flex flex-wrap gap-1.5">
           ${[
@@ -1133,10 +1158,10 @@ function renderStats() {
         <table class="data-table tabular-nums">
           <thead>
             <tr>
-              <th>球員</th>
+              <th style="min-width:210px;">球員＆實機技能 / 球種配比</th>
               <th>定位</th>
               <th class="sortable" onclick="sortPitchers('era')">ERA ↕</th>
-              <th style="min-width:120px;">壓制力條</th>
+              <th style="min-width:95px;">壓制力條</th>
               <th>勝-敗</th>
               <th>救援 / 中繼 / CG</th>
               <th class="sortable" onclick="sortPitchers('ip')">局數 ↕</th>
@@ -1150,7 +1175,11 @@ function renderStats() {
               const widthPct = Math.min(100, (p.era / 8.5) * 100);
               return `
                 <tr>
-                  <td class="font-semibold">${esc(p.name)}</td>
+                  <td>
+                    <div class="font-semibold">${esc(p.name)}</div>
+                    ${renderSkillChips(p.skills)}
+                    ${p.pitchMix ? `<div class="text-xs ${p.breakingSharePct >= 55 ? "text-[var(--error)] font-medium" : "text-[var(--muted-foreground)]"} mt-1">${esc(p.pitchMix)}</div>` : ""}
+                  </td>
                   <td><span class="chip chip-neutral">${esc(p.role)}</span></td>
                   <td class="font-bold" style="color:${eraColor}">${p.era.toFixed(2)}</td>
                   <td>
@@ -1260,11 +1289,15 @@ function runGuardrailCheck() {
   const player = document.getElementById("gr-player").value;
   const resType = document.getElementById("gr-resource").value;
   const blocked = ["G. Sizemore", "C. Holderman", "Robin Roberts"];
+  const protectedAura = ["Robin Roberts"];
   const highTier = ["高級潛力重設券", "技改券", "界突卡", "重新分配訓練券"];
   const alerts = [];
 
   if (blocked.includes(player) && highTier.includes(resType)) {
     alerts.push(`嚴禁對過渡／待轉移卡「${player}」投入「${resType}」！`);
+  }
+  if (protectedAura.includes(player) && ["整組洗技", "移出輪值", "移入長期保管", "技改券"].includes(resType)) {
+    alerts.push(`唯一光環紅線攔截：「${player}」持有全隊唯一『投手化學效應 (HOF)』光環！洗除白銀右打專家時必須鎖定化學效應，且不可在牛棚 HOF 接班光環前移出輪值！`);
   }
   if (resType === "高級潛力重設券") {
     const after = state.resources.premiumPotentialReset.value - 1;
@@ -1296,15 +1329,20 @@ function renderPotentials() {
     ...state.potentials.hitters.map((h) => ({ ...h, group: "hitters", groupLabel: "打者" }))
   ];
 
+  const coreEmptyCount = allRows.filter((r) => (r.coreEmpty || 0) > 0 && !r.completed).length;
+  const resetCount = allRows.filter((r) => r.actionType === "reset").length;
+  const transCount = allRows.filter((r) => r.transitional).length;
+
   const filtered = allRows.filter((r) => {
-    if (ui.potentialFilter === "NOTES" && r.actionType !== "urgent_notes" && r.actionType !== "notes") return false;
+    if (ui.potentialFilter === "NOTES" && !((r.coreEmpty || 0) > 0 && !r.completed)) return false;
     if (ui.potentialFilter === "RESET" && r.actionType !== "reset") return false;
     if (ui.potentialFilter === "TRANS" && !r.transitional) return false;
     if (ui.potentialFilter === "HITTERS" && r.group !== "hitters") return false;
     if (ui.potentialFilter === "PITCHERS" && r.group !== "pitchers") return false;
     if (ui.potentialSearch.trim()) {
       const q = ui.potentialSearch.trim().toLowerCase();
-      if (!r.name.toLowerCase().includes(q) && !r.grades.toLowerCase().includes(q) && !r.advice.toLowerCase().includes(q)) return false;
+      const blob = `${r.name} ${r.grades} ${r.advice} ${r.coreNote || ""}`.toLowerCase();
+      if (!blob.includes(q)) return false;
     }
     return true;
   });
@@ -1321,7 +1359,7 @@ function renderPotentials() {
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-bold">潛力重設「留／洗」即時判定器</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">洗出新盤面後填入各格等級，依 Meta_Brain v2.1 規則秒判</p>
+            <p class="text-xs text-[var(--muted-foreground)]">洗出新盤面後填入各格等級，依 Meta_Brain v2.2 規則秒判</p>
           </div>
           <span class="chip chip-primary">T1=B / T2=S+</span>
         </div>
@@ -1330,9 +1368,9 @@ function renderPotentials() {
           <div class="col-span-2 sm:col-span-3">
             <label class="block text-[var(--muted-foreground)] mb-1">目標球員</label>
             <select id="rj-target" class="input-field" onchange="ui.rerollTarget=this.value; ui.rerollResult=null; render();">
-              <option value="H. Gaddis '24" ${ui.rerollTarget === "H. Gaddis '24" ? "selected" : ""}>#1 H. Gaddis '24（投手 MR）</option>
-              <option value="E. Clase '24" ${ui.rerollTarget === "E. Clase '24" ? "selected" : ""}>#2 E. Clase '24（投手 CP）</option>
-              <option value="A. Judge '26" ${ui.rerollTarget === "A. Judge '26" ? "selected" : ""}>#3 A. Judge '26（打者 1 棒）</option>
+              <option value="H. Gaddis '24" ${ui.rerollTarget === "H. Gaddis '24" ? "selected" : ""}>#1 H. Gaddis '24（MR · 變化球佔比 61.7%）</option>
+              <option value="A. Judge '26" ${ui.rerollTarget === "A. Judge '26" ? "selected" : ""}>#2 A. Judge '26（1 棒 · 關鍵 B 卡死）</option>
+              <option value="E. Clase '24" ${ui.rerollTarget === "E. Clase '24" ? "selected" : ""}>E. Clase '24（CP · 已達標畢業）</option>
               <option value="custom_pitcher" ${ui.rerollTarget === "custom_pitcher" ? "selected" : ""}>其他投手</option>
               <option value="custom_hitter" ${ui.rerollTarget === "custom_hitter" ? "selected" : ""}>其他打者</option>
             </select>
@@ -1377,10 +1415,10 @@ function renderPotentials() {
       <div class="panel p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">防呆紅線檢查器（出手前先測）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">自動攔截過渡卡誤投、高級券破底線、訓練券與長期保管陷阱</p>
+            <h2 class="text-sm font-bold">防呆紅線檢查器（含第 6 條唯一光環鎖）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">自動攔截過渡卡誤投、唯一 HOF 光環誤洗、高級券破底線與長期保管陷阱</p>
           </div>
-          <span class="chip chip-error">防呆紅線</span>
+          <span class="chip chip-error">6 條紅線</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
@@ -1396,6 +1434,8 @@ function renderPotentials() {
               <option value="一般潛力重設券">一般潛力重設券</option>
               <option value="高級潛力重設券">高級潛力重設券</option>
               <option value="潛力筆記">初／中階潛力筆記</option>
+              <option value="整組洗技">整組洗技（不鎖技）</option>
+              <option value="移出輪值">移出輪值／轉移卡片</option>
               <option value="技改券">技改券</option>
               <option value="界突卡">界突卡</option>
               <option value="重新分配訓練券">重新分配訓練券</option>
@@ -1416,13 +1456,14 @@ function renderPotentials() {
               <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-0.5">
                 ${ui.guardResult.alerts.map((a) => `<li>${esc(a)}</li>`).join("")}
               </ul>
-            ` : `<p class="text-xs text-[var(--muted-foreground)]">未觸犯任何 Meta_Brain v2.1 紅線規則。</p>`}
+            ` : `<p class="text-xs text-[var(--muted-foreground)]">未觸犯任何 Meta_Brain v2.2 紅線規則。</p>`}
           </div>
         ` : `
           <div class="subpanel p-3 text-xs text-[var(--muted-foreground)] space-y-1">
-            <div class="font-semibold text-[var(--foreground)]">目前受保護紅線名單</div>
+            <div class="font-semibold text-[var(--foreground)]">目前受保護紅線名單（v2.2）</div>
+            <div>· 🔒 唯一光環保護：<strong>Robin Roberts（投手化學效應 HOF）</strong>嚴禁整組洗技或無接班移出</div>
             <div>· 過渡卡禁投高級資源：<strong>G. Sizemore、一般版 C. Holderman、待轉移 Robin Roberts</strong></div>
-            <div>· 高級潛力重設券（×${state.resources.premiumPotentialReset.value}）至少留 1 張 · 訓練重分配券（×${state.resources.trainingRedistTicket.value}）鎖定不花</div>
+            <div>· 高級券（×${state.resources.premiumPotentialReset.value}）至少留 1 張 · 訓練重分配券（×${state.resources.trainingRedistTicket.value}）鎖定不花</div>
           </div>
         `}
       </div>
@@ -1432,8 +1473,8 @@ function renderPotentials() {
     <section class="panel p-4 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
-          <h2 class="text-sm font-bold">全隊 22 人潛力面板健檢雷達</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">標示空格進度、T1/T2 球種門檻狀態與即時建議（補滿後可點擊按鈕標記完成）</p>
+          <h2 class="text-sm font-bold">全隊 22 人潛力面板健檢雷達（核心灰星精準分離）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">只對「核心格有空灰星」跳出補點提示，徹底排除盜壘／短打／牽制等非核心空格誤報</p>
         </div>
         <input type="search" value="${esc(ui.potentialSearch)}" oninput="setPotSearch(this.value)" placeholder="搜尋球員、潛力或建議..." class="input-field sm:w-56" />
       </div>
@@ -1441,9 +1482,9 @@ function renderPotentials() {
       <div class="flex flex-wrap gap-1.5">
         ${[
           ["ALL", `全部 (${allRows.length})`],
-          ["NOTES", "筆記補滿 (7)"],
-          ["RESET", "T0 重設目標 (3)"],
-          ["TRANS", "過渡卡禁投 (3)"],
+          ["NOTES", `核心灰星可補 (${coreEmptyCount})`],
+          ["RESET", `T0 重設目標 (${resetCount})`],
+          ["TRANS", `過渡卡禁投 (${transCount})`],
           ["PITCHERS", "投手 (12)"],
           ["HITTERS", "打者 (10)"]
         ].map(([k, lbl]) => `
@@ -1454,10 +1495,11 @@ function renderPotentials() {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         ${filtered.map((r) => {
           const pct = Math.round((r.used / r.max) * 100);
+          const hasCoreEmpty = (r.coreEmpty || 0) > 0 && !r.completed;
           let chipCls = "chip-neutral";
           if (r.completed) chipCls = "chip-success";
           else if (r.actionType === "urgent_notes") chipCls = "chip-success";
-          else if (r.actionType === "notes") chipCls = "chip-primary";
+          else if (hasCoreEmpty) chipCls = "chip-primary";
           else if (r.actionType === "reset") chipCls = "chip-warning";
           else if (r.actionType === "transitional") chipCls = "chip-error";
 
@@ -1468,8 +1510,10 @@ function renderPotentials() {
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="font-bold text-sm">${esc(r.name)}</span>
                     <span class="text-xs text-[var(--muted-foreground)]">${esc(r.groupLabel)}</span>
-                    ${r.t2Alert && !r.completed ? `<span class="chip chip-success">T2 差 1 格</span>` : ""}
+                    ${hasCoreEmpty ? `<span class="chip chip-success">核心空 ${r.coreEmpty} 格</span>` : `<span class="chip chip-neutral">核心已滿</span>`}
                     ${r.group === "pitchers" && r.t1Pass === false ? `<span class="chip chip-error">未過雙 T1</span>` : ""}
+                    ${r.name === "H. Gaddis '24" ? `<span class="chip chip-error">變化球佔 61.7%</span>` : ""}
+                    ${r.name === "Robin Roberts" ? `<span class="chip chip-warning">🔒 唯一化學光環</span>` : ""}
                   </div>
                 </div>
                 <span class="chip ${chipCls}">${r.completed ? "已完成補滿" : esc(r.priority)}</span>
@@ -1477,20 +1521,20 @@ function renderPotentials() {
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between text-xs tabular-nums">
-                  <span class="text-[var(--muted-foreground)]">潛力進度</span>
-                  <span class="font-semibold">${r.used} / ${r.max}（空 ${Math.max(0, r.max - r.used)} 格 · ${pct}%）</span>
+                  <span class="text-[var(--muted-foreground)]">${esc(r.coreNote || "潛力進度")}</span>
+                  <span class="font-semibold">${r.used} / ${r.max}（${pct}%）</span>
                 </div>
                 <div class="progress-track">
-                  <div class="progress-fill" style="width:${pct}%; background:${r.completed || pct === 100 ? "var(--success)" : r.actionType === "reset" ? "var(--warning)" : "var(--primary)"};"></div>
+                  <div class="progress-fill" style="width:${pct}%; background:${r.completed || !hasCoreEmpty && r.actionType !== "reset" ? "var(--success)" : r.actionType === "reset" ? "var(--warning)" : "var(--primary)"};"></div>
                 </div>
               </div>
 
               <div class="text-xs text-[var(--foreground)] leading-relaxed">${esc(r.grades)}</div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]">
                 <span class="text-xs text-[var(--muted-foreground)]">${esc(r.advice)}</span>
-                ${(r.actionType === "urgent_notes" || r.actionType === "notes") ? `
+                ${(r.coreEmpty || 0) > 0 ? `
                   <button type="button" class="btn-secondary text-xs py-1 px-2.5 shrink-0" onclick="togglePotCompleted('${r.group}', '${esc(r.name)}')">
-                    ${r.completed ? "取消標記" : "標記已補滿"}
+                    ${r.completed ? "取消標記" : "標記核心已補滿"}
                   </button>
                 ` : ""}
               </div>
@@ -1629,9 +1673,30 @@ function renderQueues() {
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="panel p-4 lg:col-span-8 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold">690P 終極最優組合分數配置</h2>
+          <h2 class="text-sm font-bold">690P 終極最優組合分數配置（v2.2 實機覆蓋稽核）</h2>
           <span class="chip chip-success">FMKorea 加權總分 ${state.meta.fmkoreaWeightedScore}</span>
         </div>
+        ${(state.deckScore690.keyBranches || []).length ? `
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[var(--foreground)]">關鍵二選一節點實機加權試算（Moment 卡無年份標籤）</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+              ${state.deckScore690.keyBranches.map((b) => {
+                const isAction = b.status !== "已最優";
+                return `
+                  <div class="${b.status === "強烈建議切換" ? "callout-error" : isAction ? "callout-warning" : "subpanel"} p-3 space-y-1">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <strong class="text-[var(--foreground)]">${esc(b.node)}</strong>
+                      <span class="chip ${b.status === "強烈建議切換" ? "chip-error" : isAction ? "chip-warning" : "chip-success"}">${esc(b.status)}</span>
+                    </div>
+                    <div class="text-[var(--muted-foreground)]">目前：${esc(b.current)}</div>
+                    <div class="font-semibold text-[var(--foreground)]">建議：${esc(b.recommended)}</div>
+                    <div class="text-[var(--muted-foreground)]">${esc(b.reason)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        ` : ""}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <div class="subpanel p-3 space-y-1.5">
             <div class="font-bold text-[var(--primary)]">球隊組合（Team Deck）</div>
