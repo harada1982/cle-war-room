@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLE 守護者專屬互動戰情系統 — Meta_Brain v2.1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .subpanel {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+    }
+    .tab-btn {
+      color: var(--muted-foreground);
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--foreground);
+      background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .chip-neutral {
+      background: color-mix(in srgb, var(--muted-foreground) 14%, transparent);
+      color: var(--foreground);
+    }
+    .chip-primary {
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--primary);
+    }
+    .chip-success {
+      background: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+    }
+    .chip-warning {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+    }
+    .chip-error {
+      background: color-mix(in srgb, var(--error) 15%, transparent);
+      color: var(--error);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: opacity 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { opacity: 0.85; }
+    .input-field {
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      width: 100%;
+    }
+    .input-field:focus {
+      outline: 2px solid color-mix(in srgb, var(--primary) 40%, transparent);
+      border-color: var(--primary);
+    }
+    .filter-pill {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .data-table th {
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table th.sortable { cursor: pointer; user-select: none; }
+    .data-table th.sortable:hover { color: var(--foreground); }
+    .data-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:hover {
+      background: color-mix(in srgb, var(--foreground) 3%, transparent);
+    }
+    .progress-track {
+      height: 7px;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.25s ease;
+    }
+    .callout-error {
+      background: color-mix(in srgb, var(--error) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+      border-radius: 10px;
+    }
+    .callout-warning {
+      background: color-mix(in srgb, var(--warning) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+      border-radius: 10px;
+    }
+    .callout-success {
+      background: color-mix(in srgb, var(--success) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+      border-radius: 10px;
+    }
+    .callout-primary {
+      background: color-mix(in srgb, var(--primary) 9%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      border-radius: 10px;
+    }
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+      border-radius: 9999px;
+    }
+  </style>
+
+  <style id="standalone-theme">
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --accent: #dbeafe;
+      --link: #1d4ed8;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #ea580c;
+      --chart-5: #dc2626;
+      --chart-6: #0284c7;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #161f33;
+      --sidebar: #0f172a;
+      --border: #24324a;
+      --card-border: #24324a;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #f1f5f9;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-4: #fb923c;
+      --chart-5: #f87171;
+      --chart-6: #38bdf8;
+    }
+  </style>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("cle_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+      window.toggleThemeMode = function () {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("cle_theme", isDark ? "dark" : "light");
+      };
+    })();
+  </script>
+
+</head>
+<body class="antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <!-- Top Header -->
+    <header class="panel px-4 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+            CLE 克里夫蘭守護者｜互動戰情系統
+          </h1>
+          <span id="hdr-version" class="chip chip-primary">Meta_Brain v2.1</span>
+          <span id="hdr-date" class="chip chip-neutral">更新：2026-12-26</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          OVR <strong id="hdr-ovr" class="text-[var(--foreground)] tabular-nums">160.5</strong>
+          · 組合分數 <strong id="hdr-deck" class="text-[var(--foreground)] tabular-nums">690P / 690P</strong>
+          · FMKorea 加權 <strong id="hdr-fm" class="text-[var(--foreground)] tabular-nums">239.55</strong>
+          · 目標：純模擬穩站 <strong class="text-[var(--foreground)]">世界級 I (2400+)</strong> ＆ <strong class="text-[var(--foreground)]">分區宇宙 TOP 1,000</strong>
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" onclick="switchTab('sync')" class="btn-primary text-xs">
+          ＋ 每日更新 / 截圖同步
+        </button>
+        <button type="button" onclick="toggleThemeMode()" class="btn-secondary text-xs">深／淺色</button>
+        <button type="button" onclick="exportMarkdown()" class="btn-secondary text-xs">
+          匯出 Meta_Brain.md
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="border-b border-[var(--border)] flex items-center gap-1 overflow-x-auto whitespace-nowrap scrollbar-thin" role="tablist">
+      <button type="button" class="tab-btn active px-3.5 py-2.5 text-sm" data-tab="overview" onclick="switchTab('overview')">戰情總覽</button>
+      <button type="button" class="tab-btn px-3.5 py-2.5 text-sm" data-tab="intel" onclick="switchTab('intel')">官方＆日韓情報</button>
+      <button type="button" class="tab-btn px-3.5 py-2.5 text-sm" data-tab="stats" onclick="switchTab('stats')">投打剖析</button>
+      <button type="button" class="tab-btn px-3.5 py-2.5 text-sm" data-tab="potentials" onclick="switchTab('potentials')">22 人潛力＆重設判定</button>
+      <button type="button" class="tab-btn px-3.5 py-2.5 text-sm" data-tab="queues" onclick="switchTab('queues')">養成排程＆690P</button>
+      <button type="button" class="tab-btn px-3.5 py-2.5 text-sm" data-tab="rules" onclick="switchTab('rules')">Meta_Brain 評分表</button>
+      <button type="button" class="tab-btn px-3.5 py-2.5 text-sm" data-tab="sync" onclick="switchTab('sync')">每日更新＆同步</button>
+    </nav>
+
+    <!-- Toast Banner -->
+    <div id="toast" class="hidden callout-success px-4 py-2.5 text-xs font-medium text-[var(--success)] flex items-center justify-between gap-2">
+      <span id="toast-msg"></span>
+      <button type="button" onclick="hideToast()" class="text-xs underline">關閉</button>
+    </div>
+
+    <!-- Main Content Container -->
+    <main id="app-content" class="space-y-4 min-w-0"></main>
+  </div>
+
+  <script>
+/*__CLE_STATE_START__*/
+const INITIAL_STATE = {
+  "meta": {
+    "team": "CLE",
+    "teamName": "克里夫蘭守護者",
+    "version": "Meta_Brain v2.1",
+    "updatedAt": "2026-12-26",
+    "sourceDoc": "https://docs.google.com/document/d/19TQpZkcSw72vdeVZx9Wb71S72lB4j7ozIkQ7htrxTqA/edit",
+    "ovr": 160.5,
+    "deckScore": 690,
+    "deckScoreMax": 690,
+    "fmkoreaWeightedScore": 239.55,
+    "targets": {
+      "tier": "世界級 I",
+      "rating": 2400,
+      "rank": 1000,
+      "seasonGamesEstimate": 495
+    }
+  },
+  "resources": {
+    "points": {
+      "value": 179902337,
+      "date": "12/26",
+      "label": "Points"
+    },
+    "stars": {
+      "value": 60506,
+      "date": "12/26",
+      "label": "Stars"
+    },
+    "rankedCoins": {
+      "value": 39181,
+      "date": "12/25",
+      "label": "排名幣"
+    },
+    "normalPotentialReset": {
+      "value": 39,
+      "date": "12/26",
+      "label": "一般潛力重設券"
+    },
+    "premiumPotentialReset": {
+      "value": 2,
+      "date": "12/26",
+      "label": "高級潛力重設券",
+      "reserveMin": 1,
+      "reserveReason": "至少留 1 張給 Rollie Fingers 或長中繼 Moment Holderman"
+    },
+    "lowPotentialNoteA": {
+      "value": 10348,
+      "date": "12/26",
+      "label": "初階潛力筆記 A"
+    },
+    "midPotentialNoteA": {
+      "value": 6677,
+      "date": "12/26",
+      "label": "中階潛力筆記 A"
+    },
+    "trainingRedistTicket": {
+      "value": 1,
+      "date": "12/24",
+      "label": "重新分配訓練券",
+      "reserveMin": 1,
+      "reserveReason": "留給 Rollie Fingers、長中繼 Moment Holderman 或湊 2 張給耀黑卡"
+    }
+  },
+  "lineup": [
+    {
+      "order": 1,
+      "name": "A. Judge '26",
+      "lockNote": "1 棒鎖定"
+    },
+    {
+      "order": 2,
+      "name": "Babe Ruth",
+      "lockNote": ""
+    },
+    {
+      "order": 3,
+      "name": "Jackie Robinson",
+      "lockNote": "CHIPPER 3 棒鎖定"
+    },
+    {
+      "order": 4,
+      "name": "S. Kwan",
+      "lockNote": ""
+    },
+    {
+      "order": 5,
+      "name": "B. Rocchio",
+      "lockNote": ""
+    },
+    {
+      "order": 6,
+      "name": "J. Thome '02",
+      "lockNote": ""
+    },
+    {
+      "order": 7,
+      "name": "T. Harrah",
+      "lockNote": ""
+    },
+    {
+      "order": 8,
+      "name": "B. Naylor",
+      "lockNote": ""
+    },
+    {
+      "order": 9,
+      "name": "G. Sizemore",
+      "lockNote": "過渡卡"
+    }
+  ],
+  "bench": [
+    {
+      "name": "Jim Rice",
+      "role": "板凳 HOF",
+      "note": "神盤保留"
+    }
+  ],
+  "bullpen": {
+    "setup": {
+      "tactic": "分工 +4",
+      "players": [
+        "C. Smith",
+        "A. Miller '16",
+        "T. Stephan"
+      ]
+    },
+    "mopup": {
+      "tactic": "積極 +2",
+      "players": [
+        "LR1: C. Allen '13",
+        "LR2: C. Holderman"
+      ],
+      "note": "第 140 季實測撤回一般版對調；僅於取得免費長中繼 Moment 版 Holderman 後改由 Moment 版接管 LR1"
+    },
+    "longRelief": {
+      "tactic": "長中繼",
+      "players": [
+        "H. Gaddis '24"
+      ]
+    },
+    "closer": {
+      "tactic": "終結者",
+      "players": [
+        "E. Clase '24"
+      ]
+    },
+    "futurePlan": "Rollie Fingers (CP，洗八字鬍英雄全隊光環) ＋ E. Clase '24 (轉 SU) ＋ C. Smith (SU)"
+  },
+  "futureHofCards": [
+    {
+      "name": "Rollie Fingers",
+      "pos": "CP",
+      "tier": "第 7 階 SS 級",
+      "pitches": 5,
+      "ovr": 72,
+      "plan": "接班 CP，目標洗出八字鬍英雄全隊光環"
+    },
+    {
+      "name": "Bert Blyleven",
+      "pos": "SP",
+      "tier": "倉庫 CLE HOF",
+      "pitches": 4,
+      "ovr": 74,
+      "plan": "中長期先發接班評估"
+    }
+  ],
+  "deckScore690": {
+    "teamDeck": [
+      {
+        "category": "投手",
+        "scores": "240 / 405 / 450 / 470"
+      },
+      {
+        "category": "先發",
+        "scores": "360 / 560"
+      },
+      {
+        "category": "牛棚",
+        "scores": "260 / 480 / 490 / 540 / 600"
+      },
+      {
+        "category": "終結者",
+        "scores": "390"
+      },
+      {
+        "category": "中線內野",
+        "scores": "300"
+      },
+      {
+        "category": "內野+捕手",
+        "scores": "345 / 435"
+      },
+      {
+        "category": "打者",
+        "scores": "420 / 520 / 580"
+      }
+    ],
+    "specialDeck": [
+      {
+        "category": "投手",
+        "scores": "340"
+      },
+      {
+        "category": "投捕搭檔",
+        "scores": "480"
+      },
+      {
+        "category": "先發",
+        "scores": "520"
+      },
+      {
+        "category": "牛棚",
+        "scores": "240 / 320 / 540 / 630"
+      },
+      {
+        "category": "打者",
+        "scores": "260 / 360 / 440 / 460 / 600"
+      },
+      {
+        "category": "中線內野",
+        "scores": "280"
+      },
+      {
+        "category": "開路先鋒",
+        "scores": "420"
+      },
+      {
+        "category": "中心打線",
+        "scores": "580"
+      },
+      {
+        "category": "年份鎖定 2010s",
+        "scores": "615 / 645（Kluber / Miller / Allen）"
+      },
+      {
+        "category": "年份鎖定 2020s",
+        "scores": "680（覆蓋 9 名主力）"
+      }
+    ]
+  },
+  "season139Baseline": {
+    "label": "第 139 季收官",
+    "date": "12/20",
+    "games": 495,
+    "tier": "世界級 II",
+    "rating": 2398,
+    "ratingCap": 2400,
+    "rank": 1154,
+    "wins": 186,
+    "losses": 309,
+    "ops": 0.622,
+    "era": 4.72
+  },
+  "season140History": [
+    {
+      "day": 1,
+      "label": "Day 1",
+      "date": "12/21",
+      "games": 75,
+      "tier": "鑽石 I",
+      "rating": 1938,
+      "ratingCap": 2000,
+      "rank": 387,
+      "wins": 46,
+      "losses": 29,
+      "ops": 0.879,
+      "era": 4.17
+    },
+    {
+      "day": 2,
+      "label": "Day 2",
+      "date": "12/22",
+      "games": 145,
+      "tier": "世界級 III",
+      "rating": 2013,
+      "ratingCap": 2200,
+      "rank": 541,
+      "wins": 71,
+      "losses": 74,
+      "ops": 0.757,
+      "era": 4.45
+    },
+    {
+      "day": 3,
+      "label": "Day 3",
+      "date": "12/23",
+      "games": 215,
+      "tier": "世界級 III",
+      "rating": 2067,
+      "ratingCap": 2200,
+      "rank": 777,
+      "wins": 89,
+      "losses": 126,
+      "ops": 0.691,
+      "era": 4.94
+    },
+    {
+      "day": 4,
+      "label": "Day 4",
+      "date": "12/24",
+      "games": 285,
+      "tier": "世界級 III",
+      "rating": 2199,
+      "ratingCap": 2200,
+      "rank": 504,
+      "wins": 123,
+      "losses": 162,
+      "ops": 0.69,
+      "era": 4.76
+    },
+    {
+      "day": 5,
+      "label": "Day 5",
+      "date": "12/25",
+      "games": 355,
+      "tier": "世界級 II",
+      "rating": 2214,
+      "ratingCap": 2400,
+      "rank": 868,
+      "wins": 138,
+      "losses": 217,
+      "ops": 0.655,
+      "era": 5.15
+    }
+  ],
+  "season140TeamStats": {
+    "asOf": "Day 5 (355G)",
+    "hitting": {
+      "hr": 480,
+      "r": 1343,
+      "rbi": 1336,
+      "avg": 0.211,
+      "obp": 0.281,
+      "slg": 0.374,
+      "ops": 0.655
+    },
+    "pitching": {
+      "sv": 59,
+      "hld": 57,
+      "ip": 3047.0,
+      "whip": 1.3,
+      "baa": 0.242,
+      "era": 5.15
+    }
+  },
+  "hitters": [
+    {
+      "order": 1,
+      "name": "A. Judge '26",
+      "ops": 0.671,
+      "avg": 0.231,
+      "hits": 343,
+      "hr": 48,
+      "rbi": 134,
+      "runs": 213,
+      "tag": "1 棒鎖定"
+    },
+    {
+      "order": 2,
+      "name": "Babe Ruth",
+      "ops": 1.045,
+      "avg": 0.28,
+      "hits": 403,
+      "hr": 166,
+      "rbi": 327,
+      "runs": 281,
+      "tag": "核心神柱"
+    },
+    {
+      "order": 3,
+      "name": "Jackie Robinson",
+      "ops": 0.642,
+      "avg": 0.224,
+      "hits": 320,
+      "hr": 43,
+      "rbi": 138,
+      "runs": 157,
+      "tag": "CHIPPER 3 棒"
+    },
+    {
+      "order": 4,
+      "name": "S. Kwan",
+      "ops": 0.848,
+      "avg": 0.263,
+      "hits": 363,
+      "hr": 84,
+      "rbi": 234,
+      "runs": 184,
+      "tag": "二號火砲"
+    },
+    {
+      "order": 5,
+      "name": "B. Rocchio",
+      "ops": 0.639,
+      "avg": 0.204,
+      "hits": 278,
+      "hr": 51,
+      "rbi": 166,
+      "runs": 138,
+      "tag": "中線主力"
+    },
+    {
+      "order": 6,
+      "name": "J. Thome '02",
+      "ops": 0.519,
+      "avg": 0.169,
+      "hits": 224,
+      "hr": 37,
+      "rbi": 103,
+      "runs": 98,
+      "tag": "待補潛力"
+    },
+    {
+      "order": 7,
+      "name": "T. Harrah",
+      "ops": 0.51,
+      "avg": 0.172,
+      "hits": 218,
+      "hr": 27,
+      "rbi": 96,
+      "runs": 96,
+      "tag": "穩健"
+    },
+    {
+      "order": 8,
+      "name": "B. Naylor",
+      "ops": 0.494,
+      "avg": 0.173,
+      "hits": 213,
+      "hr": 15,
+      "rbi": 75,
+      "runs": 94,
+      "tag": "待補潛力"
+    },
+    {
+      "order": 9,
+      "name": "G. Sizemore",
+      "ops": 0.442,
+      "avg": 0.163,
+      "hits": 195,
+      "hr": 9,
+      "rbi": 63,
+      "runs": 105,
+      "tag": "過渡卡"
+    }
+  ],
+  "pitchers": [
+    {
+      "name": "C. Lee",
+      "role": "SP1",
+      "era": 1.54,
+      "wins": 32,
+      "losses": 19,
+      "svHld": "9 CG",
+      "ip": 503.0,
+      "whip": 0.79,
+      "baa": 0.145
+    },
+    {
+      "name": "C. Kluber '17",
+      "role": "SP2",
+      "era": 3.78,
+      "wins": 21,
+      "losses": 39,
+      "svHld": "3 CG",
+      "ip": 452.1,
+      "whip": 1.08,
+      "baa": 0.211
+    },
+    {
+      "name": "Robin Roberts",
+      "role": "SP3",
+      "era": 6.74,
+      "wins": 18,
+      "losses": 46,
+      "svHld": "—",
+      "ip": 395.1,
+      "whip": 1.48,
+      "baa": 0.279
+    },
+    {
+      "name": "Jim Bunning",
+      "role": "SP4",
+      "era": 5.87,
+      "wins": 18,
+      "losses": 34,
+      "svHld": "—",
+      "ip": 400.0,
+      "whip": 1.47,
+      "baa": 0.265
+    },
+    {
+      "name": "Babe Ruth",
+      "role": "SP5",
+      "era": 6.4,
+      "wins": 16,
+      "losses": 46,
+      "svHld": "1 CG",
+      "ip": 385.1,
+      "whip": 1.47,
+      "baa": 0.268
+    },
+    {
+      "name": "E. Clase '24",
+      "role": "CP",
+      "era": 3.51,
+      "wins": 3,
+      "losses": 4,
+      "svHld": "56 SV",
+      "ip": 66.2,
+      "whip": 1.24,
+      "baa": 0.222
+    },
+    {
+      "name": "T. Stephan",
+      "role": "SU",
+      "era": 2.22,
+      "wins": 5,
+      "losses": 2,
+      "svHld": "5 HLD",
+      "ip": 24.1,
+      "whip": 0.74,
+      "baa": 0.145
+    },
+    {
+      "name": "C. Smith",
+      "role": "SU",
+      "era": 3.72,
+      "wins": 5,
+      "losses": 15,
+      "svHld": "21 HLD",
+      "ip": 104.0,
+      "whip": 1.06,
+      "baa": 0.203
+    },
+    {
+      "name": "A. Miller '16",
+      "role": "SU",
+      "era": 4.83,
+      "wins": 13,
+      "losses": 9,
+      "svHld": "2 SV / 31 HLD",
+      "ip": 91.1,
+      "whip": 1.29,
+      "baa": 0.252
+    },
+    {
+      "name": "H. Gaddis '24",
+      "role": "MR",
+      "era": 7.17,
+      "wins": 2,
+      "losses": 0,
+      "svHld": "—",
+      "ip": 266.0,
+      "whip": 1.63,
+      "baa": 0.294
+    },
+    {
+      "name": "C. Allen '13",
+      "role": "LR1",
+      "era": 7.19,
+      "wins": 2,
+      "losses": 0,
+      "svHld": "—",
+      "ip": 209.0,
+      "whip": 1.55,
+      "baa": 0.278
+    },
+    {
+      "name": "C. Holderman",
+      "role": "LR2",
+      "era": 8.06,
+      "wins": 4,
+      "losses": 3,
+      "svHld": "—",
+      "ip": 149.2,
+      "whip": 1.73,
+      "baa": 0.294
+    }
+  ],
+  "potentials": {
+    "hitters": [
+      {
+        "name": "Babe Ruth",
+        "used": 34,
+        "max": 42,
+        "grades": "揮大棒 S+、關鍵 S+、直球 B、左投 A+、傳球 D",
+        "actionType": "notes",
+        "priority": "筆記補滿",
+        "transitional": false,
+        "advice": "不動；用筆記補點揮大棒／關鍵各 1 格上 S1"
+      },
+      {
+        "name": "S. Kwan",
+        "used": 35,
+        "max": 50,
+        "grades": "揮大棒 S3、關鍵 S、盜壘 B、短打 D、傳球 C、變化球 C+ MAX",
+        "actionType": "notes",
+        "priority": "筆記補滿",
+        "transitional": false,
+        "advice": "不動；關鍵還空 3 格，直接點滿上 S2+"
+      },
+      {
+        "name": "Jackie Robinson",
+        "used": 36,
+        "max": 40,
+        "grades": "揮大棒 S1、關鍵 B+、內角 B、直球 B+、傳球 A+ MAX",
+        "actionType": "notes",
+        "priority": "筆記補滿",
+        "transitional": false,
+        "advice": "先不動；揮大棒極高，補滿剩餘空格即可"
+      },
+      {
+        "name": "Jim Rice",
+        "used": 36,
+        "max": 36,
+        "grades": "揮大棒 S1、關鍵 S2 MAX、直球 B+、短打 D、傳球 B+",
+        "actionType": "hold",
+        "priority": "不動",
+        "transitional": false,
+        "advice": "不動（板凳＋神盤）"
+      },
+      {
+        "name": "T. Harrah",
+        "used": 48,
+        "max": 48,
+        "grades": "揮大棒 S+、關鍵 A、盜壘 S1、短打 S、傳球 S1 MAX",
+        "actionType": "hold",
+        "priority": "不動",
+        "transitional": false,
+        "advice": "不動"
+      },
+      {
+        "name": "J. Thome '02",
+        "used": 21,
+        "max": 31,
+        "grades": "揮大棒 S+ MAX、關鍵 A+、盜壘/短打/傳球皆 D",
+        "actionType": "notes",
+        "priority": "筆記補滿",
+        "transitional": false,
+        "advice": "不動；關鍵還空 2 格，直接點滿上 S+"
+      },
+      {
+        "name": "B. Rocchio",
+        "used": 29,
+        "max": 38,
+        "grades": "揮大棒 S2 MAX、關鍵 B+（上限 A）、盜壘/短打 D、傳球 S+ MAX",
+        "actionType": "hold",
+        "priority": "不動",
+        "transitional": false,
+        "advice": "先不動（揮大棒 S2 MAX 重設風險過高）"
+      },
+      {
+        "name": "A. Judge '26",
+        "used": 27,
+        "max": 28,
+        "grades": "揮大棒 S+ MAX、關鍵 B（上限 B+）、盜壘 S MAX、短打 D、傳球 B+",
+        "actionType": "reset",
+        "resetRank": 3,
+        "priority": "T0 重設 #3",
+        "transitional": false,
+        "advice": "打者第 1 順位重設（一般券拚揮大棒 S/S+ ＋ 關鍵 A+/S）"
+      },
+      {
+        "name": "G. Sizemore",
+        "used": 37,
+        "max": 45,
+        "grades": "揮大棒 S2 MAX、關鍵 A+、盜壘 B+、短打 D、傳球 B+、變化球 C+ MAX",
+        "actionType": "transitional",
+        "priority": "過渡卡禁投",
+        "transitional": true,
+        "advice": "不動（過渡卡，嚴禁投入高級券／技改券／界突卡）"
+      },
+      {
+        "name": "B. Naylor",
+        "used": 38,
+        "max": 52,
+        "grades": "揮大棒 S1、關鍵 A+、盜壘/短打 D、傳球 A+、變化球 S MAX",
+        "actionType": "notes",
+        "priority": "筆記補滿",
+        "transitional": false,
+        "advice": "不動；直接用筆記點滿揮大棒與關鍵空格"
+      }
+    ],
+    "pitchers": [
+      {
+        "name": "C. Lee",
+        "role": "SP1",
+        "used": 41,
+        "max": 47,
+        "grades": "長抑 S1、沉穩 S、牽制 A+、快球 S、變球 S+",
+        "fastball": "S",
+        "breaking": "S+",
+        "t1Pass": true,
+        "t2Alert": "快球差 1 格上 S+（T2 球種 +1）",
+        "actionType": "urgent_notes",
+        "priority": "立刻筆記補滿",
+        "transitional": false,
+        "advice": "不動；快球差 1 格上 S+（T2 球種 +1），立刻用筆記點滿"
+      },
+      {
+        "name": "Robin Roberts",
+        "role": "SP3",
+        "used": 40,
+        "max": 43,
+        "grades": "長抑 S2 MAX、沉穩 S、牽制 A+、快球 B、快球首選 B+",
+        "fastball": "B",
+        "breaking": "—",
+        "t1Pass": true,
+        "actionType": "transitional",
+        "priority": "待洗技/轉移",
+        "transitional": true,
+        "advice": "不動（待洗技／評估轉移，勿投高級資源）"
+      },
+      {
+        "name": "Jim Bunning",
+        "role": "SP4",
+        "used": 40,
+        "max": 40,
+        "grades": "長抑 S2 MAX、沉穩 A、快球首選 S、快球 B+、變球 B+",
+        "fastball": "B+",
+        "breaking": "B+",
+        "t1Pass": true,
+        "actionType": "hold",
+        "priority": "不動",
+        "transitional": false,
+        "advice": "不動（長抑 S2＋雙球種過 B）"
+      },
+      {
+        "name": "Babe Ruth SP",
+        "role": "SP5",
+        "used": 36,
+        "max": 36,
+        "grades": "長抑 S+、沉穩 A、右打 A、快球 A、變球 A",
+        "fastball": "A",
+        "breaking": "A",
+        "t1Pass": true,
+        "actionType": "hold",
+        "priority": "不動",
+        "transitional": false,
+        "advice": "不動（均衡達標）"
+      },
+      {
+        "name": "E. Clase '24",
+        "role": "CP",
+        "used": 28,
+        "max": 28,
+        "grades": "長抑 S、沉穩 B+、牽制 C+、快球 B、變球 C+",
+        "fastball": "B",
+        "breaking": "C+",
+        "t1Pass": false,
+        "actionType": "reset",
+        "resetRank": 2,
+        "priority": "T0 重設 #2",
+        "transitional": false,
+        "advice": "重設第 2 順位（動刀前先截高清單圖核對灰星；目標長抑 S/S+＋雙球種過 B）"
+      },
+      {
+        "name": "C. Smith",
+        "role": "SU",
+        "used": 48,
+        "max": 52,
+        "grades": "長抑 S3 MAX、沉穩 B、牽制 B、快球 S、變球 A+、變球首選 A+ MAX",
+        "fastball": "S",
+        "breaking": "A+",
+        "t1Pass": true,
+        "t2Alert": "快球差 1 格上 S+（T2 球種 +1）",
+        "actionType": "urgent_notes",
+        "priority": "立刻筆記補滿",
+        "transitional": false,
+        "advice": "不動；快球差 1 格上 S+（T2 球種 +1），立刻用筆記點滿"
+      },
+      {
+        "name": "C. Kluber '17",
+        "role": "SP2",
+        "used": 34,
+        "max": 34,
+        "grades": "長抑 S+ MAX、沉穩 A、牽制 C+、快球 A、變球 A",
+        "fastball": "A",
+        "breaking": "A",
+        "t1Pass": true,
+        "actionType": "hold",
+        "priority": "極品不動",
+        "transitional": false,
+        "advice": "不動（極品盤面）"
+      },
+      {
+        "name": "A. Miller '16",
+        "role": "SU",
+        "used": 33,
+        "max": 34,
+        "grades": "長抑 S+ MAX、沉穩 A、牽制 C、快球 B、變球 A+",
+        "fastball": "B",
+        "breaking": "A+",
+        "t1Pass": true,
+        "actionType": "hold",
+        "priority": "極品不動",
+        "transitional": false,
+        "advice": "不動（極品盤面）"
+      },
+      {
+        "name": "C. Holderman",
+        "role": "LR2",
+        "used": 30,
+        "max": 36,
+        "grades": "長抑 S1、沉穩 D、牽制 D、快球 A、變球 S",
+        "fastball": "A",
+        "breaking": "S",
+        "t1Pass": true,
+        "actionType": "transitional",
+        "priority": "過渡卡禁投",
+        "transitional": true,
+        "advice": "不動（待換免費長中繼 Moment 版，嚴禁投入高級資源）"
+      },
+      {
+        "name": "H. Gaddis '24",
+        "role": "MR",
+        "used": 22,
+        "max": 30,
+        "grades": "長抑 S（4藍+6星=10格 S+）、沉穩 C（1藍+5星）、牽制 D+（2藍+3星）、快球 C+（3藍+5星=A+）、變球 C（3藍+0星卡死）",
+        "fastball": "C+",
+        "breaking": "C",
+        "t1Pass": false,
+        "actionType": "reset",
+        "resetRank": 1,
+        "priority": "T0 重設 #1",
+        "transitional": false,
+        "advice": "重設第 1 順位（一般券洗出長抑 S/S+＋快/變雙過 TIER 1 B 級；沉穩當加分項不強求）"
+      },
+      {
+        "name": "C. Allen '13",
+        "role": "LR1",
+        "used": 27,
+        "max": 27,
+        "grades": "長抑 S+ MAX、沉穩 C、牽制 C+、快球 A、變球 B",
+        "fastball": "A",
+        "breaking": "B",
+        "t1Pass": true,
+        "actionType": "hold",
+        "priority": "不動",
+        "transitional": false,
+        "advice": "不動（長抑 S+＋雙球種過 B）"
+      },
+      {
+        "name": "T. Stephan",
+        "role": "SU",
+        "used": 32,
+        "max": 35,
+        "grades": "長抑 S1 MAX、沉穩 C+、牽制 B、快球 B+、變球 B+",
+        "fastball": "B+",
+        "breaking": "B+",
+        "t1Pass": true,
+        "actionType": "hold",
+        "priority": "極品不動",
+        "transitional": false,
+        "advice": "不動（極品盤面）"
+      }
+    ]
+  },
+  "queues": {
+    "skillChangeT0": [
+      {
+        "rank": 1,
+        "player": "Robin Roberts",
+        "goal": "洗除白銀右打專家",
+        "done": false
+      },
+      {
+        "rank": 2,
+        "player": "Jackie Robinson",
+        "goal": "鎖 CHIPPER 清 2 鋼鐵技",
+        "done": false
+      },
+      {
+        "rank": 3,
+        "player": "Jim Bunning",
+        "goal": "清青銅平常心",
+        "done": false
+      },
+      {
+        "rank": 4,
+        "player": "Babe Ruth SP",
+        "goal": "清青銅起步優勢",
+        "done": false
+      }
+    ],
+    "potentialResetT0": [
+      {
+        "rank": 1,
+        "player": "H. Gaddis '24",
+        "ticket": "一般券",
+        "goal": "洗出長抑 S/S+ ＋ 快/變雙過 TIER 1 (B 級)",
+        "done": false
+      },
+      {
+        "rank": 2,
+        "player": "E. Clase '24",
+        "ticket": "一般券優先",
+        "goal": "先截高清單圖核對灰星；目標長抑 S/S+ ＋ 雙球種過 B",
+        "done": false
+      },
+      {
+        "rank": 3,
+        "player": "A. Judge '26",
+        "ticket": "一般券",
+        "goal": "拚揮大棒 S/S+ ＋ 關鍵 A+/S",
+        "done": false
+      }
+    ],
+    "harvestTrackers": [
+      {
+        "id": "moment_holderman",
+        "name": "長中繼 Moment Colin Holderman (OVR 69)",
+        "cycle": "50 次每日最終獎勵",
+        "current": 0,
+        "target": 50,
+        "note": "取得後直接站 LR1，吃滿第 2 任投手 +14 變/威與對手 -9"
+      },
+      {
+        "id": "ranked_sig",
+        "name": "排名商店：位置選擇 Sig 包",
+        "cycle": "每季 1 次",
+        "done": false
+      },
+      {
+        "id": "workshop_prem_reset",
+        "name": "特別製作所：頂級潛力重設券",
+        "cycle": "每季 1 次",
+        "done": false
+      },
+      {
+        "id": "workshop_team_sig",
+        "name": "特別製作所：選擇球隊 Sig 包",
+        "cycle": "每月 1 次",
+        "done": false
+      },
+      {
+        "id": "veteran_step9",
+        "name": "資深任務 STEP 9：HOF 選擇包",
+        "cycle": "里程碑",
+        "done": false
+      },
+      {
+        "id": "workshop_lv100",
+        "name": "製作所 Lv.100 HOF 包",
+        "cycle": "里程碑",
+        "done": false
+      }
+    ]
+  },
+  "redLines": [
+    {
+      "id": "long_term_storage",
+      "title": "長期保管重置紅線",
+      "rule": "移入即永久重置所有成長與技能（僅限放純材料卡）。"
+    },
+    {
+      "id": "hof_extract",
+      "title": "HOF 成長提取紅線",
+      "rule": "10 張 HOF 解鎖；提取後原卡刪除，且技改券無法透過成長提取回收。"
+    },
+    {
+      "id": "transitional_cards",
+      "title": "過渡卡資源禁令",
+      "rule": "嚴禁對 G. Sizemore、一般版 C. Holderman、計畫轉移的 Robin Roberts 投入高級券／技改券／界突卡。",
+      "blockedPlayers": [
+        "G. Sizemore",
+        "C. Holderman",
+        "Robin Roberts"
+      ]
+    },
+    {
+      "id": "premium_reset_reserve",
+      "title": "高級潛力重設券保留紅線",
+      "rule": "現存 2 張中至少留 1 張給 Rollie Fingers 或長中繼 Moment Holderman。"
+    },
+    {
+      "id": "redist_ticket_reserve",
+      "title": "訓練重新分配券留存紅線",
+      "rule": "12/24 全隊 21 人稽核完畢皆已近/高於單券期望值，現存 1 張留存不花（留給 Fingers / Moment Holderman 或湊 2 張給耀黑卡）。"
+    }
+  ],
+  "metaRules": {
+    "weights": {
+      "pitcher": [
+        {
+          "stat": "球威",
+          "weight": 1.2
+        },
+        {
+          "stat": "變化",
+          "weight": 1.15
+        },
+        {
+          "stat": "控球",
+          "weight": 0.2
+        },
+        {
+          "stat": "球速 / 持久力 / 守備",
+          "weight": 0.0
+        }
+      ],
+      "hitter": [
+        {
+          "stat": "力量",
+          "weight": 1.1
+        },
+        {
+          "stat": "準確",
+          "weight": 0.9
+        },
+        {
+          "stat": "選球",
+          "weight": 0.4
+        },
+        {
+          "stat": "耐力",
+          "weight": 0.2
+        },
+        {
+          "stat": "跑壘 / 守備",
+          "weight": 0.0
+        }
+      ]
+    },
+    "hardMetrics": [
+      "打者最佳仰角 15°～20°、熱區越多越好",
+      "投手 4～5 球種＋原生 S/A 級",
+      "純模擬主客場比例約 30% 主 / 70% 客",
+      "球種潛力 Tier 1（B 級，第 5 格）與 Tier 2（S+ 級，第 10 格）觸發球種階級 +1"
+    ],
+    "cleRatings": [
+      {
+        "item": "佈局分工(+4)＋敗戰積極(+2)",
+        "score": 99,
+        "category": "戰術",
+        "status": "已鎖定"
+      },
+      {
+        "item": "疑惑的球種 (HOF)",
+        "score": 98,
+        "category": "投手技能",
+        "status": "T0 目標"
+      },
+      {
+        "item": "主席 (HOF)",
+        "score": 96,
+        "category": "技能",
+        "status": "T0 目標"
+      },
+      {
+        "item": "八字鬍英雄 (HOF CP)",
+        "score": 96,
+        "category": "CP 技能",
+        "status": "Rollie Fingers 目標"
+      },
+      {
+        "item": "王牌專家 (HOF)",
+        "score": 95,
+        "category": "先發技能",
+        "status": "T0 目標"
+      },
+      {
+        "item": "WAR Leader (Moment)",
+        "score": 95,
+        "category": "Moment 技能",
+        "status": "T0"
+      },
+      {
+        "item": "球種潛力過 T1 (B) 門檻",
+        "score": 95,
+        "category": "潛力規則",
+        "status": "硬門檻"
+      },
+      {
+        "item": "進攻領袖 (Moment)",
+        "score": 94,
+        "category": "Moment 技能",
+        "status": "T0"
+      },
+      {
+        "item": "CHIPPER (HOF 3棒)",
+        "score": 94,
+        "category": "打者技能",
+        "status": "Jackie Robinson 鎖定"
+      },
+      {
+        "item": "長中繼投手 (Moment) — LR1",
+        "score": 93,
+        "category": "牛棚技能",
+        "status": "Moment Holderman 預定"
+      },
+      {
+        "item": "信賴先發 (HOF)",
+        "score": 92,
+        "category": "先發技能",
+        "status": "T0"
+      },
+      {
+        "item": "疊加",
+        "score": 90,
+        "category": "通用技能",
+        "status": "核心"
+      },
+      {
+        "item": "客場戰神",
+        "score": 88,
+        "category": "客場加權",
+        "status": "70% 客場優勢"
+      },
+      {
+        "item": "專注",
+        "score": 86,
+        "category": "通用技能",
+        "status": "主力"
+      },
+      {
+        "item": "長中繼投手 (Moment) — LR2",
+        "score": 82,
+        "category": "牛棚技能",
+        "status": "次選"
+      },
+      {
+        "item": "HOOT (HOF)",
+        "score": 45,
+        "category": "已調降",
+        "status": "CLE 先發球速不足"
+      },
+      {
+        "item": "守護神（敗戰組）",
+        "score": 35,
+        "category": "已調降",
+        "status": "8 局後才觸發"
+      },
+      {
+        "item": "一般版 Holderman 升 LR1",
+        "score": 30,
+        "category": "已駁回",
+        "status": "S140 實測撤回"
+      }
+    ]
+  },
+  "intel": {
+    "lastSyncAt": "2026-12-26 20:18 (UTC+8)",
+    "lastMode": "routine",
+    "lastNewCount": 0,
+    "schedule": {
+      "routine": "每 2 天一次（台灣時間 20:00）",
+      "tuesdayPreCheck": "每週二 18:00 自動偵測官方維護／改版公告",
+      "wednesdayPostUpdate": "每週三 16:00 官方更新維護後自動加跑",
+      "officialPattern": "Com2uS 固定於每月中旬週二 17:00 公告 → 週三維護更新"
+    },
+    "updateAlert": {
+      "active": false,
+      "headline": "目前版本基準 v4.09.00（12/15 週二公告 → 12/16 維護）；下一次大改版預計落於 2027 年 1 月中旬週二／週三",
+      "detectedVersion": "v4.09.00",
+      "nextExpectedWindow": "2027 年 1 月中旬（週二 17:00 公告 → 週三維護）",
+      "url": "https://community.withhive.com/MLB9IRIVALS/zh-hant/board/2"
+    },
+    "items": [
+      {
+        "date": "2026-12-15",
+        "region": "TW官方公告",
+        "title": "[公告] 更新維護通知（v4.09.00 週期基準）",
+        "url": "https://community.withhive.com/MLB9IRIVALS/zh-hant/board/2",
+        "tags": [
+          "官方更新/維護",
+          "CLE/Meta相關"
+        ],
+        "version": "v4.09.00",
+        "impact": "確立 Com2uS 每月中旬週二 17:00 公告、週三維護規律；常駐收割包含 50 次每日任務免費領長中繼 Moment Holderman。"
+      }
+    ]
+  }
+};
+/*__CLE_STATE_END__*/
+
+const STORAGE_KEY = "cle_war_room_state_v2_1";
+const GRADE_ORDER = ["D", "D+", "C", "C+", "B", "B+", "A", "A+", "S", "S+", "S1", "S2", "S3"];
+
+let state = loadState();
+let ui = {
+  tab: "overview",
+  chartMode: "rating",
+  hitterSort: { key: "order", dir: 1 },
+  pitcherSort: { key: "default", dir: 1 },
+  pitcherRoleFilter: "ALL",
+  potentialFilter: "ALL",
+  potentialSearch: "",
+  ratingSearch: "",
+  ratingFilter: "ALL",
+  intelFilter: "ALL",
+  intelSearch: "",
+  rerollTarget: "H. Gaddis '24",
+  rerollResult: null,
+  guardResult: null
+};
+
+function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.meta && parsed.season140History) {
+        if (INITIAL_STATE.intel) {
+          const cachedSync = parsed.intel?.lastSyncAt || "";
+          const freshSync = INITIAL_STATE.intel.lastSyncAt || "";
+          if (!parsed.intel || freshSync >= cachedSync) {
+            parsed.intel = deepClone(INITIAL_STATE.intel);
+          }
+        }
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return deepClone(INITIAL_STATE);
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmtNum(n) {
+  return Number(n || 0).toLocaleString("en-US");
+}
+
+function fmtPct(n) {
+  return (Number(n || 0)).toFixed(1) + "%";
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  document.getElementById("toast-msg").textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(hideToast, 4000);
+}
+
+function hideToast() {
+  document.getElementById("toast").classList.add("hidden");
+}
+
+function gradeIdx(g) {
+  return GRADE_ORDER.indexOf(String(g || "").trim().toUpperCase());
+}
+
+function computeDeltas(history) {
+  let prev = null;
+  return history.map((h) => {
+    const winPct = h.games > 0 ? (h.wins / h.games) * 100 : 0;
+    let dGames = h.games, dWins = h.wins, dLosses = h.losses;
+    let dRating = null, dRank = null;
+    let dayOps = h.ops, dayEra = h.era;
+    if (prev) {
+      dGames = h.games - prev.games;
+      dWins = h.wins - prev.wins;
+      dLosses = h.losses - prev.losses;
+      dRating = h.rating - prev.rating;
+      dRank = prev.rank - h.rank; // + means climbed
+      dayOps = dGames > 0 ? (h.ops * h.games - prev.ops * prev.games) / dGames : h.ops;
+      dayEra = dGames > 0 ? (h.era * h.games - prev.era * prev.games) / dGames : h.era;
+    }
+    const dWinPct = dGames > 0 ? (dWins / dGames) * 100 : 0;
+    const row = {
+      ...h,
+      winPct,
+      dGames,
+      dWins,
+      dLosses,
+      dWinPct,
+      dRating,
+      dRank,
+      dayOps,
+      dayEra
+    };
+    prev = h;
+    return row;
+  });
+}
+
+function switchTab(tab) {
+  ui.tab = tab;
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  render();
+}
+
+function renderHeader() {
+  document.getElementById("hdr-version").textContent = state.meta.version;
+  document.getElementById("hdr-date").textContent = "更新：" + state.meta.updatedAt;
+  document.getElementById("hdr-ovr").textContent = state.meta.ovr;
+  document.getElementById("hdr-deck").textContent = `${state.meta.deckScore}P / ${state.meta.deckScoreMax}P`;
+  document.getElementById("hdr-fm").textContent = state.meta.fmkoreaWeightedScore;
+}
+
+/* ==================== TAB 1: OVERVIEW ==================== */
+function renderOverview() {
+  const deltas = computeDeltas(state.season140History);
+  const latest = deltas[deltas.length - 1];
+  const s139 = state.season139Baseline;
+  const targetRating = state.meta.targets.rating;
+  const targetRank = state.meta.targets.rank;
+  const ratingGap = targetRating - latest.rating;
+  const estRemGames = Math.max(0, state.meta.targets.seasonGamesEstimate - latest.games);
+  const premLeft = state.resources.premiumPotentialReset.value;
+
+  // Dynamic top actions
+  const urgentNotes = state.potentials.pitchers.filter((p) => p.actionType === "urgent_notes" && !p.completed);
+  const hitterNotes = state.potentials.hitters.filter((h) => h.actionType === "notes" && !h.completed);
+  const nextReset = state.queues.potentialResetT0.find((q) => !q.done);
+  const nextSkill = state.queues.skillChangeT0.find((q) => !q.done);
+  const worstPitchers = [...state.pitchers].sort((a, b) => b.era - a.era).slice(0, 3);
+
+  const actions = [];
+  if (urgentNotes.length) {
+    actions.push({
+      level: "success",
+      badge: "零風險即時強化",
+      title: `立刻用筆記點滿 ${urgentNotes.map((p) => p.name).join("、")} 快球空格`,
+      detail: `皆只差 1 格即跨過 Tier 2（S+）觸發「球種階級 +1」。目前庫存初階 ${fmtNum(state.resources.lowPotentialNoteA.value)}／中階 ${fmtNum(state.resources.midPotentialNoteA.value)} 充裕。`
+    });
+  }
+  if (latest.dRating !== null && (latest.dayEra >= 5.5 || latest.dWinPct < 35)) {
+    actions.push({
+      level: "error",
+      badge: `${latest.label} 異常警報`,
+      title: `單日 Δ（${latest.dGames}G）勝率跌至 ${fmtPct(latest.dWinPct)}，推算單日 ERA ${latest.dayEra.toFixed(2)} / OPS ${latest.dayOps.toFixed(3)}`,
+      detail: `主要失血點：${worstPitchers.map((p) => `${p.name} (${p.role} ${p.era.toFixed(2)})`).join("、")}。切勿將一般版 Holderman 調回 LR1（S140 已實測駁回）。`
+    });
+  }
+  if (nextReset) {
+    actions.push({
+      level: "primary",
+      badge: `T0 潛力重設 #${nextReset.rank}`,
+      title: `${nextReset.player}（${nextReset.ticket}，庫存一般券 ${state.resources.normalPotentialReset.value} 張）`,
+      detail: nextReset.goal
+    });
+  }
+  if (hitterNotes.length) {
+    actions.push({
+      level: "primary",
+      badge: "打線筆記補點",
+      title: `尚有 ${hitterNotes.length} 名主力打者有未點滿空格`,
+      detail: hitterNotes.map((h) => `${h.name} (${h.used}/${h.max})`).join(" · ")
+    });
+  }
+  if (nextSkill) {
+    actions.push({
+      level: "warning",
+      badge: `T0 洗技 #${nextSkill.rank}`,
+      title: `${nextSkill.player}：${nextSkill.goal}`,
+      detail: `保留高級潛力重設券（現 ${premLeft} 張，至少留 1 張）與重新分配訓練券（現 ${state.resources.trainingRedistTicket.value} 張，鎖定不花）。`
+    });
+  }
+
+  return `
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="panel p-4 space-y-1.5">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>當前段位＆積分（${esc(latest.label)} · ${latest.games}G）</span>
+          <span class="chip ${ratingGap <= 0 ? "chip-success" : "chip-primary"}">${esc(latest.tier)}</span>
+        </div>
+        <div class="flex items-baseline gap-2 tabular-nums">
+          <span class="text-2xl font-bold">${latest.rating}</span>
+          <span class="text-xs text-[var(--muted-foreground)]">/ ${targetRating}（世界級 I）</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${Math.min(100, Math.max(5, ((latest.rating - 1800) / (targetRating - 1800)) * 100))}%; background: var(--primary);"></div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] tabular-nums">
+          ${ratingGap > 0 ? `距世界級 I 尚差 <strong class="text-[var(--foreground)]">${ratingGap}</strong> 分（估剩 ~${estRemGames}G）` : `<strong class="text-[var(--success)]">已達成世界級 I 目標！</strong>`}
+          · 上季收官 ${s139.rating}
+        </p>
+      </div>
+
+      <div class="panel p-4 space-y-1.5">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>分區宇宙排名</span>
+          <span class="chip ${latest.rank <= targetRank ? "chip-success" : "chip-error"}">
+            ${latest.rank <= targetRank ? `前 1,000 達標 (+${targetRank - latest.rank})` : `落後門檻 ${latest.rank - targetRank}`}
+          </span>
+        </div>
+        <div class="flex items-baseline gap-2 tabular-nums">
+          <span class="text-2xl font-bold">TOP ${latest.rank}</span>
+          ${latest.dRank !== null ? `<span class="text-xs font-semibold ${latest.dRank >= 0 ? "text-[var(--success)]" : "text-[var(--error)]"}">${latest.dRank >= 0 ? "▲" + latest.dRank : "▼" + Math.abs(latest.dRank)}</span>` : ""}
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] tabular-nums">
+          累計戰績 <strong class="text-[var(--foreground)]">${latest.wins}-${latest.losses}</strong>（${fmtPct(latest.winPct)}）
+        </p>
+        <p class="text-xs text-[var(--muted-foreground)] tabular-nums">
+          對比第 139 季收官 TOP ${s139.rank}（37.6%）領先 <strong class="text-[var(--success)]">+${s139.rank - latest.rank} 名</strong>
+        </p>
+      </div>
+
+      <div class="panel p-4 space-y-1.5">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>${esc(latest.label)} 單日真實增量（Δ）</span>
+          <span class="chip ${latest.dWinPct >= 45 ? "chip-success" : latest.dWinPct >= 35 ? "chip-warning" : "chip-error"}">${latest.dGames}G</span>
+        </div>
+        <div class="flex items-baseline gap-2 tabular-nums">
+          <span class="text-2xl font-bold">${latest.dWins}-${latest.dLosses}</span>
+          <span class="text-sm font-semibold ${latest.dWinPct >= 45 ? "text-[var(--success)]" : latest.dWinPct >= 35 ? "text-[var(--warning)]" : "text-[var(--error)]"}">${fmtPct(latest.dWinPct)}</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] tabular-nums">
+          推算單日 OPS <strong class="text-[var(--foreground)]">${latest.dayOps.toFixed(3)}</strong>
+          · 單日 ERA <strong class="${latest.dayEra >= 5.5 ? "text-[var(--error)]" : "text-[var(--foreground)]"}">${latest.dayEra.toFixed(2)}</strong>
+        </p>
+        <p class="text-xs text-[var(--muted-foreground)] tabular-nums">
+          累計 OPS ${latest.ops.toFixed(3)}（S139 ${s139.ops.toFixed(3)}）· ERA ${latest.era.toFixed(2)}（S139 ${s139.era.toFixed(2)}）
+        </p>
+      </div>
+
+      <div class="panel p-4 space-y-1.5">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>核心戰備資源庫存</span>
+          <span class="chip ${premLeft >= 1 ? "chip-success" : "chip-error"}">紅線安全</span>
+        </div>
+        <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-xs tabular-nums pt-0.5">
+          <div><span class="text-[var(--muted-foreground)]">一般券</span> <strong class="text-[var(--foreground)]">×${state.resources.normalPotentialReset.value}</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">高級券</span> <strong class="text-[var(--foreground)]">×${premLeft}</strong> <span class="text-[var(--warning)]">(留1)</span></div>
+          <div><span class="text-[var(--muted-foreground)]">初階筆記</span> <strong class="text-[var(--foreground)]">${fmtNum(state.resources.lowPotentialNoteA.value)}</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">中階筆記</span> <strong class="text-[var(--foreground)]">${fmtNum(state.resources.midPotentialNoteA.value)}</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">Stars</span> <strong class="text-[var(--foreground)]">${fmtNum(state.resources.stars.value)}</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">排名幣</span> <strong class="text-[var(--foreground)]">${fmtNum(state.resources.rankedCoins.value)}</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart + Action Recommendations -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="panel p-4 lg:col-span-7 space-y-3 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">第 140 季賽程趨勢圖（對照目標與 S139 基準）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">切換指標檢視累計走勢與單日 Δ 落差</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${[
+              ["rating", "積分走勢"],
+              ["rank", "排名走勢"],
+              ["winpct", "累計 vs 單日勝率"],
+              ["opsera", "OPS / ERA"]
+            ].map(([k, lbl]) => `
+              <button type="button" class="filter-pill ${ui.chartMode === k ? "active" : ""}" onclick="setChartMode('${k}')">${lbl}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div id="trend-chart-wrap" class="w-full overflow-x-auto">
+          ${renderTrendChartSVG(deltas)}
+        </div>
+      </div>
+
+      <div class="panel p-4 lg:col-span-5 space-y-3 min-w-0">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold">系統自動診斷＆最優操作建議</h2>
+          <span class="chip chip-primary">即時計算</span>
+        </div>
+        <div class="space-y-2.5">
+          ${actions.map((a) => `
+            <div class="callout-${a.level} p-3 space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="chip chip-${a.level}">${esc(a.badge)}</span>
+              </div>
+              <div class="text-xs font-semibold text-[var(--foreground)]">${esc(a.title)}</div>
+              <p class="text-xs text-[var(--muted-foreground)]">${esc(a.detail)}</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Delta Table -->
+    <section class="panel p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">第 140 季進度＆單日 Δ 拆解表（含第 139 季收官基準）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">「推算單日 OPS／ERA」係由連續兩日累計場數加權反推，專門抓出單日失血波動</p>
+        </div>
+        <button type="button" class="btn-secondary text-xs" onclick="switchTab('sync')">＋ 新增 Day ${deltas.length + 1} 戰報</button>
+      </div>
+      <div class="overflow-x-auto scrollbar-thin">
+        <table class="data-table tabular-nums">
+          <thead>
+            <tr>
+              <th>節點</th>
+              <th>累計場數</th>
+              <th>段位 / 積分</th>
+              <th>單日 Δ積分</th>
+              <th>宇宙排名</th>
+              <th>累計戰績 (勝率)</th>
+              <th>單日 Δ戰績 (勝率)</th>
+              <th>累計 OPS / 單日</th>
+              <th>累計 ERA / 單日</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: color-mix(in srgb, var(--muted-foreground) 6%, transparent);">
+              <td class="font-semibold">${esc(s139.label)} <span class="text-xs text-[var(--muted-foreground)]">(${esc(s139.date)})</span></td>
+              <td>${s139.games}G</td>
+              <td>${esc(s139.tier)} <strong>${s139.rating}</strong>/${s139.ratingCap}</td>
+              <td class="text-[var(--muted-foreground)]">基準</td>
+              <td>TOP ${s139.rank}</td>
+              <td>${s139.wins}-${s139.losses} (${((s139.wins / s139.games) * 100).toFixed(1)}%)</td>
+              <td class="text-[var(--muted-foreground)]">—</td>
+              <td>${s139.ops.toFixed(3)}</td>
+              <td>${s139.era.toFixed(2)}</td>
+            </tr>
+            ${deltas.map((d) => `
+              <tr>
+                <td class="font-semibold">${esc(d.label)} <span class="text-xs text-[var(--muted-foreground)]">(${esc(d.date)})</span></td>
+                <td>${d.games}G <span class="text-xs text-[var(--muted-foreground)]">(+${d.dGames})</span></td>
+                <td>${esc(d.tier)} <strong>${d.rating}</strong>/${d.ratingCap}</td>
+                <td class="font-semibold ${d.dRating === null ? "text-[var(--muted-foreground)]" : d.dRating >= 0 ? "text-[var(--success)]" : "text-[var(--error)]"}">
+                  ${d.dRating === null ? "起點" : (d.dRating >= 0 ? "+" + d.dRating : d.dRating)}
+                </td>
+                <td>
+                  <strong class="${d.rank <= targetRank ? "text-[var(--success)]" : "text-[var(--error)]"}">TOP ${d.rank}</strong>
+                  ${d.dRank !== null ? `<span class="text-xs ml-1 ${d.dRank >= 0 ? "text-[var(--success)]" : "text-[var(--error)]"}">(${d.dRank >= 0 ? "▲" + d.dRank : "▼" + Math.abs(d.dRank)})</span>` : ""}
+                </td>
+                <td>${d.wins}-${d.losses} (${fmtPct(d.winPct)})</td>
+                <td>
+                  <span class="font-semibold ${d.dWinPct >= 45 ? "text-[var(--success)]" : d.dWinPct >= 35 ? "text-[var(--warning)]" : "text-[var(--error)]"}">
+                    ${d.dWins}-${d.dLosses} (${fmtPct(d.dWinPct)})
+                  </span>
+                </td>
+                <td>${d.ops.toFixed(3)} <span class="text-xs text-[var(--muted-foreground)]">/ ${d.dayOps.toFixed(3)}</span></td>
+                <td>
+                  ${d.era.toFixed(2)}
+                  <span class="text-xs ${d.dayEra >= 5.5 ? "text-[var(--error)] font-semibold" : "text-[var(--muted-foreground)]"}">/ ${d.dayEra.toFixed(2)}</span>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function setChartMode(mode) {
+  ui.chartMode = mode;
+  render();
+}
+
+function renderTrendChartSVG(deltas) {
+  const W = 620, H = 250;
+  const pad = { top: 24, right: 48, bottom: 38, left: 52 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+  const n = deltas.length;
+  const xPos = (i) => pad.left + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+
+  let gridLines = "";
+  let refLine = "";
+  let seriesMarkup = "";
+  let legendMarkup = "";
+
+  if (ui.chartMode === "rating") {
+    const vals = deltas.map((d) => d.rating);
+    const minY = Math.min(1850, ...vals) - 30;
+    const maxY = Math.max(2450, ...vals) + 20;
+    const yPos = (v) => pad.top + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+    [1900, 2000, 2100, 2200, 2300, 2400].forEach((tick) => {
+      if (tick >= minY && tick <= maxY) {
+        const y = yPos(tick);
+        gridLines += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />
+          <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${tick}</text>`;
+      }
+    });
+
+    const yTarget = yPos(2400);
+    refLine = `<line x1="${pad.left}" y1="${yTarget}" x2="${W - pad.right}" y2="${yTarget}" stroke="var(--success)" stroke-width="1.5" stroke-dasharray="5 4" />
+      <text x="${W - pad.right - 4}" y="${yTarget - 6}" text-anchor="end" fill="var(--success)" font-size="12" font-weight="600">世界級 I 門檻 2400</text>`;
+
+    const pts = deltas.map((d, i) => `${xPos(i)},${yPos(d.rating)}`).join(" ");
+    seriesMarkup = `
+      <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="${pts}" />
+      ${deltas.map((d, i) => `
+        <circle cx="${xPos(i)}" cy="${yPos(d.rating)}" r="5" fill="var(--chart-1)" stroke="var(--card)" stroke-width="2" />
+        <text x="${xPos(i)}" y="${yPos(d.rating) - 10}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">${d.rating}</text>
+      `).join("")}
+    `;
+    legendMarkup = `S140 累計積分走勢`;
+  } else if (ui.chartMode === "rank") {
+    // Lower rank is better -> invert Y axis (rank 1 at top, rank 1200 at bottom)
+    const vals = deltas.map((d) => d.rank);
+    const minRank = Math.max(100, Math.min(300, ...vals) - 60);
+    const maxRank = Math.max(1150, ...vals) + 60;
+    const yPos = (v) => pad.top + ((v - minRank) / (maxRank - minRank)) * plotH;
+
+    [300, 500, 750, 1000, 1150].forEach((tick) => {
+      if (tick >= minRank && tick <= maxRank) {
+        const y = yPos(tick);
+        gridLines += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />
+          <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">#${tick}</text>`;
+      }
+    });
+
+    const yTarget = yPos(1000);
+    refLine = `<line x1="${pad.left}" y1="${yTarget}" x2="${W - pad.right}" y2="${yTarget}" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="5 4" />
+      <text x="${W - pad.right - 4}" y="${yTarget - 6}" text-anchor="end" fill="var(--warning)" font-size="12" font-weight="600">TOP 1000 目標線（越往上越高）</text>`;
+
+    const pts = deltas.map((d, i) => `${xPos(i)},${yPos(d.rank)}`).join(" ");
+    seriesMarkup = `
+      <polyline fill="none" stroke="var(--chart-2)" stroke-width="2.5" points="${pts}" />
+      ${deltas.map((d, i) => `
+        <circle cx="${xPos(i)}" cy="${yPos(d.rank)}" r="5" fill="var(--chart-2)" stroke="var(--card)" stroke-width="2" />
+        <text x="${xPos(i)}" y="${yPos(d.rank) - 10}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">#${d.rank}</text>
+      `).join("")}
+    `;
+    legendMarkup = `宇宙排名（向上為進步）`;
+  } else if (ui.chartMode === "winpct") {
+    const minY = 10, maxY = 70;
+    const yPos = (v) => pad.top + plotH - ((v - minY) / (maxY - minY)) * plotH;
+    [20, 30, 40, 50, 60].forEach((tick) => {
+      const y = yPos(tick);
+      gridLines += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />
+        <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${tick}%</text>`;
+    });
+
+    const y139 = yPos(37.6);
+    refLine = `<line x1="${pad.left}" y1="${y139}" x2="${W - pad.right}" y2="${y139}" stroke="var(--muted-foreground)" stroke-width="1.2" stroke-dasharray="4 4" />
+      <text x="${W - pad.right - 4}" y="${y139 - 6}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">S139 收官 37.6%</text>`;
+
+    const cumPts = deltas.map((d, i) => `${xPos(i)},${yPos(d.winPct)}`).join(" ");
+    const dayPts = deltas.map((d, i) => `${xPos(i)},${yPos(d.dWinPct)}`).join(" ");
+    seriesMarkup = `
+      <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="${cumPts}" />
+      <polyline fill="none" stroke="var(--chart-4)" stroke-width="2" stroke-dasharray="5 3" points="${dayPts}" />
+      ${deltas.map((d, i) => `
+        <circle cx="${xPos(i)}" cy="${yPos(d.winPct)}" r="4.5" fill="var(--chart-1)" />
+        <circle cx="${xPos(i)}" cy="${yPos(d.dWinPct)}" r="4.5" fill="var(--chart-4)" />
+        <text x="${xPos(i)}" y="${yPos(d.dWinPct) + 16}" text-anchor="middle" fill="var(--chart-4)" font-size="12" font-weight="600">${d.dWinPct.toFixed(1)}%</text>
+      `).join("")}
+    `;
+    legendMarkup = `實線：累計勝率 ｜ 虛線：單日 Δ 勝率`;
+  } else {
+    // Dual: OPS (left 0.500-0.950) & ERA (right 3.50-5.60)
+    const yOps = (v) => pad.top + plotH - ((v - 0.50) / (0.95 - 0.50)) * plotH;
+    const yEra = (v) => pad.top + plotH - ((v - 3.60) / (5.60 - 3.60)) * plotH;
+    [0.55, 0.65, 0.75, 0.85].forEach((tick) => {
+      const y = yOps(tick);
+      gridLines += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />
+        <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="var(--chart-1)" font-size="12">${tick.toFixed(2)}</text>`;
+    });
+    [4.0, 4.5, 5.0, 5.5].forEach((tick) => {
+      const y = yEra(tick);
+      gridLines += `<text x="${W - pad.right + 8}" y="${y + 4}" text-anchor="start" fill="var(--error)" font-size="12">${tick.toFixed(1)}</text>`;
+    });
+
+    const opsPts = deltas.map((d, i) => `${xPos(i)},${yOps(d.ops)}`).join(" ");
+    const eraPts = deltas.map((d, i) => `${xPos(i)},${yEra(d.era)}`).join(" ");
+    seriesMarkup = `
+      <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="${opsPts}" />
+      <polyline fill="none" stroke="var(--error)" stroke-width="2.5" points="${eraPts}" />
+      ${deltas.map((d, i) => `
+        <circle cx="${xPos(i)}" cy="${yOps(d.ops)}" r="4.5" fill="var(--chart-1)" />
+        <text x="${xPos(i)}" y="${yOps(d.ops) - 9}" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="600">${d.ops.toFixed(3)}</text>
+        <circle cx="${xPos(i)}" cy="${yEra(d.era)}" r="4.5" fill="var(--error)" />
+        <text x="${xPos(i)}" y="${yEra(d.era) + 16}" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="600">${d.era.toFixed(2)}</text>
+      `).join("")}
+    `;
+    legendMarkup = `左軸：累計 OPS（藍）｜ 右軸：累計 ERA（紅）`;
+  }
+
+  const xLabels = deltas.map((d, i) => `
+    <text x="${xPos(i)}" y="${H - 12}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${esc(d.label)}</text>
+  `).join("");
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[460px] h-auto block" role="img" aria-label="Season 140 trend chart">
+      ${gridLines}
+      ${refLine}
+      ${seriesMarkup}
+      ${xLabels}
+      <text x="${pad.left}" y="14" fill="var(--muted-foreground)" font-size="12">${legendMarkup}</text>
+    </svg>
+  `;
+}
+
+/* ==================== TAB 2: STATS ==================== */
+function sortHitters(key) {
+  if (ui.hitterSort.key === key) ui.hitterSort.dir *= -1;
+  else { ui.hitterSort.key = key; ui.hitterSort.dir = key === "order" ? 1 : -1; }
+  render();
+}
+
+function sortPitchers(key) {
+  if (ui.pitcherSort.key === key) ui.pitcherSort.dir *= -1;
+  else { ui.pitcherSort.key = key; ui.pitcherSort.dir = (key === "era" || key === "whip" || key === "baa") ? 1 : -1; }
+  render();
+}
+
+function setPitcherFilter(f) {
+  ui.pitcherRoleFilter = f;
+  render();
+}
+
+function renderStats() {
+  const teamH = state.season140TeamStats.hitting;
+  const teamP = state.season140TeamStats.pitching;
+
+  const hitters = [...state.hitters].sort((a, b) => {
+    const k = ui.hitterSort.key;
+    return (a[k] - b[k]) * ui.hitterSort.dir;
+  });
+
+  let pitchers = [...state.pitchers];
+  if (ui.pitcherRoleFilter === "SP") pitchers = pitchers.filter((p) => p.role.startsWith("SP"));
+  else if (ui.pitcherRoleFilter === "HIGH_LEV") pitchers = pitchers.filter((p) => p.role === "CP" || p.role === "SU");
+  else if (ui.pitcherRoleFilter === "LOW_LEV") pitchers = pitchers.filter((p) => p.role === "MR" || p.role.startsWith("LR"));
+
+  if (ui.pitcherSort.key !== "default") {
+    const k = ui.pitcherSort.key;
+    pitchers.sort((a, b) => (a[k] - b[k]) * ui.pitcherSort.dir);
+  }
+
+  return `
+    <!-- Team Summary Strip -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div class="panel p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs text-[var(--muted-foreground)]">團隊打擊總覽（${esc(state.season140TeamStats.asOf)}）</div>
+          <div class="text-lg font-bold tabular-nums mt-0.5">
+            .${String(Math.round(teamH.avg * 1000)).padStart(3, "0")} / .${String(Math.round(teamH.obp * 1000)).padStart(3, "0")} / .${String(Math.round(teamH.slg * 1000)).padStart(3, "0")}
+            <span class="text-[var(--primary)] ml-1">OPS ${teamH.ops.toFixed(3)}</span>
+          </div>
+        </div>
+        <div class="flex gap-3 text-xs tabular-nums">
+          <div><span class="text-[var(--muted-foreground)]">HR</span> <strong>${teamH.hr}</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">R</span> <strong>${teamH.r}</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">RBI</span> <strong>${teamH.rbi}</strong></div>
+        </div>
+      </div>
+
+      <div class="panel p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs text-[var(--muted-foreground)]">團隊投球總覽（${esc(state.season140TeamStats.asOf)}）</div>
+          <div class="text-lg font-bold tabular-nums mt-0.5">
+            ERA <span class="text-[var(--error)]">${teamP.era.toFixed(2)}</span>
+            <span class="text-sm font-normal text-[var(--muted-foreground)] ml-2">WHIP ${teamP.whip.toFixed(2)} · BAA .${String(Math.round(teamP.baa * 1000)).padStart(3, "0")}</span>
+          </div>
+        </div>
+        <div class="flex gap-3 text-xs tabular-nums">
+          <div><span class="text-[var(--muted-foreground)]">IP</span> <strong>${teamP.ip.toFixed(1)}</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">SV</span> <strong>${teamP.sv}</strong></div>
+          <div><span class="text-[var(--muted-foreground)]">HLD</span> <strong>${teamP.hld}</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hitters Table -->
+    <section class="panel p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">固定 1–9 打序數據剖析（點擊欄位可排序）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">前段核心（Ruth 1.045 / Kwan .848）貢獻全隊 52% 全壘打；6–9 棒 OPS 全數低於 .520</p>
+        </div>
+        <span class="chip chip-neutral">板凳 HOF：${esc(state.bench[0].name)}</span>
+      </div>
+      <div class="overflow-x-auto scrollbar-thin">
+        <table class="data-table tabular-nums">
+          <thead>
+            <tr>
+              <th class="sortable" onclick="sortHitters('order')">棒次 ↕</th>
+              <th>球員</th>
+              <th class="sortable" onclick="sortHitters('ops')">OPS ↕</th>
+              <th style="min-width:130px;">火力條（對照團隊 .655）</th>
+              <th class="sortable" onclick="sortHitters('avg')">AVG ↕</th>
+              <th class="sortable" onclick="sortHitters('hits')">安打 ↕</th>
+              <th class="sortable" onclick="sortHitters('hr')">HR ↕</th>
+              <th class="sortable" onclick="sortHitters('rbi')">RBI ↕</th>
+              <th class="sortable" onclick="sortHitters('runs')">得分 ↕</th>
+              <th>定位標記</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${hitters.map((h) => {
+              const barPct = Math.min(100, (h.ops / 1.10) * 100);
+              const opsColor = h.ops >= 0.80 ? "var(--success)" : h.ops >= 0.62 ? "var(--primary)" : "var(--error)";
+              return `
+                <tr>
+                  <td class="font-bold">#${h.order}</td>
+                  <td class="font-semibold">${esc(h.name)}</td>
+                  <td class="font-bold" style="color:${opsColor}">${h.ops.toFixed(3)}</td>
+                  <td>
+                    <div class="progress-track">
+                      <div class="progress-fill" style="width:${barPct}%; background:${opsColor};"></div>
+                    </div>
+                  </td>
+                  <td>${h.avg.toFixed(3)}</td>
+                  <td>${h.hits}</td>
+                  <td class="font-semibold">${h.hr}</td>
+                  <td>${h.rbi}</td>
+                  <td>${h.runs}</td>
+                  <td><span class="chip ${h.tag.includes("過渡") ? "chip-error" : h.tag.includes("待補") ? "chip-warning" : "chip-neutral"}">${esc(h.tag)}</span></td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pitchers Table -->
+    <section class="panel p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">先發＆牛棚 12 人投球剖析</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">SP1–2（Lee 1.54 / Kluber 3.78）與勝利組穩健；失血集中在 SP3–5（5.87–6.74）與長中繼/敗戰組（7.17–8.06）</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${[
+            ["ALL", "全部 (12)"],
+            ["SP", "先發 (5)"],
+            ["HIGH_LEV", "CP / 佈局 (4)"],
+            ["LOW_LEV", "長中繼 / 敗戰 (3)"]
+          ].map(([k, lbl]) => `
+            <button type="button" class="filter-pill ${ui.pitcherRoleFilter === k ? "active" : ""}" onclick="setPitcherFilter('${k}')">${lbl}</button>
+          `).join("")}
+        </div>
+      </div>
+      <div class="overflow-x-auto scrollbar-thin">
+        <table class="data-table tabular-nums">
+          <thead>
+            <tr>
+              <th>球員</th>
+              <th>定位</th>
+              <th class="sortable" onclick="sortPitchers('era')">ERA ↕</th>
+              <th style="min-width:120px;">壓制力條</th>
+              <th>勝-敗</th>
+              <th>救援 / 中繼 / CG</th>
+              <th class="sortable" onclick="sortPitchers('ip')">局數 ↕</th>
+              <th class="sortable" onclick="sortPitchers('whip')">WHIP ↕</th>
+              <th class="sortable" onclick="sortPitchers('baa')">BAA ↕</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${pitchers.map((p) => {
+              const eraColor = p.era <= 3.8 ? "var(--success)" : p.era <= 5.2 ? "var(--warning)" : "var(--error)";
+              const widthPct = Math.min(100, (p.era / 8.5) * 100);
+              return `
+                <tr>
+                  <td class="font-semibold">${esc(p.name)}</td>
+                  <td><span class="chip chip-neutral">${esc(p.role)}</span></td>
+                  <td class="font-bold" style="color:${eraColor}">${p.era.toFixed(2)}</td>
+                  <td>
+                    <div class="progress-track">
+                      <div class="progress-fill" style="width:${widthPct}%; background:${eraColor};"></div>
+                    </div>
+                  </td>
+                  <td>${p.wins}-${p.losses}</td>
+                  <td>${esc(p.svHld)}</td>
+                  <td>${p.ip.toFixed(1)}</td>
+                  <td>${p.whip.toFixed(2)}</td>
+                  <td>.${String(Math.round(p.baa * 1000)).padStart(3, "0")}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bullpen Tactic Lock -->
+      <div class="subpanel p-3.5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div>
+          <div class="font-semibold text-[var(--foreground)] mb-1">佈局投手（${esc(state.bullpen.setup.tactic)}）</div>
+          <div class="text-[var(--muted-foreground)]">${esc(state.bullpen.setup.players.join(" · "))}</div>
+        </div>
+        <div>
+          <div class="font-semibold text-[var(--foreground)] mb-1">敗戰處理（${esc(state.bullpen.mopup.tactic)}）</div>
+          <div class="text-[var(--muted-foreground)]">${esc(state.bullpen.mopup.players.join(" · "))}</div>
+          <div class="text-[var(--warning)] mt-1">${esc(state.bullpen.mopup.note)}</div>
+        </div>
+        <div>
+          <div class="font-semibold text-[var(--foreground)] mb-1">長期接班架構</div>
+          <div class="text-[var(--muted-foreground)]">${esc(state.bullpen.futurePlan)}</div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/* ==================== TAB 3: POTENTIALS & REROLL JUDGE ==================== */
+function setPotFilter(f) { ui.potentialFilter = f; render(); }
+function setPotSearch(v) { ui.potentialSearch = v; render(); }
+
+function togglePotCompleted(group, name) {
+  const list = state.potentials[group];
+  const p = list.find((x) => x.name === name);
+  if (!p) return;
+  p.completed = !p.completed;
+  if (p.completed) p.used = p.max;
+  saveState();
+  showToast(p.completed ? `已標記 ${p.name} 補滿空格 (${p.max}/${p.max})` : `已取消 ${p.name} 完成標記`);
+  render();
+}
+
+function runRerollJudge() {
+  const target = document.getElementById("rj-target").value;
+  const isHitter = target === "A. Judge '26" || target === "custom_hitter";
+  const mainG = document.getElementById("rj-main").value;
+  const subA = document.getElementById("rj-suba").value;
+  const subB = document.getElementById("rj-subb").value;
+  const bonus = document.getElementById("rj-bonus").value;
+
+  let verdict = "REROLL";
+  let title = "";
+  let reasons = [];
+
+  if (!isHitter) {
+    const mainOk = gradeIdx(mainG) >= gradeIdx("S");
+    const fbOk = gradeIdx(subA) >= gradeIdx("B");
+    const brOk = gradeIdx(subB) >= gradeIdx("B");
+    const t2Any = gradeIdx(subA) >= gradeIdx("S+") || gradeIdx(subB) >= gradeIdx("S+");
+    const calmBonus = gradeIdx(bonus) >= gradeIdx("A");
+    if (mainOk && fbOk && brOk) {
+      verdict = "KEEP";
+      title = t2Any ? "神盤立刻鎖定（雙 T1 達標＋跨 T2 門檻）" : "達標可留（長抑 S+ ＆ 雙球種過 T1 B 級）";
+      reasons.push(`長抑 ${mainG} 達標、快球 ${subA} 過 T1、變球 ${subB} 過 T1。`);
+      if (calmBonus) reasons.push(`沉穩 ${bonus} 為額外加分項。`);
+      if (target === "E. Clase '24") reasons.push("提醒：Clase 動刀前請務必先核對原始高清灰星，確認未浪費原本就已接近達標的盤面。");
+    } else {
+      verdict = "REROLL";
+      title = "未達標，建議繼續使用一般券重設";
+      if (!mainOk) reasons.push(`長抑 ${mainG} 未達最低要求 S 級`);
+      if (!fbOk) reasons.push(`快球 ${subA} 未跨過 Tier 1 (B 級 / 第 5 格，無球種 +1)`);
+      if (!brOk) reasons.push(`變球 ${subB} 未跨過 Tier 1 (B 級 / 第 5 格，無球種 +1)`);
+    }
+  } else {
+    const slugOk = gradeIdx(mainG) >= gradeIdx("S");
+    const clutchOk = gradeIdx(subA) >= gradeIdx("A+");
+    if (slugOk && clutchOk) {
+      verdict = "KEEP";
+      title = "達標可留（揮大棒 S/S+ ＆ 關鍵 A+/S）";
+      reasons.push(`揮大棒 ${mainG} ＋ 關鍵 ${subA} 符合 A. Judge '26 升級標準。`);
+    } else {
+      verdict = "REROLL";
+      title = "未達標，建議續洗一般券";
+      if (!slugOk) reasons.push(`揮大棒 ${mainG} 未達 S 級`);
+      if (!clutchOk) reasons.push(`關鍵 ${subA} 未達 A+ 級（原盤面卡 B+ 就是重設主因）`);
+    }
+  }
+
+  ui.rerollTarget = target;
+  ui.rerollResult = { verdict, title, reasons };
+  render();
+}
+
+function runGuardrailCheck() {
+  const player = document.getElementById("gr-player").value;
+  const resType = document.getElementById("gr-resource").value;
+  const blocked = ["G. Sizemore", "C. Holderman", "Robin Roberts"];
+  const highTier = ["高級潛力重設券", "技改券", "界突卡", "重新分配訓練券"];
+  const alerts = [];
+
+  if (blocked.includes(player) && highTier.includes(resType)) {
+    alerts.push(`嚴禁對過渡／待轉移卡「${player}」投入「${resType}」！`);
+  }
+  if (resType === "高級潛力重設券") {
+    const after = state.resources.premiumPotentialReset.value - 1;
+    if (after < 1) {
+      alerts.push(`消耗後高級潛力重設券將剩 ${after} 張，違反「至少保留 1 張給 Rollie Fingers 或長中繼 Moment Holderman」紅線！`);
+    } else if (player !== "Rollie Fingers" && player !== "Moment Holderman") {
+      alerts.push(`建議優先使用一般潛力重設券（現存 ${state.resources.normalPotentialReset.value} 張）；高級券建議留給 Rollie Fingers / Moment Holderman。`);
+    }
+  }
+  if (resType === "重新分配訓練券") {
+    alerts.push("12/24 全隊 21 人訓練稽核完畢，現存 1 張鎖定留存（留給 Fingers / Moment Holderman 或湊 2 張給耀黑卡）。");
+  }
+  if (resType === "移入長期保管") {
+    alerts.push(`危險！移入長期保管會「永久重置所有成長與技能」，僅限放置純材料卡，絕不可放「${player}」！`);
+  }
+
+  ui.guardResult = {
+    ok: alerts.length === 0,
+    player,
+    resType,
+    alerts
+  };
+  render();
+}
+
+function renderPotentials() {
+  const allRows = [
+    ...state.potentials.pitchers.map((p) => ({ ...p, group: "pitchers", groupLabel: `投手 · ${p.role}` })),
+    ...state.potentials.hitters.map((h) => ({ ...h, group: "hitters", groupLabel: "打者" }))
+  ];
+
+  const filtered = allRows.filter((r) => {
+    if (ui.potentialFilter === "NOTES" && r.actionType !== "urgent_notes" && r.actionType !== "notes") return false;
+    if (ui.potentialFilter === "RESET" && r.actionType !== "reset") return false;
+    if (ui.potentialFilter === "TRANS" && !r.transitional) return false;
+    if (ui.potentialFilter === "HITTERS" && r.group !== "hitters") return false;
+    if (ui.potentialFilter === "PITCHERS" && r.group !== "pitchers") return false;
+    if (ui.potentialSearch.trim()) {
+      const q = ui.potentialSearch.trim().toLowerCase();
+      if (!r.name.toLowerCase().includes(q) && !r.grades.toLowerCase().includes(q) && !r.advice.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  const isHitterJudge = ui.rerollTarget === "A. Judge '26" || ui.rerollTarget === "custom_hitter";
+  const gradeOpts = GRADE_ORDER.map((g) => `<option value="${g}">${g}</option>`).join("");
+  const allPlayerNames = [...state.potentials.pitchers.map((p) => p.name), ...state.potentials.hitters.map((h) => h.name), "Rollie Fingers", "Moment Holderman"];
+
+  return `
+    <!-- Interactive Tools Row: Reroll Judge + Guardrail Checker -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Potential Reroll Judge -->
+      <div class="panel p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">潛力重設「留／洗」即時判定器</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">洗出新盤面後填入各格等級，依 Meta_Brain v2.1 規則秒判</p>
+          </div>
+          <span class="chip chip-primary">T1=B / T2=S+</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="col-span-2 sm:col-span-3">
+            <label class="block text-[var(--muted-foreground)] mb-1">目標球員</label>
+            <select id="rj-target" class="input-field" onchange="ui.rerollTarget=this.value; ui.rerollResult=null; render();">
+              <option value="H. Gaddis '24" ${ui.rerollTarget === "H. Gaddis '24" ? "selected" : ""}>#1 H. Gaddis '24（投手 MR）</option>
+              <option value="E. Clase '24" ${ui.rerollTarget === "E. Clase '24" ? "selected" : ""}>#2 E. Clase '24（投手 CP）</option>
+              <option value="A. Judge '26" ${ui.rerollTarget === "A. Judge '26" ? "selected" : ""}>#3 A. Judge '26（打者 1 棒）</option>
+              <option value="custom_pitcher" ${ui.rerollTarget === "custom_pitcher" ? "selected" : ""}>其他投手</option>
+              <option value="custom_hitter" ${ui.rerollTarget === "custom_hitter" ? "selected" : ""}>其他打者</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">${isHitterJudge ? "揮大棒" : "長抑"}</label>
+            <select id="rj-main" class="input-field">${gradeOpts.replace('value="S"', 'value="S" selected')}</select>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">${isHitterJudge ? "關鍵一擊" : "快球（T1≥B）"}</label>
+            <select id="rj-suba" class="input-field">${gradeOpts.replace('value="B"', 'value="B" selected')}</select>
+          </div>
+          <div class="${isHitterJudge ? "opacity-50" : ""}">
+            <label class="block text-[var(--muted-foreground)] mb-1">${isHitterJudge ? "選填（備用）" : "變球（T1≥B）"}</label>
+            <select id="rj-subb" class="input-field" ${isHitterJudge ? "disabled" : ""}>${gradeOpts.replace('value="B"', 'value="B" selected')}</select>
+          </div>
+          <div class="col-span-2 sm:col-span-2 ${isHitterJudge ? "hidden" : ""}">
+            <label class="block text-[var(--muted-foreground)] mb-1">沉穩（加分項，不強求）</label>
+            <select id="rj-bonus" class="input-field">${gradeOpts.replace('value="C"', 'value="C" selected')}</select>
+          </div>
+          <div class="flex items-end ${isHitterJudge ? "col-span-2 sm:col-span-3" : ""}">
+            <button type="button" class="btn-primary w-full" onclick="runRerollJudge()">立即判定留／洗</button>
+          </div>
+        </div>
+
+        ${ui.rerollResult ? `
+          <div class="${ui.rerollResult.verdict === "KEEP" ? "callout-success" : "callout-error"} p-3 space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="chip ${ui.rerollResult.verdict === "KEEP" ? "chip-success" : "chip-error"}">
+                ${ui.rerollResult.verdict === "KEEP" ? "KEEP 保留" : "REROLL 續洗"}
+              </span>
+              <span class="text-xs font-bold">${esc(ui.rerollResult.title)}</span>
+            </div>
+            <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-0.5">
+              ${ui.rerollResult.reasons.map((x) => `<li>${esc(x)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+      </div>
+
+      <!-- Red-Line Guardrail Checker -->
+      <div class="panel p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">防呆紅線檢查器（出手前先測）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">自動攔截過渡卡誤投、高級券破底線、訓練券與長期保管陷阱</p>
+          </div>
+          <span class="chip chip-error">防呆紅線</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">操作球員</label>
+            <select id="gr-player" class="input-field">
+              ${allPlayerNames.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">擬投入資源／操作</label>
+            <select id="gr-resource" class="input-field">
+              <option value="一般潛力重設券">一般潛力重設券</option>
+              <option value="高級潛力重設券">高級潛力重設券</option>
+              <option value="潛力筆記">初／中階潛力筆記</option>
+              <option value="技改券">技改券</option>
+              <option value="界突卡">界突卡</option>
+              <option value="重新分配訓練券">重新分配訓練券</option>
+              <option value="移入長期保管">移入長期保管</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="button" class="btn-secondary w-full" onclick="runGuardrailCheck()">檢查是否觸犯防呆紅線</button>
+          </div>
+        </div>
+
+        ${ui.guardResult ? `
+          <div class="${ui.guardResult.ok ? "callout-success" : "callout-error"} p-3 space-y-1">
+            <div class="text-xs font-bold ${ui.guardResult.ok ? "text-[var(--success)]" : "text-[var(--error)]"}">
+              ${ui.guardResult.ok ? `通過檢查：可對「${esc(ui.guardResult.player)}」執行「${esc(ui.guardResult.resType)}」` : `紅線攔截：禁止對「${esc(ui.guardResult.player)}」執行「${esc(ui.guardResult.resType)}」`}
+            </div>
+            ${ui.guardResult.alerts.length ? `
+              <ul class="text-xs text-[var(--muted-foreground)] list-disc pl-4 space-y-0.5">
+                ${ui.guardResult.alerts.map((a) => `<li>${esc(a)}</li>`).join("")}
+              </ul>
+            ` : `<p class="text-xs text-[var(--muted-foreground)]">未觸犯任何 Meta_Brain v2.1 紅線規則。</p>`}
+          </div>
+        ` : `
+          <div class="subpanel p-3 text-xs text-[var(--muted-foreground)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">目前受保護紅線名單</div>
+            <div>· 過渡卡禁投高級資源：<strong>G. Sizemore、一般版 C. Holderman、待轉移 Robin Roberts</strong></div>
+            <div>· 高級潛力重設券（×${state.resources.premiumPotentialReset.value}）至少留 1 張 · 訓練重分配券（×${state.resources.trainingRedistTicket.value}）鎖定不花</div>
+          </div>
+        `}
+      </div>
+    </section>
+
+    <!-- 22-Man Potential Radar -->
+    <section class="panel p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div>
+          <h2 class="text-sm font-bold">全隊 22 人潛力面板健檢雷達</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">標示空格進度、T1/T2 球種門檻狀態與即時建議（補滿後可點擊按鈕標記完成）</p>
+        </div>
+        <input type="search" value="${esc(ui.potentialSearch)}" oninput="setPotSearch(this.value)" placeholder="搜尋球員、潛力或建議..." class="input-field sm:w-56" />
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        ${[
+          ["ALL", `全部 (${allRows.length})`],
+          ["NOTES", "筆記補滿 (7)"],
+          ["RESET", "T0 重設目標 (3)"],
+          ["TRANS", "過渡卡禁投 (3)"],
+          ["PITCHERS", "投手 (12)"],
+          ["HITTERS", "打者 (10)"]
+        ].map(([k, lbl]) => `
+          <button type="button" class="filter-pill ${ui.potentialFilter === k ? "active" : ""}" onclick="setPotFilter('${k}')">${lbl}</button>
+        `).join("")}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${filtered.map((r) => {
+          const pct = Math.round((r.used / r.max) * 100);
+          let chipCls = "chip-neutral";
+          if (r.completed) chipCls = "chip-success";
+          else if (r.actionType === "urgent_notes") chipCls = "chip-success";
+          else if (r.actionType === "notes") chipCls = "chip-primary";
+          else if (r.actionType === "reset") chipCls = "chip-warning";
+          else if (r.actionType === "transitional") chipCls = "chip-error";
+
+          return `
+            <div class="subpanel p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-sm">${esc(r.name)}</span>
+                    <span class="text-xs text-[var(--muted-foreground)]">${esc(r.groupLabel)}</span>
+                    ${r.t2Alert && !r.completed ? `<span class="chip chip-success">T2 差 1 格</span>` : ""}
+                    ${r.group === "pitchers" && r.t1Pass === false ? `<span class="chip chip-error">未過雙 T1</span>` : ""}
+                  </div>
+                </div>
+                <span class="chip ${chipCls}">${r.completed ? "已完成補滿" : esc(r.priority)}</span>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs tabular-nums">
+                  <span class="text-[var(--muted-foreground)]">潛力進度</span>
+                  <span class="font-semibold">${r.used} / ${r.max}（空 ${Math.max(0, r.max - r.used)} 格 · ${pct}%）</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%; background:${r.completed || pct === 100 ? "var(--success)" : r.actionType === "reset" ? "var(--warning)" : "var(--primary)"};"></div>
+                </div>
+              </div>
+
+              <div class="text-xs text-[var(--foreground)] leading-relaxed">${esc(r.grades)}</div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]">
+                <span class="text-xs text-[var(--muted-foreground)]">${esc(r.advice)}</span>
+                ${(r.actionType === "urgent_notes" || r.actionType === "notes") ? `
+                  <button type="button" class="btn-secondary text-xs py-1 px-2.5 shrink-0" onclick="togglePotCompleted('${r.group}', '${esc(r.name)}')">
+                    ${r.completed ? "取消標記" : "標記已補滿"}
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `;
+}
+
+/* ==================== TAB 4: QUEUES & 690P ==================== */
+function toggleQueueItem(listKey, idx) {
+  state.queues[listKey][idx].done = !state.queues[listKey][idx].done;
+  saveState();
+  render();
+}
+
+function adjustHolderman(delta) {
+  const item = state.queues.harvestTrackers.find((h) => h.id === "moment_holderman");
+  if (!item) return;
+  item.current = Math.max(0, Math.min(item.target, (item.current || 0) + delta));
+  saveState();
+  render();
+}
+
+function updateResource(key, val) {
+  const num = Number(val);
+  if (isNaN(num) || num < 0) return;
+  state.resources[key].value = num;
+  state.resources[key].date = state.meta.updatedAt.slice(5).replace("-", "/");
+  saveState();
+  if (key === "premiumPotentialReset" && num < 1) {
+    showToast("紅線警示：高級潛力重設券低於保留底線（至少留 1 張給 Fingers / Moment Holderman）！");
+  } else {
+    showToast(`已更新 ${state.resources[key].label} 庫存`);
+  }
+  render();
+}
+
+function renderQueues() {
+  const holderman = state.queues.harvestTrackers.find((h) => h.id === "moment_holderman");
+  const holdermanPct = Math.round((holderman.current / holderman.target) * 100);
+
+  return `
+    <!-- Resource Inventory -->
+    <section class="panel p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">資源庫存即時管理（直接修改自動存檔）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">高級潛力重設券與重新分配訓練券內建防呆保留警示</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        ${Object.entries(state.resources).map(([k, r]) => {
+          const lowWarn = r.reserveMin && r.value < r.reserveMin;
+          return `
+            <div class="subpanel p-3 space-y-1.5 ${lowWarn ? "callout-error" : ""}">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-medium text-[var(--foreground)]">${esc(r.label)}</span>
+                <span class="text-[var(--muted-foreground)]">${esc(r.date)}</span>
+              </div>
+              <input type="number" min="0" value="${r.value}" onchange="updateResource('${k}', this.value)" class="input-field font-bold tabular-nums" />
+              ${r.reserveReason ? `<div class="text-xs ${lowWarn ? "text-[var(--error)] font-semibold" : "text-[var(--warning)]"}">${esc(r.reserveReason)}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </section>
+
+    <!-- T0 Queues & Harvests -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="panel p-4 space-y-3">
+        <h2 class="text-sm font-bold">T0 洗技順位</h2>
+        <div class="space-y-2">
+          ${state.queues.skillChangeT0.map((q, i) => `
+            <label class="subpanel p-3 flex items-start gap-2.5 cursor-pointer">
+              <input type="checkbox" ${q.done ? "checked" : ""} onchange="toggleQueueItem('skillChangeT0', ${i})" class="mt-0.5 accent-[var(--primary)]" />
+              <div class="text-xs ${q.done ? "line-through text-[var(--muted-foreground)]" : ""}">
+                <div class="font-semibold">#${q.rank} ${esc(q.player)}</div>
+                <div class="text-[var(--muted-foreground)]">${esc(q.goal)}</div>
+              </div>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="panel p-4 space-y-3">
+        <h2 class="text-sm font-bold">T0 潛力重設順位</h2>
+        <div class="space-y-2">
+          ${state.queues.potentialResetT0.map((q, i) => `
+            <label class="subpanel p-3 flex items-start gap-2.5 cursor-pointer">
+              <input type="checkbox" ${q.done ? "checked" : ""} onchange="toggleQueueItem('potentialResetT0', ${i})" class="mt-0.5 accent-[var(--primary)]" />
+              <div class="text-xs ${q.done ? "line-through text-[var(--muted-foreground)]" : ""}">
+                <div class="font-semibold">#${q.rank} ${esc(q.player)} <span class="chip chip-primary ml-1">${esc(q.ticket)}</span></div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">${esc(q.goal)}</div>
+              </div>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="panel p-4 space-y-3">
+        <h2 class="text-sm font-bold">v4.09.00 常駐收割追蹤</h2>
+        <div class="callout-primary p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold">免費長中繼 Moment Holderman</span>
+            <span class="font-bold tabular-nums">${holderman.current} / ${holderman.target} 次</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${holdermanPct}%; background:var(--primary);"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-[var(--muted-foreground)]">取得即站 LR1 (+14 變/威)</span>
+            <div class="flex gap-1.5">
+              <button type="button" class="btn-secondary text-xs py-0.5 px-2" onclick="adjustHolderman(-1)">-1</button>
+              <button type="button" class="btn-primary text-xs py-0.5 px-2.5" onclick="adjustHolderman(1)">+1 今日</button>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          ${state.queues.harvestTrackers.slice(1).map((h, i) => `
+            <label class="subpanel p-2.5 flex items-center justify-between gap-2 cursor-pointer text-xs">
+              <span class="flex items-center gap-2 ${h.done ? "line-through text-[var(--muted-foreground)]" : ""}">
+                <input type="checkbox" ${h.done ? "checked" : ""} onchange="toggleQueueItem('harvestTrackers', ${i + 1})" class="accent-[var(--primary)]" />
+                <span>${esc(h.name)}</span>
+              </span>
+              <span class="chip chip-neutral">${esc(h.cycle)}</span>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+    </section>
+
+    <!-- 690P Deck Score + Future HOF -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="panel p-4 lg:col-span-8 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">690P 終極最優組合分數配置</h2>
+          <span class="chip chip-success">FMKorea 加權總分 ${state.meta.fmkoreaWeightedScore}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="subpanel p-3 space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">球隊組合（Team Deck）</div>
+            ${state.deckScore690.teamDeck.map((r) => `
+              <div class="flex justify-between gap-2 py-1 border-b border-[var(--card-border)] last:border-0">
+                <span class="text-[var(--muted-foreground)]">${esc(r.category)}</span>
+                <span class="font-semibold tabular-nums text-right">${esc(r.scores)}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="subpanel p-3 space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">特別組合＆年份鎖定（Special Deck）</div>
+            ${state.deckScore690.specialDeck.map((r) => `
+              <div class="flex justify-between gap-2 py-1 border-b border-[var(--card-border)] last:border-0">
+                <span class="text-[var(--muted-foreground)]">${esc(r.category)}</span>
+                <span class="font-semibold tabular-nums text-right">${esc(r.scores)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="panel p-4 lg:col-span-4 space-y-3">
+        <h2 class="text-sm font-bold">已入手接班 HOF 卡片</h2>
+        <div class="space-y-2.5">
+          ${state.futureHofCards.map((c) => `
+            <div class="subpanel p-3 space-y-1 text-xs">
+              <div class="flex items-center justify-between">
+                <strong class="text-sm">${esc(c.name)}</strong>
+                <span class="chip chip-primary">${esc(c.pos)} · OVR ${c.ovr}</span>
+              </div>
+              <div class="text-[var(--muted-foreground)]">${esc(c.tier)} · ${c.pitches} 球種</div>
+              <div class="text-[var(--foreground)] pt-1">${esc(c.plan)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/* ==================== TAB 5: META_BRAIN RULES ==================== */
+function setRatingFilter(f) { ui.ratingFilter = f; render(); }
+function setRatingSearch(v) { ui.ratingSearch = v; render(); }
+
+function renderRules() {
+  const ratings = state.metaRules.cleRatings.filter((r) => {
+    if (ui.ratingFilter === "T0" && r.score < 90) return false;
+    if (ui.ratingFilter === "CORE" && (r.score < 80 || r.score >= 90)) return false;
+    if (ui.ratingFilter === "DOWN" && r.score >= 80) return false;
+    if (ui.ratingSearch.trim()) {
+      const q = ui.ratingSearch.trim().toLowerCase();
+      if (!r.item.toLowerCase().includes(q) && !r.category.toLowerCase().includes(q) && !r.status.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  return `
+    <!-- Weights & Hard Metrics -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="panel p-4 space-y-3">
+        <h2 class="text-sm font-bold">FMKorea 純模擬投手權重</h2>
+        <div class="space-y-2.5 text-xs">
+          ${state.metaRules.weights.pitcher.map((w) => `
+            <div class="space-y-1">
+              <div class="flex justify-between tabular-nums">
+                <span>${esc(w.stat)}</span>
+                <strong>${w.weight.toFixed(2)}x</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${(w.weight / 1.25) * 100}%; background:${w.weight >= 1 ? "var(--chart-1)" : "var(--muted-foreground)"};"></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="panel p-4 space-y-3">
+        <h2 class="text-sm font-bold">FMKorea 純模擬打者權重</h2>
+        <div class="space-y-2.5 text-xs">
+          ${state.metaRules.weights.hitter.map((w) => `
+            <div class="space-y-1">
+              <div class="flex justify-between tabular-nums">
+                <span>${esc(w.stat)}</span>
+                <strong>${w.weight.toFixed(2)}x</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${(w.weight / 1.25) * 100}%; background:${w.weight >= 0.8 ? "var(--chart-2)" : "var(--muted-foreground)"};"></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="panel p-4 space-y-3">
+        <h2 class="text-sm font-bold">隱藏硬指標（Meta_Brain v2.1）</h2>
+        <ul class="space-y-2 text-xs text-[var(--foreground)] list-disc pl-4">
+          ${state.metaRules.hardMetrics.map((m) => `<li>${esc(m)}</li>`).join("")}
+        </ul>
+      </div>
+    </section>
+
+    <!-- CLE Dynamic Ratings -->
+    <section class="panel p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">CLE 專屬動態評分表（0–100）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">用於洗技、陣容調動與 Moment/HOF 價值快速查表</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="search" value="${esc(ui.ratingSearch)}" oninput="setRatingSearch(this.value)" placeholder="搜尋技能或項目..." class="input-field sm:w-48" />
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        ${[
+          ["ALL", "全部"],
+          ["T0", "T0 神級 (90+)"],
+          ["CORE", "主力 (80–89)"],
+          ["DOWN", "已調降／駁回 (<50)"]
+        ].map(([k, lbl]) => `
+          <button type="button" class="filter-pill ${ui.ratingFilter === k ? "active" : ""}" onclick="setRatingFilter('${k}')">${lbl}</button>
+        `).join("")}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        ${ratings.map((r) => {
+          const color = r.score >= 90 ? "var(--success)" : r.score >= 80 ? "var(--primary)" : "var(--error)";
+          return `
+            <div class="subpanel p-3 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <strong class="text-sm">${esc(r.item)}</strong>
+                <span class="font-bold text-sm tabular-nums" style="color:${color}">${r.score}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${r.score}%; background:${color};"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span>${esc(r.category)}</span>
+                <span>${esc(r.status)}</span>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </section>
+
+    <!-- Red Lines -->
+    <section class="panel p-4 space-y-3">
+      <h2 class="text-sm font-bold text-[var(--error)]">系統防呆紅線清單（不可逾越）</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        ${state.redLines.map((rl) => `
+          <div class="callout-error p-3 text-xs space-y-1">
+            <div class="font-bold text-[var(--error)]">${esc(rl.title)}</div>
+            <div class="text-[var(--foreground)]">${esc(rl.rule)}</div>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+  `;
+}
+
+/* ==================== TAB 6: DAILY UPDATE & SYNC ==================== */
+function handleAddDay(e) {
+  e.preventDefault();
+  const f = e.target;
+  const nextDayNum = state.season140History.length + 1;
+  const entry = {
+    day: nextDayNum,
+    label: f.label.value.trim() || `Day ${nextDayNum}`,
+    date: f.date.value.trim() || "12/26",
+    games: Number(f.games.value),
+    tier: f.tier.value.trim() || "世界級 II",
+    rating: Number(f.rating.value),
+    ratingCap: Number(f.ratingCap.value) || 2400,
+    rank: Number(f.rank.value),
+    wins: Number(f.wins.value),
+    losses: Number(f.losses.value),
+    ops: Number(f.ops.value),
+    era: Number(f.era.value)
+  };
+  if (!entry.games || !entry.rating) {
+    showToast("請完整填寫場數與積分");
+    return;
+  }
+  state.season140History.push(entry);
+  state.season140TeamStats.asOf = `${entry.label} (${entry.games}G)`;
+  state.season140TeamStats.hitting.ops = entry.ops;
+  state.season140TeamStats.pitching.era = entry.era;
+  saveState();
+  showToast(`已新增 ${entry.label} 戰報並完成單日 Δ 重算！`);
+  switchTab("overview");
+}
+
+function importStateJSON() {
+  const txt = document.getElementById("json-sync-box").value.trim();
+  if (!txt) return;
+  try {
+    const parsed = JSON.parse(txt);
+    if (!parsed.meta || !parsed.season140History) {
+      showToast("JSON 格式不符：缺少 meta 或 season140History");
+      return;
+    }
+    state = parsed;
+    saveState();
+    renderHeader();
+    showToast("已成功匯入最新 CLE 戰情 JSON 並更新所有圖表！");
+    switchTab("overview");
+  } catch (err) {
+    showToast("JSON 解析失敗：" + err.message);
+  }
+}
+
+function copyStateJSON() {
+  const str = JSON.stringify(state, null, 2);
+  navigator.clipboard?.writeText(str).then(
+    () => showToast("已複製完整 CLE 戰情 JSON 到剪貼簿"),
+    () => {
+      document.getElementById("json-sync-box").value = str;
+      showToast("已將完整 JSON 填入下方文字框，可直接全選複製");
+    }
+  );
+}
+
+function resetToDefaultSnapshot() {
+  state = deepClone(INITIAL_STATE);
+  saveState();
+  renderHeader();
+  showToast("已還原至 2026-12-26 預設快照（Meta_Brain v2.1）");
+  render();
+}
+
+function exportMarkdown() {
+  const deltas = computeDeltas(state.season140History);
+  const latest = deltas[deltas.length - 1];
+  const md = [
+    `# CLE 守護者資料總檔 (${state.meta.version} | 截至 ${state.meta.updatedAt})`,
+    `- **基本規格**：OVR ${state.meta.ovr}｜組合分數 ${state.meta.deckScore}P / ${state.meta.deckScoreMax}P｜FMKorea 加權 ${state.meta.fmkoreaWeightedScore}`,
+    `- **最新進度**：${latest.label} (${latest.games}G)｜${latest.tier} ${latest.rating}/${latest.ratingCap}｜TOP ${latest.rank}｜戰績 ${latest.wins}-${latest.losses} (${latest.winPct.toFixed(1)}%)｜OPS ${latest.ops.toFixed(3)}｜ERA ${latest.era.toFixed(2)}`,
+    `- **資源庫存**：Points ${fmtNum(state.resources.points.value)}｜Stars ${fmtNum(state.resources.stars.value)}｜排名幣 ${fmtNum(state.resources.rankedCoins.value)}｜一般潛力重設券 ×${state.resources.normalPotentialReset.value}｜高級潛力重設券 ×${state.resources.premiumPotentialReset.value}｜初階筆記 ×${fmtNum(state.resources.lowPotentialNoteA.value)}｜中階筆記 ×${fmtNum(state.resources.midPotentialNoteA.value)}｜訓練重分配券 ×${state.resources.trainingRedistTicket.value}`,
+    "",
+    "## 第 140 季每日進度＆單日 Δ",
+    "| 節點 | 場數 | 段位與積分 | 排名 | 累計戰績 | 單日 Δ 勝率 | 累計 OPS (單日) | 累計 ERA (單日) |",
+    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ...deltas.map((d) => `| ${d.label} (${d.date}) | ${d.games}G | ${d.tier} ${d.rating}/${d.ratingCap} | TOP ${d.rank} | ${d.wins}-${d.losses} (${d.winPct.toFixed(1)}%) | ${d.dWins}-${d.dLosses} (${d.dWinPct.toFixed(1)}%) | ${d.ops.toFixed(3)} (${d.dayOps.toFixed(3)}) | ${d.era.toFixed(2)} (${d.dayEra.toFixed(2)}) |`)
+  ].join("\n");
+
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `CLE_Meta_Brain_${state.meta.updatedAt}.md`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("已下載最新 CLE Meta_Brain Markdown 總檔！");
+}
+
+function renderSync() {
+  const last = state.season140History[state.season140History.length - 1];
+  return `
+    <!-- Screenshot / Video Workflow Banner -->
+    <section class="callout-primary p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-bold">每日「丟截圖／錄影」自動分析工作流</h2>
+        <span class="chip chip-primary">支援圖片＆影片直讀</span>
+      </div>
+      <p class="text-xs text-[var(--foreground)] leading-relaxed">
+        你不需要每天手動打字填表！直接在這個對話中丟入遊戲截圖或錄影（例如：<strong>排名戰主畫面、打者/投手數據滑動錄影、潛力重設結果、洗技畫面、背包資源</strong>），系統會自動：
+      </p>
+      <ol class="text-xs text-[var(--muted-foreground)] list-decimal pl-5 space-y-1">
+        <li>自動辨識畫面中的所有數值與灰星／藍格分布。</li>
+        <li>代入 <strong class="text-[var(--foreground)]">Meta_Brain v2.1</strong> 計算單日 Δ 增量、洗盤留／洗建議與防呆紅線檢查。</li>
+        <li>同步寫回本地主資料庫 <code class="text-[var(--code-foreground)]">cle_state.json</code> 並直接刷新這份戰情系統畫面！</li>
+      </ol>
+    </section>
+
+    <!-- Manual Quick Add Day Form + JSON Sync -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="panel p-4 space-y-3">
+        <h2 class="text-sm font-bold">手動快速新增賽季日誌（試算 Day ${state.season140History.length + 1}）</h2>
+        <form onsubmit="handleAddDay(event)" class="grid grid-cols-2 gap-2.5 text-xs">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">節點名稱</label>
+            <input name="label" class="input-field" value="Day ${state.season140History.length + 1}" required />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">日期</label>
+            <input name="date" class="input-field" value="12/26" required />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">累計場數 (G)</label>
+            <input name="games" type="number" class="input-field" value="${last.games + 70}" required />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">段位</label>
+            <input name="tier" class="input-field" value="${esc(last.tier)}" required />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">當前積分</label>
+            <input name="rating" type="number" class="input-field" value="${last.rating + 50}" required />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">段位上限</label>
+            <input name="ratingCap" type="number" class="input-field" value="${last.ratingCap}" required />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">宇宙排名 (TOP)</label>
+            <input name="rank" type="number" class="input-field" value="${Math.max(1, last.rank - 80)}" required />
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">累計勝</label>
+              <input name="wins" type="number" class="input-field" value="${last.wins + 30}" required />
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">累計敗</label>
+              <input name="losses" type="number" class="input-field" value="${last.losses + 40}" required />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">累計團隊 OPS</label>
+            <input name="ops" type="number" step="0.001" class="input-field" value="${last.ops.toFixed(3)}" required />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">累計團隊 ERA</label>
+            <input name="era" type="number" step="0.01" class="input-field" value="${last.era.toFixed(2)}" required />
+          </div>
+          <div class="col-span-2 pt-1">
+            <button type="submit" class="btn-primary w-full">寫入並重算單日 Δ 與走勢圖</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">JSON 資料同步／備份</h2>
+          <div class="flex gap-1.5">
+            <button type="button" class="btn-secondary text-xs" onclick="copyStateJSON()">複製 JSON</button>
+            <button type="button" class="btn-secondary text-xs" onclick="resetToDefaultSnapshot()">還原預設快照</button>
+          </div>
+        </div>
+        <textarea id="json-sync-box" rows="10" class="input-field font-mono text-xs" placeholder="貼上完整的 CLE 戰情 JSON 即可一鍵同步更新儀表板..."></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="btn-primary text-xs" onclick="importStateJSON()">套用 JSON 更新系統</button>
+          <button type="button" class="btn-secondary text-xs" onclick="exportMarkdown()">下載最新 Meta_Brain.md</button>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/* ==================== TAB: OFFICIAL & JP/KR INTEL RADAR ==================== */
+function setIntelFilter(f) { ui.intelFilter = f; render(); }
+function setIntelSearch(v) { ui.intelSearch = v; render(); }
+
+function renderIntel() {
+  const intel = state.intel || {
+    lastSyncAt: state.meta.updatedAt,
+    lastMode: "routine",
+    schedule: {
+      routine: "每 2 天一次（台灣時間 20:00）",
+      tuesdayPreCheck: "每週二 18:00 自動偵測官方維護／改版公告",
+      wednesdayPostUpdate: "每週三 16:00 官方更新維護後自動加跑",
+      officialPattern: "Com2uS 固定於每月中旬週二 17:00 公告 → 週三維護更新"
+    },
+    updateAlert: {
+      active: false,
+      headline: "目前追蹤基準 v4.09.00",
+      detectedVersion: "v4.09.00",
+      nextExpectedWindow: "2027 年 1 月中旬（週二公告 → 週三維護）"
+    },
+    items: []
+  };
+
+  const items = (intel.items || []).filter((it) => {
+    const tags = it.tags || [];
+    const region = it.region || "";
+    if (ui.intelFilter === "UPDATE" && !tags.includes("官方更新/維護")) return false;
+    if (ui.intelFilter === "EVENT" && !tags.includes("活動/優惠券")) return false;
+    if (ui.intelFilter === "META" && !tags.includes("CLE/Meta相關")) return false;
+    if (ui.intelFilter === "KR" && !region.includes("KR")) return false;
+    if (ui.intelFilter === "JP" && !region.includes("JP")) return false;
+    if (ui.intelFilter === "TW" && !region.includes("TW")) return false;
+    if (ui.intelSearch.trim()) {
+      const q = ui.intelSearch.trim().toLowerCase();
+      const blob = `${it.title} ${it.region} ${it.impact} ${tags.join(" ")}`.toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const alert = intel.updateAlert || {};
+  return `
+    <!-- Update Alert & Schedule Banner -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="${alert.active ? "callout-error" : "callout-primary"} p-4 lg:col-span-7 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="chip ${alert.active ? "chip-error" : "chip-primary"}">
+              ${alert.active ? "偵測到官方更新／維護" : "改版監控正常"}
+            </span>
+            <span class="chip chip-neutral">追蹤版本：${esc(alert.detectedVersion || "v4.09.00")}</span>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)] tabular-nums">最後自動同步：${esc(intel.lastSyncAt || "—")}</span>
+        </div>
+        <div class="text-sm font-bold text-[var(--foreground)]">${esc(alert.headline || "")}</div>
+        <div class="text-xs text-[var(--muted-foreground)]">
+          下次大改版預測視窗：<strong class="text-[var(--foreground)]">${esc(alert.nextExpectedWindow || "")}</strong>
+          ${alert.url ? ` · <a href="${esc(alert.url)}" target="_blank" rel="noopener noreferrer" class="underline text-[var(--link)]">前往官方公告板</a>` : ""}
+        </div>
+      </div>
+
+      <div class="panel p-4 lg:col-span-5 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold">GitHub Actions 雲端自動排程</h2>
+          <span class="chip chip-success">自動運作中</span>
+        </div>
+        <div class="space-y-1 text-[var(--muted-foreground)]">
+          <div>· <strong class="text-[var(--foreground)]">例行掃描</strong>：${esc(intel.schedule?.routine || "")}</div>
+          <div>· <strong class="text-[var(--foreground)]">週二偵測</strong>：${esc(intel.schedule?.tuesdayPreCheck || "")}</div>
+          <div>· <strong class="text-[var(--foreground)]">更新日加跑</strong>：${esc(intel.schedule?.wednesdayPostUpdate || "")}</div>
+          <div class="pt-1 text-[var(--primary)]">${esc(intel.schedule?.officialPattern || "")}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intel Feed List -->
+    <section class="panel p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">官方公告＆台日韓社群情報雷達（共 ${items.length} 筆）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">自動彙整 Com2uS 繁中／韓文／日文官方公告、韓日討論與 Reddit，並套用 CLE Meta_Brain v2.1 規則標記影響</p>
+        </div>
+        <input type="search" value="${esc(ui.intelSearch)}" oninput="setIntelSearch(this.value)" placeholder="搜尋版本、活動、技能或關鍵字..." class="input-field sm:w-60" />
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        ${[
+          ["ALL", "全部"],
+          ["UPDATE", "官方更新 / 維護"],
+          ["EVENT", "活動 / 優惠券"],
+          ["META", "CLE / Meta 相關"],
+          ["TW", "TW 官方/社群"],
+          ["KR", "KR 韓網"],
+          ["JP", "JP 日網"]
+        ].map(([k, lbl]) => `
+          <button type="button" class="filter-pill ${ui.intelFilter === k ? "active" : ""}" onclick="setIntelFilter('${k}')">${lbl}</button>
+        `).join("")}
+      </div>
+
+      ${items.length === 0 ? `
+        <div class="subpanel p-6 text-center text-xs text-[var(--muted-foreground)]">
+          目前篩選條件下尚無情報，排程下次同步或切換「全部」即可檢視。
+        </div>
+      ` : `
+        <div class="space-y-2.5">
+          ${items.map((it) => {
+            const tags = it.tags || [];
+            const isUpd = tags.includes("官方更新/維護");
+            const isMeta = tags.includes("CLE/Meta相關");
+            return `
+              <article class="subpanel p-3.5 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="chip ${isUpd ? "chip-error" : isMeta ? "chip-primary" : "chip-neutral"}">${esc(it.region || "情報")}</span>
+                    ${tags.map((t) => `<span class="chip ${t.includes("更新") ? "chip-error" : t.includes("Meta") ? "chip-warning" : "chip-success"}">${esc(t)}</span>`).join("")}
+                    ${it.version ? `<span class="chip chip-primary">${esc(it.version)}</span>` : ""}
+                  </div>
+                  <span class="text-[var(--muted-foreground)] tabular-nums">${esc(it.date || "")}</span>
+                </div>
+                <div class="text-sm font-semibold">
+                  <a href="${esc(it.url || "#")}" target="_blank" rel="noopener noreferrer" class="hover:underline text-[var(--foreground)]">${esc(it.title || "")}</a>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">
+                  <strong class="text-[var(--foreground)]">CLE 規則判斷：</strong>${esc(it.impact || "")}
+                </p>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `}
+    </section>
+  `;
+}
+
+function render() {
+  renderHeader();
+  const root = document.getElementById("app-content");
+  if (ui.tab === "overview") root.innerHTML = renderOverview();
+  else if (ui.tab === "intel") root.innerHTML = renderIntel();
+  else if (ui.tab === "stats") root.innerHTML = renderStats();
+  else if (ui.tab === "potentials") root.innerHTML = renderPotentials();
+  else if (ui.tab === "queues") root.innerHTML = renderQueues();
+  else if (ui.tab === "rules") root.innerHTML = renderRules();
+  else if (ui.tab === "sync") root.innerHTML = renderSync();
+}
+
+render();
+
+// Live sync intel & snapshot on GitHub Pages without clobbering user local edits
+(async function syncLiveStateFromPages() {
+  try {
+    const res = await fetch("./data/cle_state.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const remote = await res.json();
+    if (remote && remote.intel) {
+      const curSync = state.intel?.lastSyncAt || "";
+      const remSync = remote.intel.lastSyncAt || "";
+      if (!state.intel || remSync >= curSync) {
+        state.intel = remote.intel;
+        saveState();
+        render();
+      }
+    }
+  } catch (e) {}
+})();
+
+  </script>
+</body>
+</html>

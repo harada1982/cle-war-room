@@ -1,0 +1,69 @@
+name: CLE Intel & Update Radar Sync
+
+on:
+  schedule:
+    # 例行排程：每 2 天 台灣時間 20:00 (UTC 12:00)
+    - cron: "0 12 */2 * *"
+    # 官方更新前夕偵測：每週二 台灣時間 18:00 (UTC 10:00，緊接 Com2uS 17:00 更新維護公告)
+    - cron: "0 10 * * 2"
+    # 官方更新日維護後加跑：每週三 台灣時間 16:00 (UTC 08:00)
+    - cron: "0 8 * * 3"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "執行模式 (routine / tuesday_precheck / update_day_deep)"
+        required: false
+        default: "routine"
+        type: choice
+        options:
+          - routine
+          - tuesday_precheck
+          - update_day_deep
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cle-intel-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-intel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Determine run mode & fetch official + JP/KR intel
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          MODE="${INPUT_MODE:-routine}"
+          if [ "$EVENT_SCHEDULE" = "0 10 * * 2" ]; then
+            MODE="tuesday_precheck"
+          elif [ "$EVENT_SCHEDULE" = "0 8 * * 3" ]; then
+            MODE="update_day_deep"
+          elif [ "$EVENT_SCHEDULE" = "0 12 */2 * *" ]; then
+            MODE="routine"
+          fi
+          echo "Running CLE intel sync in mode: $MODE"
+          python3 fetch_intel.py "$MODE"
+          echo "RUN_MODE=$MODE" >> "$GITHUB_ENV"
+
+      - name: Commit and push updated War Room data & Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cle_state.json docs/index.html docs/data/cle_state.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(intel): auto-sync official & JP/KR radar [${RUN_MODE}]"
+          git push origin main
