@@ -117,6 +117,39 @@ def evaluate_potential_roll(
         return {"verdict": "REROLL", "summary": "未達標：" + "、".join(reasons)}
 
 
+def score_skill_effect(
+    role: str,
+    self_buff: dict[str, float],
+    opp_debuff: dict[str, float],
+    uptime: float = 1.0,
+    cle_modifier: float = 1.0,
+) -> dict[str, float]:
+    """Disciplined skill value calculator combining:
+    1) FMKorea pure-sim stat weights (Pitcher: STU 1.20 / MOV 1.15 / CTRL 0.20;
+       Hitter: POW 1.10 / CON 0.90 / EYE 0.40 / PAT 0.20)
+    2) Real-match activation uptime discount (e.g., Away 0.70 / Home 0.30, inning/order odds)
+    3) CLE-specific roster fit modifier (e.g., low-VEL SP penalty for HOOT, LR1 vs LR2 fit).
+    """
+    p_weights = {"stu": 1.20, "mov": 1.15, "ctrl": 0.20}
+    h_weights = {"pow": 1.10, "con": 0.90, "eye": 0.40, "pat": 0.20}
+
+    if role == "pitcher":
+        own_val = sum(self_buff.get(k, 0.0) * w for k, w in p_weights.items())
+        opp_val = sum(abs(opp_debuff.get(k, 0.0)) * w for k, w in h_weights.items())
+    else:
+        own_val = sum(self_buff.get(k, 0.0) * w for k, w in h_weights.items())
+        opp_val = sum(abs(opp_debuff.get(k, 0.0)) * w for k, w in p_weights.items())
+
+    raw_net = own_val + opp_val
+    effective = raw_net * max(0.0, min(1.0, uptime)) * cle_modifier
+    return {
+        "ownWeighted": round(own_val, 2),
+        "oppDebuffWeighted": round(opp_val, 2),
+        "rawNet": round(raw_net, 2),
+        "effectiveScore": round(effective, 2),
+    }
+
+
 def check_red_lines(state: dict[str, Any], player: str, resource_type: str) -> list[str]:
     """Return any violated Meta_Brain v2.1 guardrails."""
     alerts: list[str] = []

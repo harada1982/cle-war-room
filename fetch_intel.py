@@ -100,6 +100,20 @@ RSS_SOURCES = [
         + urllib.parse.quote('"MLB Rivals" Com2uS update OR maintenance OR HOF OR Moment OR skill')
         + "&hl=en-US&gl=US&ceid=US:en",
     },
+    {
+        "region": "JP技能基準",
+        "lang": "ja",
+        "url": "https://news.google.com/rss/search?q="
+        + urllib.parse.quote('site:gamewith.jp/mlb9inrivals スキル OR HOF OR モーメント')
+        + "&hl=ja&gl=JP&ceid=JP:ja",
+    },
+    {
+        "region": "TW巴哈基準",
+        "lang": "zh-TW",
+        "url": "https://news.google.com/rss/search?q="
+        + urllib.parse.quote('site:forum.gamer.com.tw "MLB 勁旅對決" 技能 OR HOF OR 計算機')
+        + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    },
 ]
 
 HIVE_BOARD_PAGES = [
