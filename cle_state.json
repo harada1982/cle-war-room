@@ -1144,7 +1144,7 @@
   "intel": {
     "lastSyncAt": "2026-12-26 20:19 (UTC+8)",
     "lastMode": "routine",
-    "lastNewCount": 0,
+    "lastNewCount": 46,
     "schedule": {
       "routine": "每 2 天一次（台灣時間 20:00）",
       "tuesdayPreCheck": "每週二 18:00 自動偵測官方維護／改版公告",
@@ -1169,6 +1169,17 @@
         ],
         "version": null,
         "impact": "跨年免費簽到資源，請每日登入領取並同步推進免費長中繼 Moment Holderman（50 次每日最終獎勵）。"
+      },
+      {
+        "date": "2026-12-25",
+        "region": "TW官方",
+        "title": "[活動] 新年倒數特別簽到活動 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1VbjF5UE9BU0c2ZDR4eGpkVk5mdjVEcnEyLTJsRnFRMW1uRTc0M0QyeHFZcldWSS1jbmp2YjlobnpSSkxRaFNFcTROaGhZTmVuWDhVTm5IdTJQRUJUd2dnNjNlcWU3ejdkMm1fS0RPbm8wUHM?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
       },
       {
         "date": "2026-12-24",
@@ -1205,6 +1216,39 @@
         "impact": "年末免費收割活動，Stars 庫存 60,506 充裕但切記依 Meta_Brain v2.1 紅線控管高級資源。"
       },
       {
+        "date": "2026-12-17",
+        "region": "JP日網",
+        "title": "【MLB RIVALS】2026シーズンLIVEアップデート情報 - GameWith",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9UQ21SUTgtNGJlb1BxZ1VjZXZaOVRXamtfNVNFVG9jSUFOdWlhNnNzMzJJRzVEcWxoUHdQM1FrWTZnb3NPOTN0bFp4OGFsdHFa?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2026-12-16",
+        "region": "JP日網",
+        "title": "【MLB RIVALS】モーメントカードの特徴と入手方法 - GameWith",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5ORnA4b3ZlRTNFa2dqV2lnTkQzb0xpaFZBZHNnUk5rcHFyS216XzgxdmtiSmlocTZrUzlZVDNGNloxRGhrZnMtOFhtMXFmZkpl?oc=5",
+        "tags": [
+          "CLE/Meta相關"
+        ],
+        "version": null,
+        "impact": "涉及純模擬技能、潛力或核心球員討論，值得追蹤韓日實測風向。"
+      },
+      {
+        "date": "2026-12-16",
+        "region": "JP日網",
+        "title": "【MLB RIVALS】Hall of Fame(HOF)カードの特徴と入手方法 - GameWith",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5CUHVrU3Z4R21FLXB4YmdGb2E5OTVwWThOaUs1RDJEaGJsLWV3ek10UkU0a3dOUUFTRWMtWVZkMjRJaHAzZEZEdEFWekdwTUhX?oc=5",
+        "tags": [
+          "CLE/Meta相關"
+        ],
+        "version": null,
+        "impact": "涉及純模擬技能、潛力或核心球員討論，值得追蹤韓日實測風向。"
+      },
+      {
         "date": "2026-12-15",
         "region": "TW官方公告",
         "title": "[公告] 更新維護通知（v4.09.00 週期基準）",
@@ -1215,6 +1259,470 @@
         ],
         "version": "v4.09.00",
         "impact": "確立 Com2uS 每月中旬週二 17:00 公告、週三維護規律；常駐收割包含 50 次每日任務免費領長中繼 Moment Holderman。"
+      },
+      {
+        "date": "2026-12-03",
+        "region": "JP日網",
+        "title": "【MLB RIVALS】HOF最強ランキング｜Hall of Fame選手一覧 - GameWith",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11emxfai05cDVXM0F6Z1RudWNSNGM3cXA4N1BBUEZJU3BGNUZ5NXE4ZDRaaVFrT3dhSDd2YUxFTEg0N0t2cmhWUV9JV3dXOXRr?oc=5",
+        "tags": [
+          "CLE/Meta相關"
+        ],
+        "version": null,
+        "impact": "涉及純模擬技能、潛力或核心球員討論，值得追蹤韓日實測風向。"
+      },
+      {
+        "date": "2026-11-26",
+        "region": "TW官方",
+        "title": "[公告] Moment提升挖角日程通知 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA2Z3ZQYTFNMUZGRU54MXFJeUdwWERLSDFMMVo3Q2g3WXNiSmJNNmRzNjJnck94M2VhbTIwcG9Eb3FrbGxYalBUaXNraGVyQkNYWDlpT19YN2pmNXIzNmZLSnN6YktXcEMtOGt4Y0l1TWhaUQ?oc=5",
+        "tags": [
+          "活動/優惠券",
+          "CLE/Meta相關"
+        ],
+        "version": null,
+        "impact": "含免費資源／特殊卡活動，請比對 CLE 常駐收割與防呆紅線。"
+      },
+      {
+        "date": "2026-11-11",
+        "region": "KR官方",
+        "title": "[이벤트] CALL TO COOPERSTOWN 이벤트 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5GVmhjMGczZTBOMDlOdklINjQ0TU9vOW5FMjUxdnJCbVdDVFZfVGJmSnoya1BPbHNMSkEzZzdEakRYMk5TMms3bU5jR0RVS1lXVGJXeWl2bFpKSGdscjM5dU1BTTJIZ0RPWnV6Mw?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
+        "date": "2026-10-30",
+        "region": "TW社群",
+        "title": "《MLB 9 局職棒 26》全球上線 10 週年紀念活動開跑 - GNN 新聞網",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ha1JfTndNVHJXRE9YVWpvbGVJLXI1Y25ac2NwSERnNVBhZERwZ0pORXJKdVlkRkpaVWdRZ2F2OGhtcUlXMHBKNE1UZG9Bb3c0SUNsaFkwV2w?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
+        "date": "2026-10-24",
+        "region": "TW社群",
+        "title": "《MLB 9局職棒 勁旅對決 26》歡慶3週年！大規模慶典活動開跑 - https://news.omg.com.tw/",
+        "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE04eWlyNFBzNjJTTjF4SjFSSzhyMFRJcGUxbkN6WThYbXJ0TzZENkVlWXJ2dWR3eGl2a2pFVnFNQmw2X1lRbWNJbUxVaUE0WTRieWIwT01LYW5vLTNPM1B3czlaYw?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
+        "date": "2026-10-23",
+        "region": "TW社群",
+        "title": "Com2uS《MLB：9局職棒20》歡慶4週年活動開跑 登入立即獲得多項人氣道具 - 蕃新聞",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5MS3RQcEhTeUlMZS03cHpjVDVBcGdTaVIzYWFsQnJvQ00tZERBaFRyTTlmUjd4QVAwWlBMQ21OeUdnV1FHWkp2ZG0yT0F4X2dLVGc?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
+        "date": "2026-09-30",
+        "region": "TW社群",
+        "title": "Com2uS《MLB 9局職棒 勁旅對決26》迎接2026季後賽 系列活動盛大登場 - 蕃新聞",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5NejlsVnRVdVh2Z2Y2TVpTaFI0S2lCRVBNN1JER2tTV1JHY1lQRkgtaW5zNEJ2TENzclZtNmtZM1hTSEdvNVJUSlg3Uzgzbnp2RVE?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
+        "date": "2026-09-30",
+        "region": "TW社群",
+        "title": "《MLB 勁旅對決》迎接 2026 季後賽 一系列活動登場 - PChome Online 新聞",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSjhUWlJ3bUR2cmlwSWJPMjNYQVZ3d05ia0tDNDZHUklYbi1pVzVxaV9rQlJUaENGSGhUU21UNG5tR0UzWENpWWpzMWh5NDJHUldOYWwxZHNqVEtGTnVJd1B0Yzd6NlNPS29TTVlTR1loMjhhVWNhOWNfWjRQblRJNEZ3SFY?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
+        "date": "2026-09-30",
+        "region": "TW社群",
+        "title": "《MLB 勁旅對決》迎接 2026 季後賽一系列活動登場《MLB Rivals》 - GNN 新聞網",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAwS1Q1LVdPY3ZuWGNjM2dNV2tSY3J5U0VJQk5vS2Z2ZUZfNjNTV0xNb2ZwLWE3NDQyMmpHN2JybHFHT0lVSUdxWUlycjVVSEpxV2JKYUo3eWU?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
+        "date": "2026-09-29",
+        "region": "KR韓網",
+        "title": "'MLB 9이닝스 라이벌 26', 가을 야구 맞아 승부 예측 이벤트 전개…시스템 업데이트 적용 - www.xportsnews.com",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5UZ0czUWJOV0RQU2JabUJkeF9ackJsSHNlMWQtbUR4QzVJZmJqbzNHdmNQN2hxSzVIeUlwcjA0Mkx1TmZfUmtYRW5QNk01Q2twQi1mNg?oc=5",
+        "tags": [
+          "官方更新/維護",
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2026-09-29",
+        "region": "KR韓網",
+        "title": "'MLB 9이닝스 라이벌 26', 2026 MLB 포스트시즌 맞춰 대규모 업데이트 - 스포츠조선",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZUJRTWpWU0Q4QXVZdkpER3hfdzRWaUdzUW1WZEQ2ZzloQUN2bUZYeFZVVEJJa1d6cExyd0FtR29WSndVdHd0NzI2SDRwUFdyMGJKTk5SS3NDUFJiX2NRbi14RGZMN3ZhSVB0UERVVHZuSl9zRzhhYWVpNFhJY0F4c0kzVFg?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2026-09-29",
+        "region": "KR韓網",
+        "title": "컴투스 ‘MLB 9이닝스 라이벌 26’, 2026 포스트시즌 기념 대규모 프로모션 실시 - 월드투데이",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5HZXU0aDlkVEItR01oYVFrZGJLR2JPZzdseHNrWW5FZ0xZdzQ5bTAxbjZTUFZ2bDVla0lNa0NtNlNFZFB2bHZoZkpxcDdMaFl2dGdBRjJYOGF5d0xUVThVaF9rSUsxcDRvSXMzVTRwbw?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2026-09-29",
+        "region": "JP官方",
+        "title": "2026 MLBポストシーズンスコアボードキャンペーン - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5mUk5KZHhhR0dBXzRPenBDYlJqMVZrZzRoRWc0SXFYbktMX21GV0duODBJaW9NNExDX05PMjRZWVFieVNhUTBBYXU3Um9xbE9pU3M0ZkVnWjU1dVBpSXJPTWFGbmhvRjJ2Vlp6bQ?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2026-09-22",
+        "region": "JP日網",
+        "title": "【MLB RIVALS】シグネチャーブラックの入手方法と育成のやり方 - GameWith",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5adXVqT1lmMEFpMG8yS1JQalN5NWdqaURkVXZjRzJpcXU5ZlQtbG9YMjlzNHF0aXN0R1diLWRIUmR6R1cyRnhXVkJLemdoU1pV?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2026-07-16",
+        "region": "JP官方",
+        "title": "2026シーズン第8次LIVEアップデートのご案内 (7月1日 16:30 内容修正) - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBmem9PWF9Uak82UzhmTmg5eUFiOHZvZU9oYUIwT0JYR1U3aXFOdi1JZWVTLXQzQXI4eU1nTGhnMWZIX28wOTA2ZkhSaEliVzRfSkhob05EaFI0dWVNM3ZlcWxESTBTVkZpc2NvRg?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2026-07-01",
+        "region": "KR韓網",
+        "title": "3주년 MLB 9이닝스 라이벌 26, HOF 카드 성장 지원한다 - 게임메카",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5hajg1R0Qta1FJQU12aGc1cmxvQkNGMTYyYXNPQmU1eUN3cEdtcFAtZGpmckxRNEczV0J0NHVERHRRaHNOWXRMTG5rNUdBenJQQU9sZXlVbVPSAVtBVV95cUxOcXdPLW9HTkNPT3NzQi1TLW9zM2FPMk1Xblg5WHZ0R0xjS3NZRXVQcmliZExxa2daakFOS29aTGQ1eDBSRFhEQTBOcV9jUmNIakNDV1NzaktiNVVz?oc=5",
+        "tags": [
+          "CLE/Meta相關"
+        ],
+        "version": null,
+        "impact": "涉及純模擬技能、潛力或核心球員討論，值得追蹤韓日實測風向。"
+      },
+      {
+        "date": "2026-07-01",
+        "region": "KR韓網",
+        "title": "컴투스, ‘MLB 9이닝스 라이벌 26’ 3주년 이벤트 진행 - 뉴스퀘스트",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4ydVREWEpRMVdMSUNmT3BBaW51YW9CQm03T3ZjWlI1c3pVZVRaNTlJUGVhenV6cFpZUWxpd0h1WEJ2YUprbnpfT3d2SlJwQnlEbGNLbTB1QzhRMlN2V2RNNlNvMDBlWWlQd3VVRDZjcw?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
+        "date": "2026-06-19",
+        "region": "JP日網",
+        "title": "【MLB RIVALS】WBCカードの解説と入手方法 - GameWith",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5icVI3a1dqTTNDNllCRWR6cmxwMkVPSU9WclVXR3kxWTQ4eTVGV1FYbVlJdDY0QldUNmsyTUszYnFMdE9pcmNBWV9SZmx3c2dG?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2026-03-31",
+        "region": "TW社群",
+        "title": "Com2uS《MLB 9局職棒26》、《MLB 9局職棒 勁旅對決26》2026賽季開幕盛大更新！ - TVBS新聞",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5rOUE2NlVlSXhZZmdvcUpTQVplcFVrYWJVSkdMWEs1bWs3MjZqTnFYRHlkX2ZzajNtQzBwaE83c2NQYXJ3cmxWYTR4MWsxQQ?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2026-03-27",
+        "region": "TW社群",
+        "title": "賽揚Skenes加入代言！Com2uS宣布旗下兩款大聯盟手遊 2026賽季開幕迎來盛大更新 - 緯來體育台",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kYzdVbTBZR3BtRmpYdks1WGc1QWNGTWlLcVg5SWFHUnZTNU1nSEkzNl8xN1J6cGlJUmZSckk2MHhwclFFYXdkR2NlVzF4SzV5U3dqUHNOV1FCTnc?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2026-03-26",
+        "region": "KR韓網",
+        "title": "컴투스 ‘MLB 9이닝스 26’·‘MLB 9이닝스 라이벌 26’, 대규모 업데이트 - Korea IT Times",
+        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WbVdEekpNYlFHMlo3bXFTTmJoOTM4aTM4bHIyVGVZMEFLU1lqdzZ4LV9OemFiZ2w4eC1zUy04Qm9idHo0OHVSV1FmSWpFT0J1VF9qblczc1luTWgwbnRZSGpqTE1SVjZBd2NkUXI5Q3k?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2026-03-22",
+        "region": "KR官方",
+        "title": "[안내] 3/23(월) 임시 점검 진행 안내(점검 완료) - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBiWjRaZ1N6aGdnUER4X2pyLXl4YTVUN1FzbWsxVmw3elZpUmlwbVBhSmZaOWNfODBYSU5uSDJpVldSQXJPVTNKdGtNekd3dkotSnVWRHE1N3BNS3JzazRTWHdNRUdTYV9ZUVNQWVVR?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2026-03-10",
+        "region": "JP官方",
+        "title": "2026シーズンLIVEカードアップデートの事前案内 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBnd0hyU0ZTTWtDTDE4VUxSa1kzNHZKQ2ZLaW5aVXk0YWhqcl85U3RrODQzM1lxTF9EU1dDbmFJdDctZ2ZzRE1VNmM2VTFMMnJ5QTVNOHJrLUw1X0lUWXBEMmN2d2NmT2pTMHhB?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2026-02-26",
+        "region": "JP官方",
+        "title": "v3.10.00アップデートのご案内(2月26日 18:00 内容追加) - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1LRndhMG00TUVFNkdqdDRwWGtjb245cUdGZ0pKVDY1cDR2SEQ0aDYxblJwSVUwdnpTVjBwQTVkT1ppYXVIWGVhZlRaaURiR0RCdktUZ29YTXQxRjd4U3lDTXF4dUdkb3NaSlBZ?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": "v3.10.00",
+        "impact": "偵測到版本 v3.10.00 更新資訊，建議維護後檢查技能／潛力／新卡是否影響 CLE 規則。"
+      },
+      {
+        "date": "2026-02-25",
+        "region": "KR韓網",
+        "title": "컴투스, ‘MLB 라이벌’ WBC 2026 업데이트 단행…현실 연동 콘텐츠로 몰입도 극대화 - 일요주간",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1ueE9NcnNiZFpVZ1Q3cXhSQ1FPbnlMM0JKVnVWb2ZKbk5idTk0cjQ5c0RrQ19ySm90b2JWaDFSZUFncnF3ZkJXR2V5LXdqYmx1QTJTR0ZQUGNXdWUtSnhrN2lMNklacnU1UXNNOXpibC1wd9IBckFVX3lxTE1ueE9NcnNiZFpVZ1Q3cXhSQ1FPbnlMM0JKVnVWb2ZKbk5idTk0cjQ5c0RrQ19ySm90b2JWaDFSZUFncnF3ZkJXR2V5LXdqYmx1QTJTR0ZQUGNXdWUtSnhrN2lMNklacnU1UXNNOXpibC1wdw?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2026-02-25",
+        "region": "KR韓網",
+        "title": "\"WBC 열기, `MLB 라이벌`서 먼저 즐기자\"…컴투스, 기념 업데이트 - 디지털데일리",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBMX1JMdzRDS2d5RWwyOEdjVEF5OVhMQUNjMTdILTFmaEtTaUFfTTVLWGZEMFRGdEtEMW80b0hiZ1VpRm5tU2NsS1hoamVCd1ZxMnF4cmhCTmcybDZWbDhjYUZ3?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2026-02-13",
+        "region": "TW官方",
+        "title": "《MLB 勁旅對決》開發者筆記 #22 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5Ldkp5X21QeHBfU0dsTGdLLW9faWN5M0t2RGlVX3BqdzYtenJMZXF0eUMySUpRNWxWY0VSU1VxQlllNUFhZFJINFRWZXRFajdHWjhsQm9JS1N6YkVmaGFGc1l2cC16MVZ0U2w4dUVLcmJOVXM?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": null,
+        "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
+      },
+      {
+        "date": "2025-12-16",
+        "region": "JP官方",
+        "title": "v3.08.00アップデートのご案内：第2部(スペシャルカードの追加/コンテンツの改善) - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLWVV4RTRyV1ZRMmQxclBXVkNaTHNuWG8zNTltTEctZXBwZC1TSDN6SXZIaVhVNFFnVU9VbldqU0JZS25qTjRRek5ScnNZd0k2YklVdWJWLU5ERVFFaEZPR29GRjZYVlFaaF84?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": "v3.08.00",
+        "impact": "偵測到版本 v3.08.00 更新資訊，建議維護後檢查技能／潛力／新卡是否影響 CLE 規則。"
+      },
+      {
+        "date": "2025-12-16",
+        "region": "JP官方",
+        "title": "v3.08.00アップデートのご案内：第1部(シグネチャーブラックの追加) - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9CMWgwRmcwTnZyQ19mazlqRmNTLWNsQUZXNjllY3RHWDNvSkFBbkktZ25lQVZmakZDSEhQVUUxWnNPeGp0azk4Mnc1WWtidERkZ3VsajU3VHM4QkpCRlY4OHlVMlAyRUNJVEs0?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": "v3.08.00",
+        "impact": "偵測到版本 v3.08.00 更新資訊，建議維護後檢查技能／潛力／新卡是否影響 CLE 規則。"
+      },
+      {
+        "date": "2025-12-16",
+        "region": "TW官方",
+        "title": "[公告] v3.08.00 更新公告 -1 (新增Signature Black) - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBPakRlX2tWekVsLTdDMTBEeXB2UmVySFN0dW9vcW1QZTdseDhRUThITXpPdVRnVEhMS3FNUjBqVnNqakp6RUhsNU9WVF9CdWlSdHRSaXluMXJiSDBwZVFoLTN4d1pINkxfM1RXbjVPRUI2QQ?oc=5",
+        "tags": [
+          "CLE/Meta相關"
+        ],
+        "version": "v3.08.00",
+        "impact": "涉及純模擬技能、潛力或核心球員討論，值得追蹤韓日實測風向。"
+      },
+      {
+        "date": "2025-11-03",
+        "region": "JP日網",
+        "title": "【MLB RIVALS】シグネチャートレードイベントの進め方 - GameWith",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1ROHU4dmhUYzE0WUR5b2txSndXcF83Q2tVMHdsSjM0dHhadXNJZ0k0QmxpN2J6Mkx0MzFFc3dvR0N3SC10N3NwZVFnOEZKaG5Z?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
+        "date": "2025-09-24",
+        "region": "JP日網",
+        "title": "【MLB RIVALS】アカウントの引き継ぎ方法 - GameWith",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBsdUc0c25YRHF4NGhmcGNhVHNBMmNnRjZfTHBqWTNJNmZDUnNFUkE0aEFHU2Z4dmhTRFBGLTRia2VOaDEydU1iVXNTc3hpZ09I?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2025-06-12",
+        "region": "KR官方",
+        "title": "Mlb 개발팀에 드리는 건의사항 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9Ub0FMNFR3djFhUllVTmRLYXczeTZZeG9tNllXay1jYnh4aHJYdkhmSUh4bEF0MU9hdkVOYkVJZGRDQnNBYUZHZ0xCUUNfYzdoUXBWZ2hmUlM3ZC1waGZCWi0wRnJWUDQ0WlkxdExB?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2025-05-19",
+        "region": "JP官方",
+        "title": "MLB RIVALSパッチノート#15 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBDbzJIZHN0V0hsb1FvanJ2TS1VMEt3cW1ORG5mNVRUMllYU1M3X1dWaTBKbFRObGZIMk02aGZGdzVlbDNtU2VNdlVNSDlXQ0Zsb2dzWWJHdmtNcDMyZkNrdXBISUNNbUNBTjRxWA?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2024-11-05",
+        "region": "TW官方",
+        "title": "[公告] 已知問題相關通知(已修復) - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5KOEFCVnJaOUJrRDZCaEFMMEN5Y0pYb2hmWVpTbGtXV2RZYmZGbktYejVCTFpoS3dLbGRqdjVjUWRWVFRTbE9JcHNEc2FDWV9WSnk5UWJ6MDh5aHhDYVVpX2pWTkFrbk5GdFhpbUtuSy10LTQ?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2024-11-04",
+        "region": "JP官方",
+        "title": "MLB RIVALSパッチノート#9 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE93Z25tVDlqWGcwcnUyeVI0eFUteGM4NGZfSDZHTUZpVENSSzZqMktPa0ZXbFBTVDZ5S2dKX2Fqa3lzcXI4QnpQaEdOb2Iza2NsakdJZWZZMjAwOWJ2a2RNbzR6SVlQZXhLLXVF?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2024-08-22",
+        "region": "KR官方",
+        "title": "[안내] v2.05.00 업데이트 안내 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XOF8ya1Vvd20wU0FqREJrcDd6RWxvb1puOEE4cjg0RndEYmtrRkhMZWY0SFpJWm01MWp6WEN4ZGZNVlhTcjkzc3NlanZ2azNUZkFXRWZMbG1wM0VBX3BlQWgxRzhLcFNWeV82eQ?oc=5",
+        "tags": [
+          "官方更新/維護"
+        ],
+        "version": "v2.05.00",
+        "impact": "偵測到版本 v2.05.00 更新資訊，建議維護後檢查技能／潛力／新卡是否影響 CLE 規則。"
+      },
+      {
+        "date": "2024-06-27",
+        "region": "KR官方",
+        "title": "[포지션 훈련] - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5laXpqWlJVeDhSOEVxNUtGa0JMOU5lajZ2WlF0WVVncVpHdXZvNGZ6RUxNZ0oyY3FTR1V3aVQyY3R1MklFWm1mTElLNUQ3ZzBjT0xSbDFMeG95RmhJR2JOdWVjcjZIY2FIR3l3?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2024-02-12",
+        "region": "KR官方",
+        "title": "부탁드립니다 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5vS2VlTGgyd2c0LW1XMjFBRWdCVUxrU0c1MVFTRzNtZ2UxbFJfSWpIa05LNWljZC01ZDU1dFh5MUxYa3lMZXJ4YnpvOXlKZHlQT3BENHI5eWxvcklHZnpLVW1IM1FHQTRlbWVv?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2023-11-30",
+        "region": "KR官方",
+        "title": "[안내] 시즈널 패키지 판매 안내 (추가 안내) - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ja2wtYlRxd0dSQ21MdlVCRUpuZWE3WDJBOGxqTjZoYy1RbEdMNjJzTTd3NXlCeWxYTXBaamh3UFNIZHFQUlpad0pjelY2NzVaVmY4U282RnlQMmdMeXBmWkwwOXJsQkM5YUE?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2023-08-04",
+        "region": "TW官方",
+        "title": "MLB 9局職棒 勁旅對決26 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9VSXVFdVlkcjFsbWFPd095SFJUMXFrM1BiMmt5bEZKdmIyWUpwQ3FZNXQyQ05FV2NwckdtRC1tUnZWTjJCQ1ZnTkZ0NDQ2MkxTdTItX1MtbUM4emRXLV9VUXV5amIxSWFvTU9pWXp5Y2tzdw?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
+      },
+      {
+        "date": "2023-05-27",
+        "region": "KR官方",
+        "title": "MLB 라이벌 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1fbEZWUUVqdlEwTTBWNGJMal9GV0tPckI3RnA2VHZJaWtOVkMwNVBmaFNNMHVibmRZdmNYLTVSX0prNTlvajB0ZUZCZGtjQ3VfcmZ3NXVCVTJqaHhqSWNNWG5uc3NmZw?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
       }
     ]
   }
