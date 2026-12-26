@@ -88,13 +88,22 @@ STANDALONE_THEME_CSS = """
 """
 
 LIVE_FETCH_SNIPPET = """
-// Live sync intel & snapshot on GitHub Pages without clobbering user local edits
+// Live sync intel & newer season snapshots on GitHub Pages
 (async function syncLiveStateFromPages() {
   try {
     const res = await fetch("./data/cle_state.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) return;
     const remote = await res.json();
-    if (remote && remote.intel) {
+    if (!remote) return;
+    const curGames = state.season140History?.[state.season140History.length - 1]?.games || 0;
+    const remGames = remote.season140History?.[remote.season140History.length - 1]?.games || 0;
+    if (remGames > curGames) {
+      state = remote;
+      saveState();
+      render();
+      return;
+    }
+    if (remote.intel) {
       const curSync = state.intel?.lastSyncAt || "";
       const remSync = remote.intel.lastSyncAt || "";
       if (!state.intel || remSync >= curSync) {

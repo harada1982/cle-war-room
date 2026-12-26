@@ -493,6 +493,11 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.meta && parsed.season140History) {
+        const cachedGames = parsed.season140History[parsed.season140History.length - 1]?.games || 0;
+        const freshGames = INITIAL_STATE.season140History[INITIAL_STATE.season140History.length - 1]?.games || 0;
+        if (freshGames > cachedGames) {
+          return deepClone(INITIAL_STATE);
+        }
         if (INITIAL_STATE.intel) {
           const cachedSync = parsed.intel?.lastSyncAt || "";
           const freshSync = INITIAL_STATE.intel.lastSyncAt || "";
