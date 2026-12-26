@@ -317,16 +317,16 @@ def run_fetch(mode: str = "routine", dry_run: bool = False) -> dict[str, Any]:
             fetched.extend(fetch_rss(src))
         fetched.extend(fetch_reddit())
 
-    # Merge with existing items, deduplicating by normalized title or URL
+    # Merge with existing items, deduplicating by normalized title
     existing_items: list[dict[str, Any]] = intel.get("items", [])
     merged_map: dict[str, dict[str, Any]] = {}
     for item in existing_items:
-        key = item.get("url") or item.get("title", "").lower()
+        key = re.sub(r"\s+", " ", (item.get("title") or "").strip().lower()) or item.get("url", "")
         merged_map[key] = item
 
     new_count = 0
     for item in fetched:
-        key = item.get("url") or item.get("title", "").lower()
+        key = re.sub(r"\s+", " ", (item.get("title") or "").strip().lower()) or item.get("url", "")
         if key not in merged_map:
             new_count += 1
         merged_map[key] = item
