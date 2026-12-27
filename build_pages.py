@@ -88,19 +88,30 @@ STANDALONE_THEME_CSS = """
 """
 
 LIVE_FETCH_SNIPPET = """
-// Live sync intel & newer season snapshots on GitHub Pages
-(async function syncLiveStateFromPages() {
+// Live sync intel & newer snapshots on GitHub Pages
+async function syncLiveStateFromPages(force = false) {
   try {
-    const res = await fetch("./data/cle_state.json?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) return;
+    const res = await fetch("./data/cle_state.json?t=" + Date.now(), { cache: "reload" });
+    if (!res.ok) {
+      if (force) showToast("雲端資料讀取失敗，請稍後再試");
+      return;
+    }
     const remote = await res.json();
     if (!remote) return;
     const curGames = state.season140History?.[state.season140History.length - 1]?.games || 0;
     const remGames = remote.season140History?.[remote.season140History.length - 1]?.games || 0;
-    if (remGames > curGames) {
+    const curDate = state.meta?.updatedAt || "";
+    const remDate = remote.meta?.updatedAt || "";
+    const curVer = state.meta?.version || "";
+    const remVer = remote.meta?.version || "";
+    if (force || remGames > curGames || remDate > curDate || remVer !== curVer) {
       state = remote;
       saveState();
       render();
+      if (force) {
+        const last = state.season140History?.[state.season140History.length - 1];
+        showToast(`已強制同步雲端最新資料：${last?.label || ""}（${state.meta.updatedAt} · ${state.meta.version}）`);
+      }
       return;
     }
     if (remote.intel) {
@@ -112,8 +123,12 @@ LIVE_FETCH_SNIPPET = """
         render();
       }
     }
-  } catch (e) {}
-})();
+  } catch (e) {
+    if (force) showToast("同步失敗：" + e.message);
+  }
+}
+window.forceSyncFromCloud = () => syncLiveStateFromPages(true);
+syncLiveStateFromPages(false);
 """
 
 
@@ -148,7 +163,7 @@ def build_all(artifact_path: Path | None = None) -> None:
     pages_html = pages_html.replace("</head>", STANDALONE_THEME_CSS + "\n</head>", 1)
     pages_html = pages_html.replace(
         '<button type="button" onclick="exportMarkdown()" class="btn-secondary text-xs">',
-        '<button type="button" onclick="toggleThemeMode()" class="btn-secondary text-xs">深／淺色</button>\n        <button type="button" onclick="exportMarkdown()" class="btn-secondary text-xs">',
+        '<button type="button" onclick="forceSyncFromCloud()" class="btn-secondary text-xs">🔄 強制同步最新</button>\n        <button type="button" onclick="toggleThemeMode()" class="btn-secondary text-xs">深／淺色</button>\n        <button type="button" onclick="exportMarkdown()" class="btn-secondary text-xs">',
         1,
     )
     pages_html = pages_html.replace("render();\n  </script>", "render();\n" + LIVE_FETCH_SNIPPET + "\n  </script>", 1)
