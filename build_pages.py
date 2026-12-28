@@ -98,19 +98,21 @@ async function syncLiveStateFromPages(force = false) {
     }
     const remote = await res.json();
     if (!remote) return;
+    const curSeason = state.meta?.currentSeason || 140;
+    const remSeason = remote.meta?.currentSeason || 140;
     const curGames = state.season140History?.[state.season140History.length - 1]?.games || 0;
     const remGames = remote.season140History?.[remote.season140History.length - 1]?.games || 0;
     const curDate = state.meta?.updatedAt || "";
     const remDate = remote.meta?.updatedAt || "";
     const curVer = state.meta?.version || "";
     const remVer = remote.meta?.version || "";
-    if (force || remGames > curGames || remDate > curDate || remVer !== curVer) {
+    if (force || remSeason > curSeason || remDate > curDate || remVer !== curVer || (remSeason === curSeason && remGames > curGames)) {
       state = remote;
       saveState();
       render();
       if (force) {
         const last = state.season140History?.[state.season140History.length - 1];
-        showToast(`已強制同步雲端最新資料：${last?.label || ""}（${state.meta.updatedAt} · ${state.meta.version}）`);
+        showToast(`已強制同步雲端最新資料：${state.meta.seasonLabel || ""} ${last?.label || ""}（${state.meta.updatedAt} · ${state.meta.version}）`);
       }
       return;
     }

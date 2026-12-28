@@ -191,10 +191,14 @@ def generate_summary(state: dict[str, Any]) -> str:
     rating_gap = target_rating - latest["rating"]
     est_rem_games = max(0, state["meta"]["targets"]["seasonGamesEstimate"] - latest["games"])
 
+    dr_str = f"{latest['deltaRating']:+d}" if latest["deltaRating"] is not None else "開季起點"
+    dk_str = f"{latest['deltaRank']:+d}" if latest["deltaRank"] is not None else "開季起點"
+    season_lbl = state["meta"].get("seasonLabel", "第 141 季")
+
     lines = [
-        f"=== CLE 戰情快報 ({state['meta']['updatedAt']} | {state['meta']['version']}) ===",
+        f"=== CLE 戰情快報 ({season_lbl} | {state['meta']['updatedAt']} | {state['meta']['version']}) ===",
         f"最新節點：{latest['label']} ({latest['games']}G) | {latest['tier']} {latest['rating']}/{latest['ratingCap']} | TOP {latest['rank']}",
-        f"單日 Δ ({latest['deltaGames']}G)：{latest['deltaWins']}-{latest['deltaLosses']} ({latest['deltaWinPct']}%) | 積分 {latest['deltaRating']:+d} | 排名 {latest['deltaRank']:+d}",
+        f"單日 Δ ({latest['deltaGames']}G)：{latest['deltaWins']}-{latest['deltaLosses']} ({latest['deltaWinPct']}%) | 積分 {dr_str} | 排名 {dk_str}",
         f"推算單日投打：單日 OPS {latest['impliedDayOps']:.3f} / 單日 ERA {latest['impliedDayEra']:.2f}",
         f"距離目標：世界級 I ({target_rating}+) 尚差 {max(0, rating_gap)} 分｜估計剩餘 ~{est_rem_games} 場",
         "",
