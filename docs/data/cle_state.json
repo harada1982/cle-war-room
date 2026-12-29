@@ -44,24 +44,24 @@
       "date": "12/26",
       "label": "高級潛力重設券",
       "reserveMin": 1,
-      "reserveReason": "至少留 1 張給 Rollie Fingers 或長中繼 Moment Holderman"
+      "reserveReason": "Rollie Fingers 已確認為 42 格原生神盤免重設！高級重設券全數留給免費長中繼 Moment Holderman 或未來核心卡"
     },
     "lowPotentialNoteA": {
       "value": 10348,
-      "date": "12/26",
+      "date": "12/29",
       "label": "初階潛力筆記 A"
     },
     "midPotentialNoteA": {
-      "value": 6677,
-      "date": "12/26",
+      "value": 3737,
+      "date": "12/29",
       "label": "中階潛力筆記 A"
     },
     "trainingRedistTicket": {
       "value": 1,
-      "date": "12/24",
+      "date": "12/29",
       "label": "重新分配訓練券",
       "reserveMin": 1,
-      "reserveReason": "留給 Rollie Fingers、長中繼 Moment Holderman 或湊 2 張給耀黑卡"
+      "reserveReason": "鎖定優先給 Rollie Fingers（現訓練球威僅+7、0x廢項佔49/90，上場前必重分配！）"
     }
   },
   "lineup": [
@@ -153,10 +153,14 @@
     {
       "name": "Rollie Fingers",
       "pos": "CP",
-      "tier": "第 7 階 SS 級",
+      "tier": "HOF CP（訓練 30/30｜強化 16/20｜界突 3/5｜特訓 4/5｜超越 0/15｜組合 24/26）",
       "pitches": 5,
-      "ovr": 72,
-      "plan": "接班 CP，目標洗出八字鬍英雄全隊光環"
+      "ovr": 110,
+      "plan": "1. 原生 42 格神盤免重設，直接用筆記點滿核心（長抑 S+ / 快球 S / 變球 S）＋ 強化拉滿 20/20；2. 上場前必用留存的 1 張『訓練成長重新分配券』拯救球威 +7；3. 先囤高級/頂級技改券再洗『八字鬍英雄』或『投手化學效應』，勿拿一般券燒光 1,178 張保護券；未洗出 HOF 紅技前先由 Clase 穩坐 CP。",
+      "pitchMix": "5 球種：4FB(A) · SNK(C) · FRK(C) · CH(D) · SLD(B)（雙球種潛力點滿 S 後全 +1 階！）",
+      "potentialSummary": "原生神盤 42 格免重設！長抑 S+(10) · 快球 S(9) · 變球 S(9) · 快首 S(9) · 沉穩 B(5) — 直接用筆記點滿即畢業",
+      "trainingAudit": "嚴重歪斜：球速+20 / 變化+21 / 球威+7 / 控球+13 / 持久+17 / 守備+12（變化+球威僅 28/90=31.1%，0x 廢項佔 49/90）→ 上場前必吃『訓練成長重新分配券 ×1』！",
+      "skillsCurrent": "預防意外 S（銀） / 打線支援 S（金） / 勝利的喊聲 S（金）— 尚無 HOF 紅技"
     },
     {
       "name": "Bert Blyleven",
@@ -2394,5 +2398,71 @@
     "losses": 29,
     "ops": 0.879,
     "era": 4.17
+  },
+  "inventoryAudit": {
+    "asOf": "2026-12-29",
+    "highlights": {
+      "hofGiftBox5": 1,
+      "rGoldToken": 1000,
+      "skillChangeTicket": 1475,
+      "skillLevelProtectTicket": 1178,
+      "advSkillChangeTicket": 2,
+      "supSkillChangeTicket": 1,
+      "sigBlackContract": 160,
+      "sigBlackSeal": 7370,
+      "growthTransferTicket": 96,
+      "faContract": 38,
+      "posTrainResetTicket": 46,
+      "momentComboCard": 2,
+      "hofTrainingBreakTicket": 55008,
+      "trainingBreakTicket": 1228568,
+      "premiumScoutTicket": 111,
+      "pickupScoutTicket": 50,
+      "normalScoutTicket": 126407,
+      "sigSpTranscend100": 1,
+      "momentSpTranscend100": 1,
+      "specTrain250": 1,
+      "craftMedal": 6,
+      "advCraftTicket": 21
+    },
+    "potentialNotes": {
+      "A": {
+        "low": 10348,
+        "mid": 3737,
+        "high": 8211
+      },
+      "B": {
+        "low": 9487,
+        "mid": 10177,
+        "high": 10015
+      },
+      "C": {
+        "low": 5357,
+        "mid": 2646,
+        "high": 2001
+      },
+      "D": {
+        "low": 10203,
+        "mid": 7871,
+        "high": 6347
+      },
+      "E": {
+        "low": 3386,
+        "mid": 1376,
+        "high": 299
+      },
+      "F": {
+        "low": 4760,
+        "mid": 5970,
+        "high": 7490
+      }
+    },
+    "alerts": [
+      "保管箱尚有『HOF 更新禮物盒 5 ×1』未開啟！",
+      "高級技能變更券僅 ×2、頂級技能變更券僅 ×1，屬最稀缺瓶頸資源，嚴禁隨意消耗。",
+      "高階潛力筆記 E 僅剩 299（其餘各階筆記極度充裕），補 Rollie Fingers 潛力時留意 E 筆記消耗。",
+      "保管箱整頁未顯示一般/高級潛力重設券（請確認潛力介面是否已歸零）。",
+      "耀黑資源極雄厚（Signature Black 引進書 ×160、耀黑印章 ×7,370），可規劃下一張耀黑主力！"
+    ]
   }
 }
