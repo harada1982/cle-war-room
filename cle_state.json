@@ -3,7 +3,7 @@
     "team": "CLE",
     "teamName": "克里夫蘭守護者",
     "version": "Meta_Brain v2.2",
-    "updatedAt": "2026-12-28",
+    "updatedAt": "2026-12-29",
     "sourceDoc": "https://docs.google.com/document/d/19TQpZkcSw72vdeVZx9Wb71S72lB4j7ozIkQ7htrxTqA/edit",
     "ovr": 160.6,
     "deckScore": 690,
@@ -20,18 +20,18 @@
   },
   "resources": {
     "points": {
-      "value": 54322264,
-      "date": "12/28",
+      "value": 67053265,
+      "date": "12/29",
       "label": "Points"
     },
     "stars": {
-      "value": 59096,
-      "date": "12/28",
+      "value": 54526,
+      "date": "12/29",
       "label": "Stars"
     },
     "rankedCoins": {
-      "value": 37526,
-      "date": "12/28",
+      "value": 39016,
+      "date": "12/29",
       "label": "排名幣"
     },
     "normalPotentialReset": {
@@ -298,38 +298,52 @@
       "losses": 28,
       "ops": 0.81,
       "era": 3.03
+    },
+    {
+      "day": 2,
+      "label": "Day 2",
+      "date": "12/29",
+      "games": 145,
+      "tier": "世界級 III",
+      "rating": 2019,
+      "ratingCap": 2200,
+      "rank": 450,
+      "wins": 73,
+      "losses": 72,
+      "ops": 0.707,
+      "era": 3.66
     }
   ],
   "season140TeamStats": {
-    "asOf": "第 141 季 Day 1 (75G)",
+    "asOf": "第 141 季 Day 2 (145G)",
     "hitting": {
-      "hr": 154,
-      "r": 424,
-      "rbi": 424,
-      "avg": 0.254,
-      "obp": 0.324,
-      "slg": 0.485,
-      "ops": 0.81
+      "hr": 221,
+      "r": 644,
+      "rbi": 644,
+      "avg": 0.226,
+      "obp": 0.296,
+      "slg": 0.411,
+      "ops": 0.707
     },
     "pitching": {
-      "sv": 17,
-      "hld": 17,
-      "ip": 663.0,
-      "whip": 1.03,
-      "baa": 0.196,
-      "era": 3.03
+      "sv": 27,
+      "hld": 22,
+      "ip": 1270.2,
+      "whip": 1.12,
+      "baa": 0.213,
+      "era": 3.66
     }
   },
   "hitters": [
     {
       "order": 1,
       "name": "A. Judge '26",
-      "ops": 0.912,
-      "avg": 0.293,
-      "hits": 93,
-      "hr": 19,
-      "rbi": 43,
-      "runs": 72,
+      "ops": 0.732,
+      "avg": 0.248,
+      "hits": 151,
+      "hr": 22,
+      "rbi": 56,
+      "runs": 108,
       "tag": "WBC外野/新手/一棒",
       "skills": [
         {
@@ -354,12 +368,12 @@
     {
       "order": 2,
       "name": "Babe Ruth",
-      "ops": 1.271,
-      "avg": 0.329,
-      "hits": 105,
-      "hr": 50,
-      "rbi": 101,
-      "runs": 87,
+      "ops": 1.105,
+      "avg": 0.293,
+      "hits": 178,
+      "hr": 80,
+      "rbi": 166,
+      "runs": 138,
       "tag": "心理戰/聯盟霸主/勝負",
       "skills": [
         {
@@ -383,12 +397,12 @@
     {
       "order": 3,
       "name": "Jackie Robinson",
-      "ops": 0.8,
-      "avg": 0.253,
-      "hits": 78,
-      "hr": 17,
-      "rbi": 43,
-      "runs": 47,
+      "ops": 0.705,
+      "avg": 0.233,
+      "hits": 137,
+      "hr": 24,
+      "rbi": 68,
+      "runs": 71,
       "tag": "CHIPPER/待清2鋼鐵",
       "skills": [
         {
@@ -415,12 +429,12 @@
     {
       "order": 4,
       "name": "S. Kwan",
-      "ops": 1.044,
-      "avg": 0.309,
-      "hits": 94,
-      "hr": 28,
-      "rbi": 75,
-      "runs": 59,
+      "ops": 0.939,
+      "avg": 0.282,
+      "hits": 162,
+      "hr": 41,
+      "rbi": 114,
+      "runs": 88,
       "tag": "WAR/客場/五項",
       "skills": [
         {
@@ -444,12 +458,12 @@
     {
       "order": 5,
       "name": "B. Rocchio",
-      "ops": 0.856,
-      "avg": 0.29,
-      "hits": 88,
-      "hr": 14,
-      "rbi": 42,
-      "runs": 44,
+      "ops": 0.713,
+      "avg": 0.247,
+      "hits": 138,
+      "hr": 17,
+      "rbi": 65,
+      "runs": 60,
       "tag": "WAR/五項/挑戰者",
       "skills": [
         {
@@ -473,12 +487,12 @@
     {
       "order": 6,
       "name": "J. Thome '02",
-      "ops": 0.64,
-      "avg": 0.214,
-      "hits": 64,
-      "hr": 8,
-      "rbi": 38,
-      "runs": 25,
+      "ops": 0.584,
+      "avg": 0.205,
+      "hits": 115,
+      "hr": 12,
+      "rbi": 55,
+      "runs": 40,
       "tag": "五項S1/打機/主場",
       "skills": [
         {
@@ -503,12 +517,12 @@
     {
       "order": 7,
       "name": "T. Harrah",
-      "ops": 0.549,
-      "avg": 0.171,
-      "hits": 49,
-      "hr": 7,
-      "rbi": 32,
-      "runs": 26,
+      "ops": 0.516,
+      "avg": 0.17,
+      "hits": 89,
+      "hr": 10,
+      "rbi": 46,
+      "runs": 42,
       "tag": "全能/客場/主導權",
       "skills": [
         {
@@ -532,12 +546,12 @@
     {
       "order": 8,
       "name": "B. Naylor",
-      "ops": 0.651,
-      "avg": 0.227,
-      "hits": 64,
-      "hr": 7,
-      "rbi": 30,
-      "runs": 38,
+      "ops": 0.559,
+      "avg": 0.192,
+      "hits": 100,
+      "hr": 10,
+      "rbi": 44,
+      "runs": 57,
       "tag": "指揮官/捕引/守專",
       "skills": [
         {
@@ -561,12 +575,12 @@
     {
       "order": 9,
       "name": "G. Sizemore",
-      "ops": 0.481,
-      "avg": 0.178,
-      "hits": 51,
-      "hr": 4,
-      "rbi": 20,
-      "runs": 26,
+      "ops": 0.419,
+      "avg": 0.147,
+      "hits": 76,
+      "hr": 5,
+      "rbi": 30,
+      "runs": 40,
       "tag": "過渡卡（傳奇/英雄/打機）",
       "skills": [
         {
@@ -592,13 +606,13 @@
     {
       "name": "C. Lee",
       "role": "SP1",
-      "era": 1.29,
-      "wins": 8,
-      "losses": 3,
+      "era": 1.5,
+      "wins": 13,
+      "losses": 8,
       "svHld": "4 CG",
-      "ip": 112.0,
-      "whip": 0.74,
-      "baa": 0.151,
+      "ip": 210.0,
+      "whip": 0.84,
+      "baa": 0.165,
       "skills": [
         {
           "name": "大師",
@@ -616,18 +630,18 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "4 球種全 S：4FB(S) · 2FB(S) · CRV(S) · CH(S)"
+      "pitchMix": "4 球種：4FB(A) · 2FB(S) · CRV(S) · CH(S)（3S+1A）"
     },
     {
       "name": "C. Kluber '17",
       "role": "SP2",
-      "era": 2.62,
-      "wins": 9,
-      "losses": 5,
-      "svHld": "3 CG",
-      "ip": 106.2,
-      "whip": 0.92,
-      "baa": 0.186,
+      "era": 3.11,
+      "wins": 12,
+      "losses": 13,
+      "svHld": "4 CG",
+      "ip": 194.0,
+      "whip": 1.02,
+      "baa": 0.194,
       "skills": [
         {
           "name": "刻苦訓練",
@@ -650,18 +664,18 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "耀黑 4 技｜2010s 核心（615/645/680 三吃）"
+      "pitchMix": "耀黑 4 技｜5 球種：SNK(B) 28.5% · CRV(S) 28.1% · CUT(S) 22.8% · 4FB(A) 14.4% · CH(A) 6.1%"
     },
     {
       "name": "Robin Roberts",
       "role": "SP3",
-      "era": 3.3,
-      "wins": 7,
-      "losses": 5,
+      "era": 5.06,
+      "wins": 9,
+      "losses": 15,
       "svHld": "3 CG",
-      "ip": 103.2,
-      "whip": 1.01,
-      "baa": 0.194,
+      "ip": 178.0,
+      "whip": 1.22,
+      "baa": 0.237,
       "skills": [
         {
           "name": "右打專家",
@@ -682,21 +696,21 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "3 球種：4FB(S) · SNK(A) · CRV(C)｜全隊唯一投手化學光環！"
+      "pitchMix": "僅 3 球種：4FB(S) · SNK(A) · CRV(C)｜全隊唯一投手化學光環！"
     },
     {
       "name": "Jim Bunning",
       "role": "SP4",
-      "era": 3.51,
-      "wins": 7,
-      "losses": 6,
+      "era": 3.53,
+      "wins": 13,
+      "losses": 10,
       "svHld": "1 CG",
-      "ip": 100.0,
-      "whip": 1.07,
-      "baa": 0.207,
+      "ip": 191.0,
+      "whip": 1.13,
+      "baa": 0.219,
       "skills": [
         {
-          "name": "解封潛能狩獵人",
+          "name": "解鈴還須繫鈴人",
           "grade": "S",
           "tier": "red"
         },
@@ -712,18 +726,18 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "4 球種：4FB(S) · CRV(A) · CH(A) · SLD(A)"
+      "pitchMix": "4 球種：4FB(S) · CRV(A) · CH(B) · SLD(A)"
     },
     {
       "name": "Babe Ruth",
       "role": "SP5",
-      "era": 3.71,
-      "wins": 8,
-      "losses": 4,
-      "svHld": "1 CG",
-      "ip": 97.0,
-      "whip": 1.18,
-      "baa": 0.212,
+      "era": 3.86,
+      "wins": 13,
+      "losses": 11,
+      "svHld": "2 CG",
+      "ip": 184.0,
+      "whip": 1.14,
+      "baa": 0.209,
       "skills": [
         {
           "name": "火星塞",
@@ -747,13 +761,13 @@
     {
       "name": "E. Clase '24",
       "role": "CP",
-      "era": 0.9,
+      "era": 1.71,
       "wins": 2,
       "losses": 0,
-      "svHld": "16 SV",
-      "ip": 20.0,
-      "whip": 0.55,
-      "baa": 0.104,
+      "svHld": "26 SV",
+      "ip": 31.2,
+      "whip": 0.57,
+      "baa": 0.095,
       "skills": [
         {
           "name": "雙重終結者",
@@ -771,21 +785,21 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "重設已達標：快球 A (T1) · 變球 B+ (T1)｜長抑補 2 灰星上 S+"
+      "pitchMix": "4 球種：CUT(S) 77.8% · SLD(A) 20.5% · 4FB(C) 1.1% · SNK(C) 0.4%｜潛力已補滿畢業！"
     },
     {
       "name": "T. Stephan",
       "role": "SU",
-      "era": 0.0,
+      "era": 3.0,
       "wins": 0,
-      "losses": 0,
+      "losses": 1,
       "svHld": "3 HLD",
-      "ip": 2.2,
-      "whip": 0.75,
-      "baa": 0.111,
+      "ip": 6.0,
+      "whip": 1.17,
+      "baa": 0.25,
       "skills": [
         {
-          "name": "首局強投",
+          "name": "首席佈局",
           "grade": "S",
           "tier": "green"
         },
@@ -805,13 +819,13 @@
     {
       "name": "C. Smith",
       "role": "SU",
-      "era": 2.75,
-      "wins": 1,
-      "losses": 3,
+      "era": 2.51,
+      "wins": 2,
+      "losses": 7,
       "svHld": "5 HLD",
-      "ip": 19.2,
-      "whip": 0.86,
-      "baa": 0.145,
+      "ip": 43.0,
+      "whip": 0.88,
+      "baa": 0.159,
       "skills": [
         {
           "name": "旋風主角",
@@ -829,18 +843,18 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "3 球種：4FB(S) · SFF(A) · SWP(A)"
+      "pitchMix": "3 球種：4FB(S) · SFF(A) · SWP(B)"
     },
     {
       "name": "A. Miller '16",
       "role": "SU",
-      "era": 2.74,
-      "wins": 4,
-      "losses": 2,
-      "svHld": "9 HLD",
-      "ip": 23.0,
-      "whip": 0.74,
-      "baa": 0.159,
+      "era": 3.49,
+      "wins": 5,
+      "losses": 7,
+      "svHld": "14 HLD",
+      "ip": 38.2,
+      "whip": 0.91,
+      "baa": 0.189,
       "skills": [
         {
           "name": "刻苦訓練",
@@ -858,18 +872,18 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "SLD(S) 60.5% · 4FB(A) 34.8% · 2FB(C) 4.7%｜2010s 三吃"
+      "pitchMix": "3 球種：SLD(S) 60.5% · 4FB(A) 34.8% · 2FB(C) 4.7%｜2010s 三吃"
     },
     {
       "name": "H. Gaddis '24",
       "role": "MR",
-      "era": 2.57,
-      "wins": 0,
+      "era": 5.46,
+      "wins": 2,
       "losses": 0,
       "svHld": "1 SV",
-      "ip": 28.0,
-      "whip": 1.21,
-      "baa": 0.231,
+      "ip": 64.1,
+      "whip": 1.52,
+      "baa": 0.265,
       "skills": [
         {
           "name": "專精",
@@ -887,19 +901,19 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "SLD 44.9% · 4FB 38.3% · CH 16.8%（變化球佔 61.7%！變球沒過 T1 極傷）",
-      "breakingSharePct": 61.7
+      "pitchMix": "3 球種：SLD(B) 44.8% · 4FB(A) 38.3% · CH(B) 16.8%（變化球 61.6% 未過 T1 極傷！）",
+      "breakingSharePct": 61.6
     },
     {
       "name": "C. Allen '13",
       "role": "LR1",
       "era": 5.97,
-      "wins": 0,
+      "wins": 1,
       "losses": 0,
       "svHld": "—",
-      "ip": 37.2,
-      "whip": 1.73,
-      "baa": 0.281,
+      "ip": 92.0,
+      "whip": 1.66,
+      "baa": 0.286,
       "skills": [
         {
           "name": "刻苦訓練",
@@ -907,7 +921,7 @@
           "tier": "gold"
         },
         {
-          "name": "勝利的搖籃",
+          "name": "勝利的喊聲",
           "grade": "S",
           "tier": "gold"
         },
@@ -917,18 +931,18 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "2010s 核心牛棚（615/645/680 三吃）"
+      "pitchMix": "僅 2 球種：4FB(A) 72% · KCRV(A) 28%｜2010s 核心牛棚"
     },
     {
       "name": "C. Holderman",
       "role": "LR2",
-      "era": 7.82,
+      "era": 6.16,
       "wins": 1,
       "losses": 0,
       "svHld": "—",
-      "ip": 12.2,
-      "whip": 2.29,
-      "baa": 0.356,
+      "ip": 38.0,
+      "whip": 1.61,
+      "baa": 0.286,
       "skills": [
         {
           "name": "FREE AGENT",
@@ -948,7 +962,7 @@
           "tier": "gold"
         }
       ],
-      "pitchMix": "5 球種：4FB(C) · CUT(C) · SNK(A) · CRV(A) · SWP(A)｜待換 Moment 版"
+      "pitchMix": "開季衝鋒 Supreme Moment｜5 球種：4FB(C) · CUT(C) · SNK(A) · CRV(B) · SWP(A)｜待換免費長中繼版"
     }
   ],
   "potentials": {
@@ -1126,8 +1140,8 @@
         "role": "SP4",
         "used": 40,
         "max": 40,
-        "grades": "長抑 S2 MAX、沉穩 A、快球首選 S、快球 B+、變球 B+",
-        "fastball": "B+",
+        "grades": "長抑 S2 MAX、沉穩 A+、快球首選 S、快球 A+ (T1)、變球 B+ (T1)",
+        "fastball": "A+",
         "breaking": "B+",
         "t1Pass": true,
         "actionType": "hold",
@@ -1158,21 +1172,20 @@
       {
         "name": "E. Clase '24",
         "role": "CP",
-        "used": 24,
-        "max": 32,
-        "grades": "長抑 A+（4綠+4紫+2灰星=10格 S+）、沉穩 D（1綠+4灰）、牽制 D（2綠+2灰）、快球 A（7/7 MAX T1）、變球 B+（6/6 MAX T1）",
+        "used": 29,
+        "max": 31,
+        "grades": "長抑 S+（10/10 MAX T2）、沉穩 B（5/5 MAX T1）、牽制 D（1/3 餘 2 灰）、快球 A（7/7 MAX T1）、變球 B+（6/6 MAX T1）",
         "fastball": "A",
         "breaking": "B+",
         "t1Pass": true,
-        "actionType": "urgent_notes",
-        "resetRank": 2,
-        "priority": "重設達標→補筆記",
+        "actionType": "hold",
+        "priority": "已補滿畢業",
         "transitional": false,
-        "advice": "立刻鎖盤停洗！用筆記補滿長抑最後 2 顆灰星（A+ → S+）並可補沉穩灰星",
-        "t2Alert": "重設大成功！長抑補 2 格筆記即上 S+",
-        "coreEmpty": 2,
-        "nonCoreEmpty": 6,
-        "coreNote": "長抑 A+ 餘 2 灰星（補滿上 S+！另有沉穩 4 灰星）"
+        "advice": "12/29 實機核對：長抑已補滿 10/10 S+ MAX、沉穩 B 滿，實戰繳出 0.57 WHIP / .095 BAA / 26 SV，正式鎖盤畢業！",
+        "t2Alert": null,
+        "coreEmpty": 0,
+        "nonCoreEmpty": 2,
+        "coreNote": "12/29 實機確認長抑 S+ MAX 全滿畢業（僅牽制 2 灰星）"
       },
       {
         "name": "C. Smith",
@@ -1197,9 +1210,9 @@
         "role": "SP2",
         "used": 34,
         "max": 34,
-        "grades": "長抑 S+ MAX、沉穩 A、牽制 C+、快球 A、變球 A",
-        "fastball": "A",
-        "breaking": "A",
+        "grades": "長抑 S+ MAX、沉穩 A、牽制 C+、快球 B (T1)、變球 A+ (T1)",
+        "fastball": "B",
+        "breaking": "A+",
         "t1Pass": true,
         "actionType": "hold",
         "priority": "極品不動",
@@ -1256,7 +1269,7 @@
         "resetRank": 1,
         "priority": "T0 重設 #1",
         "transitional": false,
-        "advice": "實機核對：變球卡死 4 格 C+（差 1 格過 T1 B），但 Gaddis 變化球佔比 61.7%（SLD 44.9%+CH 16.8%），續用一般券洗長抑 S/S+ ＋ 雙球種過 B",
+        "advice": "實機核對：變球卡死 4 格 C+（差 1 格過 T1 B），但 Gaddis 變化球佔比 61.6%（SLD 44.8%+CH 16.8%），12/29 進世界級 III 後單日 ERA 從 2.57 炸上 5.46，續列一般券重設第 1 順位！",
         "coreEmpty": 0,
         "nonCoreEmpty": 2,
         "coreNote": "變球 C+ 4/4 卡死（變化球佔比 61.7%！）→ T0 重設 #1"
@@ -1283,9 +1296,9 @@
         "role": "SU",
         "used": 32,
         "max": 35,
-        "grades": "長抑 S1 MAX、沉穩 C+、牽制 B、快球 B+、變球 B+",
+        "grades": "長抑 S1 MAX、沉穩 A+、牽制 D+、快球 B+ (T1)、變球 B (T1)",
         "fastball": "B+",
-        "breaking": "B+",
+        "breaking": "B",
         "t1Pass": true,
         "actionType": "hold",
         "priority": "極品不動",
@@ -1343,7 +1356,7 @@
         "rank": 3,
         "player": "E. Clase '24",
         "ticket": "已達標畢業",
-        "goal": "已洗出長抑 S+ 上限＋快球 A＋變球 B+，補 2 格長抑筆記即畢業",
+        "goal": "12/29 實機確認已補滿長抑 S+ MAX 與沉穩 B 畢業，實戰 0.57 WHIP / .095 BAA",
         "done": true
       }
     ],
