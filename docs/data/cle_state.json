@@ -3,7 +3,7 @@
     "team": "CLE",
     "teamName": "克里夫蘭守護者",
     "version": "Meta_Brain v2.2",
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-30",
     "sourceDoc": "https://docs.google.com/document/d/19TQpZkcSw72vdeVZx9Wb71S72lB4j7ozIkQ7htrxTqA/edit",
     "ovr": 160.6,
     "deckScore": 690,
@@ -20,18 +20,18 @@
   },
   "resources": {
     "points": {
-      "value": 67053265,
-      "date": "12/29",
+      "value": 76908034,
+      "date": "12/30",
       "label": "Points"
     },
     "stars": {
-      "value": 54526,
-      "date": "12/29",
+      "value": 54606,
+      "date": "12/30",
       "label": "Stars"
     },
     "rankedCoins": {
-      "value": 39016,
-      "date": "12/29",
+      "value": 41861,
+      "date": "12/30",
       "label": "排名幣"
     },
     "normalPotentialReset": {
@@ -316,38 +316,52 @@
       "losses": 72,
       "ops": 0.707,
       "era": 3.66
+    },
+    {
+      "day": 3,
+      "label": "Day 3",
+      "date": "12/30",
+      "games": 215,
+      "tier": "世界級 III",
+      "rating": 2088,
+      "ratingCap": 2200,
+      "rank": 549,
+      "wins": 96,
+      "losses": 119,
+      "ops": 0.642,
+      "era": 4.32
     }
   ],
   "season140TeamStats": {
-    "asOf": "第 141 季 Day 2 (145G)",
+    "asOf": "第 141 季 Day 3 (215G)",
     "hitting": {
-      "hr": 221,
-      "r": 644,
-      "rbi": 644,
-      "avg": 0.226,
-      "obp": 0.296,
-      "slg": 0.411,
-      "ops": 0.707
+      "hr": 267,
+      "r": 796,
+      "rbi": 796,
+      "avg": 0.209,
+      "obp": 0.276,
+      "slg": 0.366,
+      "ops": 0.642
     },
     "pitching": {
-      "sv": 27,
-      "hld": 22,
-      "ip": 1270.2,
-      "whip": 1.12,
-      "baa": 0.213,
-      "era": 3.66
+      "sv": 41,
+      "hld": 35,
+      "ip": 1872.2,
+      "whip": 1.21,
+      "baa": 0.228,
+      "era": 4.32
     }
   },
   "hitters": [
     {
       "order": 1,
       "name": "A. Judge '26",
-      "ops": 0.732,
-      "avg": 0.248,
-      "hits": 151,
-      "hr": 22,
-      "rbi": 56,
-      "runs": 108,
+      "ops": 0.628,
+      "avg": 0.212,
+      "hits": 188,
+      "hr": 24,
+      "rbi": 67,
+      "runs": 132,
       "tag": "WBC外野/新手/一棒",
       "skills": [
         {
@@ -372,12 +386,12 @@
     {
       "order": 2,
       "name": "Babe Ruth",
-      "ops": 1.105,
-      "avg": 0.293,
-      "hits": 178,
-      "hr": 80,
-      "rbi": 166,
-      "runs": 138,
+      "ops": 0.994,
+      "avg": 0.265,
+      "hits": 234,
+      "hr": 98,
+      "rbi": 203,
+      "runs": 172,
       "tag": "心理戰/聯盟霸主/勝負",
       "skills": [
         {
@@ -401,12 +415,12 @@
     {
       "order": 3,
       "name": "Jackie Robinson",
-      "ops": 0.705,
-      "avg": 0.233,
-      "hits": 137,
-      "hr": 24,
-      "rbi": 68,
-      "runs": 71,
+      "ops": 0.637,
+      "avg": 0.215,
+      "hits": 187,
+      "hr": 30,
+      "rbi": 86,
+      "runs": 91,
       "tag": "CHIPPER/待清2鋼鐵",
       "skills": [
         {
@@ -433,12 +447,12 @@
     {
       "order": 4,
       "name": "S. Kwan",
-      "ops": 0.939,
-      "avg": 0.282,
-      "hits": 162,
-      "hr": 41,
-      "rbi": 114,
-      "runs": 88,
+      "ops": 0.849,
+      "avg": 0.265,
+      "hits": 222,
+      "hr": 49,
+      "rbi": 138,
+      "runs": 110,
       "tag": "WAR/客場/五項",
       "skills": [
         {
@@ -462,12 +476,12 @@
     {
       "order": 5,
       "name": "B. Rocchio",
-      "ops": 0.713,
-      "avg": 0.247,
-      "hits": 138,
-      "hr": 17,
-      "rbi": 65,
-      "runs": 60,
+      "ops": 0.659,
+      "avg": 0.226,
+      "hits": 185,
+      "hr": 25,
+      "rbi": 91,
+      "runs": 80,
       "tag": "WAR/五項/挑戰者",
       "skills": [
         {
@@ -491,12 +505,12 @@
     {
       "order": 6,
       "name": "J. Thome '02",
-      "ops": 0.584,
-      "avg": 0.205,
-      "hits": 115,
-      "hr": 12,
-      "rbi": 55,
-      "runs": 40,
+      "ops": 0.548,
+      "avg": 0.194,
+      "hits": 157,
+      "hr": 14,
+      "rbi": 66,
+      "runs": 47,
       "tag": "五項S1/打機/主場",
       "skills": [
         {
@@ -521,12 +535,12 @@
     {
       "order": 7,
       "name": "T. Harrah",
-      "ops": 0.516,
-      "avg": 0.17,
-      "hits": 89,
-      "hr": 10,
-      "rbi": 46,
-      "runs": 42,
+      "ops": 0.481,
+      "avg": 0.161,
+      "hits": 123,
+      "hr": 12,
+      "rbi": 54,
+      "runs": 50,
       "tag": "全能/客場/主導權",
       "skills": [
         {
@@ -550,12 +564,12 @@
     {
       "order": 8,
       "name": "B. Naylor",
-      "ops": 0.559,
-      "avg": 0.192,
-      "hits": 100,
+      "ops": 0.527,
+      "avg": 0.19,
+      "hits": 142,
       "hr": 10,
-      "rbi": 44,
-      "runs": 57,
+      "rbi": 56,
+      "runs": 64,
       "tag": "指揮官/捕引/守專",
       "skills": [
         {
@@ -579,12 +593,12 @@
     {
       "order": 9,
       "name": "G. Sizemore",
-      "ops": 0.419,
-      "avg": 0.147,
-      "hits": 76,
+      "ops": 0.377,
+      "avg": 0.133,
+      "hits": 99,
       "hr": 5,
-      "rbi": 30,
-      "runs": 40,
+      "rbi": 35,
+      "runs": 50,
       "tag": "過渡卡（傳奇/英雄/打機）",
       "skills": [
         {
@@ -610,12 +624,12 @@
     {
       "name": "C. Lee",
       "role": "SP1",
-      "era": 1.5,
-      "wins": 13,
-      "losses": 8,
-      "svHld": "4 CG",
-      "ip": 210.0,
-      "whip": 0.84,
+      "era": 1.76,
+      "wins": 19,
+      "losses": 12,
+      "svHld": "5 CG",
+      "ip": 302.1,
+      "whip": 0.86,
       "baa": 0.165,
       "skills": [
         {
@@ -639,13 +653,13 @@
     {
       "name": "C. Kluber '17",
       "role": "SP2",
-      "era": 3.11,
-      "wins": 12,
-      "losses": 13,
+      "era": 3.68,
+      "wins": 13,
+      "losses": 22,
       "svHld": "4 CG",
-      "ip": 194.0,
-      "whip": 1.02,
-      "baa": 0.194,
+      "ip": 276.0,
+      "whip": 1.12,
+      "baa": 0.215,
       "skills": [
         {
           "name": "刻苦訓練",
@@ -673,13 +687,13 @@
     {
       "name": "Robin Roberts",
       "role": "SP3",
-      "era": 5.06,
-      "wins": 9,
-      "losses": 15,
+      "era": 5.69,
+      "wins": 10,
+      "losses": 24,
       "svHld": "3 CG",
-      "ip": 178.0,
-      "whip": 1.22,
-      "baa": 0.237,
+      "ip": 246.2,
+      "whip": 1.37,
+      "baa": 0.253,
       "skills": [
         {
           "name": "右打專家",
@@ -705,13 +719,13 @@
     {
       "name": "Jim Bunning",
       "role": "SP4",
-      "era": 3.53,
-      "wins": 13,
-      "losses": 10,
+      "era": 4.15,
+      "wins": 18,
+      "losses": 18,
       "svHld": "1 CG",
-      "ip": 191.0,
-      "whip": 1.13,
-      "baa": 0.219,
+      "ip": 271.1,
+      "whip": 1.19,
+      "baa": 0.232,
       "skills": [
         {
           "name": "解鈴還須繫鈴人",
@@ -735,13 +749,13 @@
     {
       "name": "Babe Ruth",
       "role": "SP5",
-      "era": 3.86,
+      "era": 5.06,
       "wins": 13,
-      "losses": 11,
+      "losses": 21,
       "svHld": "2 CG",
-      "ip": 184.0,
-      "whip": 1.14,
-      "baa": 0.209,
+      "ip": 247.1,
+      "whip": 1.31,
+      "baa": 0.237,
       "skills": [
         {
           "name": "火星塞",
@@ -765,13 +779,13 @@
     {
       "name": "E. Clase '24",
       "role": "CP",
-      "era": 1.71,
-      "wins": 2,
-      "losses": 0,
-      "svHld": "26 SV",
-      "ip": 31.2,
-      "whip": 0.57,
-      "baa": 0.095,
+      "era": 2.37,
+      "wins": 3,
+      "losses": 1,
+      "svHld": "40 SV",
+      "ip": 49.1,
+      "whip": 0.71,
+      "baa": 0.14,
       "skills": [
         {
           "name": "雙重終結者",
@@ -794,13 +808,13 @@
     {
       "name": "T. Stephan",
       "role": "SU",
-      "era": 3.0,
-      "wins": 0,
-      "losses": 1,
-      "svHld": "3 HLD",
-      "ip": 6.0,
-      "whip": 1.17,
-      "baa": 0.25,
+      "era": 3.86,
+      "wins": 1,
+      "losses": 3,
+      "svHld": "4 HLD",
+      "ip": 11.2,
+      "whip": 1.37,
+      "baa": 0.261,
       "skills": [
         {
           "name": "首席佈局",
@@ -823,13 +837,13 @@
     {
       "name": "C. Smith",
       "role": "SU",
-      "era": 2.51,
-      "wins": 2,
-      "losses": 7,
-      "svHld": "5 HLD",
-      "ip": 43.0,
-      "whip": 0.88,
-      "baa": 0.159,
+      "era": 2.16,
+      "wins": 6,
+      "losses": 8,
+      "svHld": "8 HLD",
+      "ip": 66.2,
+      "whip": 0.81,
+      "baa": 0.155,
       "skills": [
         {
           "name": "旋風主角",
@@ -852,13 +866,13 @@
     {
       "name": "A. Miller '16",
       "role": "SU",
-      "era": 3.49,
-      "wins": 5,
-      "losses": 7,
-      "svHld": "14 HLD",
-      "ip": 38.2,
-      "whip": 0.91,
-      "baa": 0.189,
+      "era": 3.26,
+      "wins": 7,
+      "losses": 10,
+      "svHld": "23 HLD",
+      "ip": 58.0,
+      "whip": 1.0,
+      "baa": 0.198,
       "skills": [
         {
           "name": "刻苦訓練",
@@ -881,13 +895,13 @@
     {
       "name": "H. Gaddis '24",
       "role": "MR",
-      "era": 5.46,
+      "era": 6.96,
       "wins": 2,
       "losses": 0,
       "svHld": "1 SV",
-      "ip": 64.1,
-      "whip": 1.52,
-      "baa": 0.265,
+      "ip": 126.2,
+      "whip": 1.58,
+      "baa": 0.291,
       "skills": [
         {
           "name": "專精",
@@ -911,13 +925,13 @@
     {
       "name": "C. Allen '13",
       "role": "LR1",
-      "era": 5.97,
-      "wins": 1,
+      "era": 6.56,
+      "wins": 2,
       "losses": 0,
       "svHld": "—",
-      "ip": 92.0,
-      "whip": 1.66,
-      "baa": 0.286,
+      "ip": 155.0,
+      "whip": 1.68,
+      "baa": 0.291,
       "skills": [
         {
           "name": "刻苦訓練",
@@ -940,13 +954,13 @@
     {
       "name": "C. Holderman",
       "role": "LR2",
-      "era": 6.16,
-      "wins": 1,
+      "era": 5.84,
+      "wins": 2,
       "losses": 0,
       "svHld": "—",
-      "ip": 38.0,
-      "whip": 1.61,
-      "baa": 0.286,
+      "ip": 61.2,
+      "whip": 1.44,
+      "baa": 0.265,
       "skills": [
         {
           "name": "FREE AGENT",
