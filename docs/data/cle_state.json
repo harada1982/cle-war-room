@@ -1620,9 +1620,9 @@
     ]
   },
   "intel": {
-    "lastSyncAt": "2026-12-31 00:04 (UTC+8)",
-    "lastMode": "update_day_deep",
-    "lastNewCount": 25,
+    "lastSyncAt": "2027-01-01 03:36 (UTC+8)",
+    "lastMode": "routine",
+    "lastNewCount": 27,
     "schedule": {
       "routine": "每 2 天一次（台灣時間 20:00）",
       "tuesdayPreCheck": "每週二 18:00 自動偵測官方維護／改版公告",
@@ -1637,6 +1637,18 @@
       "url": "https://community.withhive.com/MLB9IRIVALS/zh-hant/board/2"
     },
     "items": [
+      {
+        "date": "2027-01-01",
+        "region": "TW官方",
+        "title": "[公告] Moment提升挖角日程通知 - community.withhive.com",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9pV1dBbU5TNVIzbnZweVB2WUh3NHJObXk0M2V1NENrTDZMczV1UTk1c0kwdFBIZ2FSR01VYlZZdGctU0RrQm9vY1dJSVFmNWdscW53SUNTWEltQjlRbTNPMVVmcVdvQ0VuYWhWdlZiS3NFdw?oc=5",
+        "tags": [
+          "活動/優惠券",
+          "CLE/Meta相關"
+        ],
+        "version": null,
+        "impact": "含免費資源／特殊卡活動，請比對 CLE 常駐收割與防呆紅線。"
+      },
       {
         "date": "2026-12-30",
         "region": "TW官方",
@@ -1803,18 +1815,6 @@
         ],
         "version": null,
         "impact": "涉及純模擬技能、潛力或核心球員討論，值得追蹤韓日實測風向。"
-      },
-      {
-        "date": "2026-11-26",
-        "region": "TW官方",
-        "title": "[公告] Moment提升挖角日程通知 - community.withhive.com",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA2Z3ZQYTFNMUZGRU54MXFJeUdwWERLSDFMMVo3Q2g3WXNiSmJNNmRzNjJnck94M2VhbTIwcG9Eb3FrbGxYalBUaXNraGVyQkNYWDlpT19YN2pmNXIzNmZLSnN6YktXcEMtOGt4Y0l1TWhaUQ?oc=5",
-        "tags": [
-          "活動/優惠券",
-          "CLE/Meta相關"
-        ],
-        "version": null,
-        "impact": "含免費資源／特殊卡活動，請比對 CLE 常駐收割與防呆紅線。"
       },
       {
         "date": "2026-11-25",
@@ -2005,6 +2005,17 @@
         "impact": "官方維護或改版通知，請留意更新日期與停機時段。"
       },
       {
+        "date": "2026-07-15",
+        "region": "TW社群",
+        "title": "《MLB 9 局職棒26》「2026 MLB 全明星賽」特別活動開跑《MLB 9 Innings 18》 - GNN 新聞網",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Xcmh4c19MaFFIWTRXQ01weWd6YkxxbTVQX2dUWThmeDcxR2dFeWtvMmxENVA0Wnc0QkFtN0hyeWE5b0RvUzdPSTZaRXk1R0h4azlYaER5QWo?oc=5",
+        "tags": [
+          "活動/優惠券"
+        ],
+        "version": null,
+        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
+      },
+      {
         "date": "2026-07-02",
         "region": "TW社群",
         "title": "《MLB 9 局職棒勁旅對決26》歡慶3 週年大規模慶典活動開跑《MLB Rivals》 - GNN 新聞網",
@@ -2058,6 +2069,17 @@
         ],
         "version": null,
         "impact": "涉及純模擬技能、潛力或核心球員討論，值得追蹤韓日實測風向。"
+      },
+      {
+        "date": "2026-05-27",
+        "region": "JP日網",
+        "title": "【MLB RIVALS】超越システムの解説とレベルの上げ方 - GameWith",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1acF9WX0JnYXA5UWhWT1pfZFJXRngwMnJIRlZqeENEcl9QN0t0bUdKZFRCWEpGQXVFOEhrelZOd3BIbVpvaERJcFk2QWo5X1N4?oc=5",
+        "tags": [
+          "一般情報"
+        ],
+        "version": null,
+        "impact": "一般社群／官方動態。"
       },
       {
         "date": "2026-03-31",
@@ -2174,7 +2196,7 @@
         "date": "2026-02-25",
         "region": "KR韓網",
         "title": "컴투스, ‘MLB 라이벌’ WBC 2026 업데이트 단행…현실 연동 콘텐츠로 몰입도 극대화 - 일요주간",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1ueE9NcnNiZFpVZ1Q3cXhSQ1FPbnlMM0JKVnVWb2ZKbk5idTk0cjQ5c0RrQ19ySm90b2JWaDFSZUFncnF3ZkJXR2V5LXdqYmx1QTJTR0ZQUGNXdWUtSnhrN2lMNklacnU1UXNNOXpibC1wd9IBckFVX3lxTE1ueE9NcnNiZFpVZ1Q3cXhSQ1FPbnlMM0JKVnVWb2ZKbk5idTk0cjQ5c0RrQ19ySm90b2JWaDFSZUFncnF3ZkJXR2V5LXdqYmx1QTJTR0ZQUGNXdWUtSnhrN2lMNklacnU1UXNNOXpibC1wdw?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kdW0xanZmNXo0THl5bGZocnNEUFlQbEIwMU5kY04tWWtTRWdhSk16SWZTRmUxYmtuYUMyLVJ4MHU0Ym1DcTVpSmJUWTM3eDBQa0RkQndnbzBtZ3FsdV8tWU0yS0Z0TUttTF9uVmI4U2pWLWZhdjdhdNIBckFVX3lxTE1ueE9NcnNiZFpVZ1Q3cXhSQ1FPbnlMM0JKVnVWb2ZKbk5idTk0cjQ5c0RrQ19ySm90b2JWaDFSZUFncnF3ZkJXR2V5LXdqYmx1QTJTR0ZQUGNXdWUtSnhrN2lMNklacnU1UXNNOXpibC1wdw?oc=5",
         "tags": [
           "官方更新/維護"
         ],
@@ -2279,28 +2301,6 @@
         ],
         "version": "v3.08.00",
         "impact": "偵測到版本 v3.08.00 更新資訊，建議維護後檢查技能／潛力／新卡是否影響 CLE 規則。"
-      },
-      {
-        "date": "2025-12-16",
-        "region": "TW官方",
-        "title": "[公告] v3.08.00 更新公告 -1 (新增Signature Black) - community.withhive.com",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBPakRlX2tWekVsLTdDMTBEeXB2UmVySFN0dW9vcW1QZTdseDhRUThITXpPdVRnVEhMS3FNUjBqVnNqakp6RUhsNU9WVF9CdWlSdHRSaXluMXJiSDBwZVFoLTN4d1pINkxfM1RXbjVPRUI2QQ?oc=5",
-        "tags": [
-          "CLE/Meta相關"
-        ],
-        "version": "v3.08.00",
-        "impact": "涉及純模擬技能、潛力或核心球員討論，值得追蹤韓日實測風向。"
-      },
-      {
-        "date": "2025-11-03",
-        "region": "JP日網",
-        "title": "【MLB RIVALS】シグネチャートレードイベントの進め方 - GameWith",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1ROHU4dmhUYzE0WUR5b2txSndXcF83Q2tVMHdsSjM0dHhadXNJZ0k0QmxpN2J6Mkx0MzFFc3dvR0N3SC10N3NwZVFnOEZKaG5Z?oc=5",
-        "tags": [
-          "活動/優惠券"
-        ],
-        "version": null,
-        "impact": "活動或優惠券資訊，建議檢查是否可免費領取。"
       }
     ]
   },
