@@ -5,6 +5,14 @@
     "version": "Meta_Brain v2.2",
     "updatedAt": "2026-12-30",
     "sourceDoc": "https://docs.google.com/document/d/19TQpZkcSw72vdeVZx9Wb71S72lB4j7ozIkQ7htrxTqA/edit",
+    "sourceSheet": "https://docs.google.com/spreadsheets/d/1YqNBr_XkOZhi1-RoB3r22FqTk3Cu4M67gwSTYkOfLXg/edit",
+    "cloudSync": {
+      "lastCheckedAt": "2027-01-01",
+      "docVersion": "v2.2 (2026-12-30)",
+      "sheetLatestSnapshot": "S141 Day 3 (2026-12-30)",
+      "localAhead": false,
+      "note": "已完成雙向同步：Google Docs (Meta_Brain v2.2) 與 Google Sheets (Season_Log / Batters / Pitchers / Inventory) 已原地更新並保留全部公式列，與本地 cle_state.json 完全一致。"
+    },
     "ovr": 160.6,
     "deckScore": 690,
     "deckScoreMax": 690,
@@ -35,9 +43,10 @@
       "label": "排名幣"
     },
     "normalPotentialReset": {
-      "value": 39,
+      "value": 9,
       "date": "12/26",
-      "label": "一般潛力重設券"
+      "label": "一般潛力重設券",
+      "note": "依雲端 Sheets Inventory 同步：12/26 自 39 張消耗 30 張洗 Gaddis 後餘 9 張（12/29 保管箱未顯示，請於潛力介面再確認）"
     },
     "premiumPotentialReset": {
       "value": 2,
